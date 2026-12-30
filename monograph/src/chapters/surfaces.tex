@@ -1,0 +1,444 @@
+\chapter{Steinness of complex surfaces}\label{ch:surfaces}
+
+\section{Statement and plan of the proof}\label{sec:surfaces}
+\begin{theorem}\label{thm:surface}
+A complex manifold of dimension two satisfying \eqref{eq:vanishing}
+is Stein. More generally a connected noncompact normal complex
+surface $S$ is Stein if
+\begin{equation}\label{eq:normal}
+                  H^1(S,\Om_S^p)=0\qquad (p=0,1,2).
+\end{equation}
+\end{theorem}
+
+We give one proof for both statements. The smooth case is included
+by Proposition~\ref{prop:topology}. The singular case is needed even
+for applications to manifolds, since their level spaces can be
+singular. We shall first control the cohomology on a resolution $M$.
+These calculations give two independent facts. Analytic discs with
+bounded boundary stay in a fixed compact, and every compact admits a
+K\"ahler neighborhood. Together they permit the use of a complete
+metric on a Riemann domain containing a copy of any given relatively
+compact open set. Theorem~\ref{thm:intersection} will then identify
+the obstruction to strict plurisubharmonicity precisely enough to
+produce functions.
+
+\begin{lemma}\label{lem:curve-exclusion}
+A complex space $Z$ of dimension two having no compact surface
+component and satisfying $H^1(Z,\Om_Z^1)=0$ has no compact curve.
+\end{lemma}
+\begin{proof}
+For a reduced compact irreducible curve $C$ the surjection
+$\Om_Z^1\to\Om_C^1$ induces a surjection in degree one, by
+Theorem~\ref{thm:siu} applied to its kernel. But a smooth top form
+supported on a coordinate ball in $C_{\reg}$ of integral one gives
+a nonzero class in $H^1(C,\Om_C^1)$, as is seen on its normalization
+by the argument of Proposition~\ref{prop:no-compact}.
+\end{proof}
+
+\section{Localization at the exceptional curves}\label{sec:localize}
+Take a resolution $\pi:M\to S$ with simple normal crossing exceptional
+divisor $E$, isomorphic over the smooth locus \cite{resolution,neg}.
+Use the identity when $S$ is smooth. By Lemma~\ref{lem:curve-exclusion}
+and the proper mapping theorem every compact curve of $M$ is
+exceptional. Write $s_j$ for the discrete set of singular points and
+take pairwise disjoint, locally finite, small Stein neighborhoods
+$U_j$ with disjoint compact closures and $V_j=\pi^{-1}(U_j)$.
+They can be chosen arbitrarily small around the fibers. We use
+intersections with small balls in local embeddings, with spheres
+transverse to the smooth locus. Normality and
+the local conical structure of an isolated singularity give connected
+links with exterior collars \cite{mumford,neg}. Their inverse images
+have the same collars. Deleting all the $\overline V_j$ leaves a
+connected region reaching outside every compact. Indeed one can
+detour along the collars, of which a compact path meets only finitely
+many. In case of infinitely many $V_j$, local finiteness supplies such
+collars outside every compact. We choose the $V_j$ inside regular
+neighborhoods retracting onto their exceptional curves, obtained by
+plumbing tubular neighborhoods at the transverse double points.
+
+\begin{lemma}\label{lem:resolution-coh}
+Restriction induces isomorphisms
+\[
+ H^1(M,\Om_M^p)\ \simeq\ \prod_j H^1(V_j,\Om_M^p),
+ \qquad p=0,1,2.
+\]
+The image of $\bd:A^{1,0}(M)\to Z^{1,1}_{\bd}(M)$ is closed.
+Moreover $H^1(M,K_M)=0$ and $H_c^1(M,\OO_M)=0$.
+\end{lemma}
+\begin{proof}
+The sheaves $\pi_*\Om_M^p$ are coherent by Grauert's direct image
+theorem \cite{direct}. The kernel and cokernel of
+$\Om_S^p\to\pi_*\Om_M^p$ have discrete support. Thus
+$H^1(S,\pi_*\Om_M^p)=0$ by \eqref{eq:normal}, and the second cohomology
+vanishes by Theorem~\ref{thm:siu}. Leray identifies the left side
+with $\Gamma(S,R^1\pi_*\Om_M^p)$. This coherent sheaf has discrete
+support, and Leray over the $U_j$ identifies its corresponding factors
+with the groups on the right. Each is finite dimensional.
+
+On $V_j$ the space of exact forms is closed among the closed forms.
+Indeed add representatives of a finite-dimensional complement to the
+source of $\bd$ to obtain a continuous surjection of Fr\'echet spaces.
+By open mapping the coordinates on that complement define a continuous
+map on the target with kernel the exact forms. On $M$ the exact
+subspace is the intersection of the inverse images of these closed
+subspaces by injectivity of restriction.
+
+Takegoshi's local vanishing theorem for modifications
+\cite{takegoshi,take} gives $R^1\pi_*K_M=0$. Consequently
+$H^1(M,K_M)=0$. Also $H^2(M,K_M)=0$ by Theorem~\ref{thm:siu}.
+The duality argument of Lemma~\ref{lem:compact-primitive} gives
+$H_c^1(M,\OO_M)=0$.
+\end{proof}
+
+If $T=\dd\lambda$ is real of type $(1,1)$ for a compactly supported
+real one-current $\lambda$, then $\bd\lambda^{0,1}=0$. The last
+vanishing gives $\lambda^{0,1}=\bd f$ with $f$ compactly supported.
+Thus $T=\partial\bd(f-\bar f)$. As in
+Proposition~\ref{prop:compact-ddbar} this proves
+\begin{equation}\label{eq:positive-exact}
+ T\ge0,\quad [T]_c=0\quad\Longrightarrow\quad T=0
+ \quad\text{for a closed real compactly supported }(1,1)\text{-current}.
+\end{equation}
+
+\begin{lemma}\label{lem:exceptional}
+For any compactly supported $\bd$-closed $(1,1)$-current $T$ on
+$M$ there are a compactly supported $(1,0)$-current $u$ and
+$\bd$-closed $(1,1)$-currents $P_j$ with compact support in finitely
+many of the prescribed $V_j$ such that
+\[
+                         T=\bd u+\sum_j P_j .
+\]
+If $T$ is real and $\dd$-closed, its compact de Rham class belongs
+to the real span of the exceptional curve classes.
+\end{lemma}
+\begin{proof}
+Consider the continuous operator
+\[
+ (h,(w_j))\longmapsto(\bd h,(h|_{V_j}-\bd w_j)_j),\qquad
+ h\in A^{1,1}(M),\quad w_j\in A^{1,0}(V_j).
+\]
+Its image consists of the pairs $(a,(b_j))$ of types $(1,2)$ and
+$(1,1)$ with $\bd b_j=a|_{V_j}$. Indeed solve $\bd h=a$ by
+Theorem~\ref{thm:siu}, then adjust $h$ by a $\bd$-closed form realizing
+the classes of $b_j-h|_{V_j}$ by Lemma~\ref{lem:resolution-coh}.
+The range is closed. In a kernel pair the form $h$ is $\bd$-exact
+by the same lemma. Thus $(h,(w_j))\mapsto T(h)$ kills the kernel.
+Apply open mapping and Hahn--Banach. A continuous functional on a
+product involves only finitely many coordinates. Taking first $w_j=0$
+and then $h=0$ gives the asserted decomposition and $\bd P_j=0$.
+
+If $\dd T=0$, then $\partial u$ is holomorphic off the compact supports
+of the $P_j$. On the connected exterior of the corresponding finite
+collection of $\overline V_j$ it vanishes by compact support. It also
+vanishes on the adjacent collars by continuation. Hence
+$T-\dd u=\sum P_j-\partial u$ is closed and compactly supported inside
+the union of these $V_j$. By Poincar\'e duality in the regular
+neighborhoods its compact degree-two class is spanned by the curve
+classes. Indeed the second homology of each normal crossing fiber
+is freely generated by the fundamental classes of its components.
+Take real parts.
+\end{proof}
+
+The intersection form on every finite collection of these classes is
+negative definite by the exceptional intersection theorem
+\cite[Theorem~9.29]{neg}. Exceptional fibers over different points
+have zero mutual intersection.
+
+\section{K\"ahler neighborhoods and bounded discs}\label{sec:metric-near}
+\begin{proposition}\label{prop:kahler-near}
+Every compact subset of $M$ has a neighborhood with a K\"ahler form
+which is the restriction of a smooth real closed $(1,1)$-form on $M$.
+\end{proposition}
+\begin{proof}
+Suppose no such form is positive definite on a given compact set.
+Separate the restrictions of the closed forms from the open positive
+cone of continuous real $(1,1)$-forms there by Hahn--Banach, as in the
+current criterion of Harvey and Lawson \cite{hl}. The functional is
+nonzero, is nonnegative on the positive cone and annihilates the
+linear space. Composing with restriction gives a nonzero positive
+$(1,1)$-current $T$ supported on the compact, since smooth restrictions
+are dense. In particular $\ddc T=0$.
+
+For any smooth $\bd$-closed $(0,1)$-form $h$, the form $\partial h$
+is closed of type $(1,1)$, so $T$ annihilates it by complex linearity.
+Since $H^2(M,\OO_M)=0$, the proof of
+Lemma~\ref{lem:current-completion} gives a compactly supported
+$(2,0)$-current $\alpha$ with $\bd\alpha=-\partial T$ even though
+$H^1(M,\OO_M)$ may be nonzero.
+
+Put $A=T+\alpha+\bar\alpha$. It is closed and $[A]_c=0$.
+Indeed every ordinary real degree-two class has a smooth closed
+$(1,1)$ representative. Given a real representative $B$, solve
+$\bd b=B^{0,2}$ and use $B-\dd(b+\bar b)$. The pairing of $A$ with
+each such representative vanishes by bidegrees and the choice of $T$.
+Nondegeneracy of the compact support pairing proves the assertion.
+
+By local finiteness of the exceptional fibers we can apply
+Theorem~\ref{thm:intersection}\textup{(\ref{itm:curve-part})}. Subtract the curve part of $T$.
+The closed current $A_0=T_0+\alpha+\bar\alpha$ has compact class
+$-\sum a_i[C_i]$. By Theorem~\ref{thm:intersection}\textup{(\ref{itm:energy})} and negative
+definiteness,
+\[
+                 0\le 2\|\alpha\|_2^2\le Q(A_0)\le0.
+\]
+Consequently $T=A$ is closed and exact with compact supports, which
+contradicts \eqref{eq:positive-exact}.
+\end{proof}
+
+\begin{proposition}\label{prop:discs-resolution}
+For a compact $B\subset M$ there is a compact $L\supset B$ containing
+the images of all analytic discs in $M$ with boundary in $B$.
+\end{proposition}
+\begin{proof}
+We give the modifications to Theorem~\ref{thm:confinement}. If $A$
+is a closed analytic curve in $M\setminus B$ with compact closure,
+form $T=\chi[A]$ as there. The image of
+$\bd:A^{1,0}\to Z^{1,1}_{\bd}$ is closed by
+Lemma~\ref{lem:resolution-coh}. Open mapping onto that image and
+Hahn--Banach give $P$ supported in a fixed compact $L_0$ with
+$\bd P=\bd T$. Apply Lemma~\ref{lem:exceptional} to $T-P$.
+
+Choose a compact $L$ containing $L_0$ and the support of $1-\chi$,
+saturated for $\pi$, with smooth boundary disjoint from $E$ and all
+complement components reaching infinity. One may take the inverse
+image of a large compact domain on $S$ and fill bounded holes. For
+instance use a smooth proper exhaustion on $S$, obtained by partitions
+of unity in local embeddings, at a regular value on the smooth locus
+avoiding the countably many singular values at the points $s_j$.
+The inverse image of a level boundary is compact and smooth, so there
+are only finitely many complementary components. Enlarge the sublevel
+if necessary to include $B$.
+
+If $A$ has a smooth point $x$ outside $L\cup E$, choose the $V_j$
+in Lemma~\ref{lem:exceptional} avoiding $x$ and $\partial L$ with
+their closures. In the component of $M\setminus L$ containing $x$,
+deleting the finitely many closed neighborhoods occurring in the
+decomposition leaves a connected region reaching infinity, by the
+collar argument. There $\bd u=[A]$ and the residue contradiction
+in Theorem~\ref{thm:confinement} applies. Hence $A\setminus L\subset E$.
+For a nonconstant disc use its proper image over $M\setminus B$.
+If the disc leaves $L$, an open part maps into $E$. Analytic
+continuation then puts the entire disc in one exceptional fiber
+meeting $B$, impossible by saturation.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{A complete metric on the Riemann domain}\label{sec:complete}
+The next observation will also be used in higher dimension.
+
+\begin{lemma}\label{lem:complete-domain}
+Let $M$ be a connected noncompact complex manifold of dimension $n$
+and $p:Y\to M$ a connected Riemann domain locally Stein over coordinate
+balls. Suppose $L=\overline{p(Y)}$ is compact and $\omega_0$ is a
+K\"ahler form near $L$. Then $Y$ has a complete K\"ahler form
+$\omega_Y\ge\omega=p^*\omega_0$. Every such complete metric has
+infinite volume.
+\end{lemma}
+\begin{proof}
+Choose finitely many nested coordinate balls
+$W_i\Subset U_i\Subset V_i$ with the $W_i$ covering $L$. On
+$p^{-1}(V_i)$ let $r_i$ be the Euclidean inverse radius used in
+Lemma~\ref{lem:lift-test}, measured within $V_i$.
+The functions $u_i=-\log r_i$ are continuous plurisubharmonic by
+Oka's boundary distance theorem, since the components over $V_i$
+are Stein \cite{oka,dg}. They differ by uniformly bounded amounts
+on the inverse images of the overlaps of the $U_i$. In fact small
+balls contain one another after a fixed reduction in radius under
+coordinate change on these compactly contained overlaps. The radii
+are bounded above, so truncating them at a fixed small radius affects
+their logarithms by bounded amounts.
+
+Choose smooth $\psi_i$ on $U_i$ with values in $[-A,0]$, zero on
+$W_i$ and equal to $-A$ near $\partial U_i$, where $A$ exceeds the
+comparison bound. The function
+\[
+           u(y)=\max_{i:p(y)\in U_i}\bigl(u_i(y)+\psi_i(p(y))\bigr)
+\]
+is continuous since terms disappear only where they are strictly
+dominated. It is bounded below and $\ddc u\ge-C\omega$ for a fixed $C$.
+Over $W_i$ it differs from $u_i$ by a bounded amount independent of
+the sheet. Apply Richberg approximation \cite{richberg} within one
+to this continuous strictly $(C+1)\omega$-plurisubharmonic function.
+Here the usual local proof applies with local potentials of
+$(C+1)\omega$ added before regularization and subtracted afterward.
+The potentials differ by pluriharmonic functions, and regularized
+maxima commute with a common summand. After adding a constant we
+obtain a smooth $f\ge2$ with $\ddc f\ge-C'\omega$ and the same
+bounded-difference property.
+
+For $\chi(t)=t-\log t$ on $t\ge2$ we have $0<\chi'(t)<1$ and
+$\chi''(t)=t^{-2}$. Hence
+\[
+ \omega_Y=(C'+1)\omega+\ddc\chi(f)
+       \ \ge\ \omega+i\partial\log f\wedge\bd\log f.
+\]
+Any finite-length path has projected limit in $L$ and bounded
+$\log f$. Choose $W_i$ containing that limit. The sheet radii $r_i$
+on the tail are bounded away from zero. From a sufficiently late
+point the projection stays inside one of these balls. Uniqueness of
+lifts makes the path agree with the corresponding section, so the
+path has a limit. This proves completeness.
+
+If a complete metric dominating $\omega$ had finite volume, integration
+of pullbacks of top forms would define a degree-zero current $p_*[Y]$
+of compact support on $M$. For a compactly supported smooth
+$(2n-1)$-form $\eta$, the forms $p^*\eta$ and $p^*\dd\eta$ are
+bounded for this metric by domination and compactness of $L$. Use
+compactly supported cutoffs of the complete distance, tending to one
+with gradient bounded by $2/R$. Lipschitz cutoffs suffice by local
+smoothing. Stokes' theorem and finite volume give
+$\int_Y p^*\dd\eta=0$. Thus $p_*[Y]$ is constant, and compact support
+on $M$ forces it to be zero. But it acts positively on a nonnegative
+volume test form positive near any point of $p(Y)$.
+\end{proof}
+
+Applied to $G\Subset M$ connected and open in the resolution,
+Theorem~\ref{thm:disc} gives $p:Y\to M$ with its section $j$ over
+$G$. Proposition~\ref{prop:discs-resolution} bounds $p(Y)$ in a
+compact set. Proposition~\ref{prop:kahler-near} supplies the base
+metric, so Lemma~\ref{lem:complete-domain} applies.
+
+\section{Curvature in exceptional classes}\label{sec:positive-exceptional}
+\begin{lemma}\label{lem:curve-current}
+Every compactly supported positive pluriharmonic $(1,1)$-current on
+$M$ is a finite nonnegative combination of exceptional curves.
+\end{lemma}
+\begin{proof}
+Enclose the support in a connected $G\Subset M$. On the Riemann
+domain just constructed transfer the current by $j:G\to Y$ and
+extend it by zero. Any compact irreducible curve in its support lies
+in $j(G)$ and projects isomorphically to a compact curve in $G$.
+Only finitely many such curves exist, since the exceptional fibers
+are locally finite. Theorem~\ref{thm:intersection}\textup{(\ref{itm:closedness})} shows that
+the transferred current is closed. Hence so is the original $T$.
+
+The residual $T_0$ in \eqref{eq:split-current} on $M$ is therefore
+closed. Its compact class is exceptional by Lemma~\ref{lem:exceptional}.
+Taking $\alpha=0$ in Theorem~\ref{thm:intersection}\textup{(\ref{itm:energy})} gives
+$Q(T_0)\ge0$. Negative definiteness forces $[T_0]_c=0$. Now
+\eqref{eq:positive-exact} gives $T_0=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:metric-divisor}
+For every compact $K\subset M$ there is an effective exceptional
+divisor $Z$, possibly zero, and a smooth Hermitian metric on
+$\OO_M(-Z)$ of positive curvature on a neighborhood of $K$.
+\end{proposition}
+\begin{proof}
+Enlarge $K$ by all the exceptional fibers meeting it. Write $C_i$
+for the components of these fibers and $B_i$ for normalized curvature
+forms of smooth metrics on $\OO_M(C_i)$, representing their first
+Chern classes. Separate as in Proposition~\ref{prop:kahler-near}, using
+the linear space
+\[
+        \ddc h+\sum_i c_i B_i,\qquad h\in C^\infty(M,\R),\qquad c_i\in\R.
+\]
+A separating current would be a current of Lemma~\ref{lem:curve-current}
+supported in $K$ and annihilating all the $B_i$. Since the matrix
+$Q=(\int_{C_j}B_i)_{ji}$ is nonsingular, no such nonzero current exists.
+
+Take a strictly positive form in the displayed space. Integrating
+over each component gives $Qc>0$ entrywise. This implies $c_i<0$
+for all $i$. Indeed the off-diagonal entries are nonnegative. If the
+positive part $c_+$ is nonzero, then
+$0<c_+^{\mathrm T}Qc\le c_+^{\mathrm T}Qc_+<0$. A zero entry is
+also impossible once $c\le0$. Perturb the coefficients to negative
+rationals and clear denominators. Absorbing the function term by a
+change of metric proves the assertion. With no exceptional components
+one simply obtains a strictly plurisubharmonic function near $K$.
+\end{proof}
+
+\section{Interpolation and descent}\label{sec:descent}
+We state the point interpolation used below so that the role of the
+auxiliary complete metric is explicit. A metric of local squared norm
+$e^{-\phi}$ has curvature form $i\Theta=i\partial\bd\phi$.
+
+\begin{lemma}\label{lem:point-interpolation}
+Let $Y$ be a complete K\"ahler $n$-fold and $P$ a Hermitian holomorphic
+line bundle with strictly positive curvature. At two distinct points
+one can prescribe arbitrary values of sections of $K_Y\otimes P^m$
+by global holomorphic sections for all sufficiently large $m$.
+The threshold and, for each fixed such $m$, a bound for the squared
+$L^2$ norm of the interpolant for bounded data in fixed frames depend
+only on the two chosen disjoint relatively compact coordinate balls,
+their trivializations and the metric of $P$ there. The same argument
+allows a further Hermitian line factor $B$ provided that the curvature
+of $P^m\otimes B$ remains positive after the cutoff weights in the
+proof are inserted, with a common positive lower bound on the annuli
+where the cutoffs vary. In this case the norm estimate also depends
+on the local metric of $B$ and on this lower bound.
+\end{lemma}
+\begin{proof}
+Use a cutoff section $g$ holomorphic with the given values near the
+centers and supported in the two balls. Multiply the squared norm on
+$P^m$ by $e^{-\psi_\epsilon}$, where $\psi_\epsilon$ is the sum of
+cutoffs times $n\log(|z|^2+\epsilon^2)$ in coordinates centered at
+the two points. Use balls of radius less than $1/2$, nonnegative
+cutoffs equal to one on smaller balls and $0<\epsilon<1/2$. The
+negative curvature contributions are supported on fixed annuli and
+bounded independently of $\epsilon$. Thus for large $m$ the weighted
+curvature $\Theta_\epsilon'$ is positive and has a uniform positive
+lower bound on the support of $\bd g$, which avoids the centers.
+
+The complete K\"ahler $L^2$ theorem \cite[Chapter~VIII]{dem} gives
+$\bd u_\epsilon=\bd g$ with
+\[
+ \int_Y |u_\epsilon|^2 e^{-\psi_\epsilon}\,\dd V
+ \ \le\ \int_Y
+ \big\langle[\Theta_\epsilon',\Lambda]^{-1}\bd g,\bd g\big\rangle
+ e^{-\psi_\epsilon}\,\dd V .
+\]
+Here $\Theta_\epsilon'$ includes the factor $i$ and $\Lambda$ is
+contraction by the metric form. For $(n,1)$ data the expression on
+the right is the inverse curvature form on the antiholomorphic index
+times the intrinsic norm density in top degree. This follows by
+diagonalizing the curvature in a unitary coframe. Thus the bound is
+independent of the auxiliary complete metric. The weights are bounded
+below by one. Pass to a weak limit in unweighted $L^2$, first retaining
+any fixed less singular weight and then using monotone convergence.
+The limit $u$ solves the equation and is integrable in squared norm
+against $|z|^{-2n}$ near both points. It is holomorphic there and
+vanishes at the centers. The desired section is $g-u$. The proof for
+a further factor is identical, choosing a strict lower bound on the
+compact annuli uniform in $\epsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:surface}]
+Fix distinct smooth points of $S$ and a compact subset containing
+them. Take $G\Subset M$ connected containing its inverse image.
+Construct $p:Y\to M$ as in Section~\ref{sec:complete}. For
+$K=\overline{p(Y)}$ take $L=\OO_M(-Z)$ with the metric of
+Proposition~\ref{prop:metric-divisor}. Apply
+Lemma~\ref{lem:point-interpolation} at the two lifted points in
+$j(G)$ with $P=p^*L$ and $B=K_Y^{-1}=p^*K_M^{-1}$ with any smooth
+base metric. The curvature of $L$ on the compact $K$ is positive
+definite and dominates the bounded negative part of the base curvature
+after multiplication by a large integer. On the two fixed annuli
+increase this integer to dominate also the cutoff terms. Thus a
+section of $p^*L^m$ exists which vanishes at one point and is nonzero
+at the other. Restrict by $j$ and use
+$\OO_M(-mZ)\subset\OO_M$ to obtain a separating function on $G$.
+By properness $G$ contains the full inverse image of a neighborhood of
+the prescribed compact. The function descends there since
+$\pi_*\OO_M=\OO_S$ by normality.
+
+For completeness, approximation at the two points works directly on
+$S$. Use a countable cover by relatively compact Stein opens. Finite
+intersections are Stein by the closed diagonal embedding into the
+product. As $H^1(S,\OO_S)=0$ the \v Cech coboundary from zero-cochains
+onto one-cocycles is a continuous surjection of Fr\'echet spaces.
+Prescribe smallness of the correcting zero-cochain at the two points
+in specified charts. The open mapping theorem requires control of only
+finitely many seminorms on finitely many pairwise intersections.
+Take the compact above to contain the closures of all charts involved,
+including the specified ones. Define a zero-cochain by restriction of
+the separating function on these charts and zero elsewhere. Its
+coboundary has all the specified seminorms zero. As in
+Lemma~\ref{lem:approx}, solve for an arbitrarily large multiple and
+divide back. The corrected zero-cocycle gives a global holomorphic
+function separating the points.
+
+Thus $S$ admits a nonconstant holomorphic function. Its fibers have
+dimension at most one by irreducibility, and are Stein by
+Lemma~\ref{lem:curve-exclusion}. Theorem~\ref{thm:vaj} now applies.
+\end{proof}

@@ -1,0 +1,571 @@
+\chapter{A Riemann domain of analytic discs}\label{ch:discs}
+
+\section{The local extension problem}\label{sec:disc}
+An analytic disc in $M$ is a continuous map $\overline\Delta\to M$
+holomorphic in $\Delta$. We allow ramification and constant maps.
+Here a Riemann domain over $M$ means a complex manifold with a locally
+biholomorphic map to $M$. We need the following form of the continuity
+principle.
+
+\begin{theorem}\label{thm:disc}
+For a connected open set $G$ in a complex manifold $M$ there are a
+connected Riemann domain $p:Y\to M$ and a holomorphic section
+$j:G\hookrightarrow Y$ with the following properties.
+\begin{enumerate}
+\item\label{itm:centers} Each $p(y)$ is the center of an analytic disc with boundary in $G$.
+\item\label{itm:local-stein} Over any coordinate ball in $M$ the components of the inverse
+image are Stein.
+\end{enumerate}
+\end{theorem}
+
+This construction uses J\"oricke's idea of representing points by
+equivalence classes of discs \cite{jor}. In her theorem $M$ is a Stein
+surface and the resulting domain describes an envelope of holomorphy.
+Here we need local Steinness for an arbitrary ambient manifold.
+Holomorphic perturbations will take place in neighborhoods of graphs,
+using Poletsky's theorem \cite{pol}. We give the construction because
+a choice of a representative disc at each point of a lifted circle
+need not be continuous. Even a choice along a whole boundary cylinder
+has to be treated. Sections~\ref{sec:tree} and~\ref{sec:contours}
+give the topological argument. The approximation in
+Section~\ref{sec:last-lift} will preserve a path of values so as to
+identify the limiting sheet.
+
+\subsection{Approximation on three compact sets}\label{subsec:approximation-on-three-compact-sets}
+Fix a smooth metric on $M$. We record the graph argument in a form
+that gives uniform control when the holomorphic maps vary.
+
+\begin{lemma}\label{lem:graph}
+Consider the following compact sets.
+\begin{enumerate}
+\item\label{itm:tree} A closed disc with finitely many finite plane trees attached at
+their roots, disjoint otherwise, with no cycles added.
+\item\label{itm:side} The subset of $\C^2$
+\begin{equation}\label{eq:side}
+ B_J=(\overline\Delta\times\{0\})\cup(J\times\overline\Delta),
+\end{equation}
+where $J$ is a proper closed arc of $\partial\Delta$.
+\item\label{itm:parameters} A compact union of such slices over a compact set of real
+parameters in $\R^l\subset\C^l$, including products with a fixed slice.
+\end{enumerate}
+Suppose $P$ is continuous into $M$ on the resulting compact $K$,
+holomorphic on the interior of the main disc and, in \eqref{eq:side},
+on every vertical open disc, separately on each slice. Then a
+neighborhood of its graph admits a holomorphic embedding $I$ into
+some $\C^N$ and there is a holomorphic submersion $R$ on a neighborhood
+of the embedded graph such that
+\[
+ R(I(z,P(z)))=P(z).
+\]
+The map $z\mapsto I(z,P(z))$ on $K$ can be approximated uniformly
+by polynomial maps. There are a fixed compact neighborhood $C$ of
+the embedded graph, a number $\delta>0$ and a continuous vector
+$v(b,x)$ for $b\in C$, $\operatorname{dist}(R(b),x)<\delta$, with
+\begin{equation}\label{eq:adjust}
+ R(b+v(b,x))=x,\qquad
+ |v(b,x)|\le C_1\operatorname{dist}(R(b),x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The planar set in \textup{(\ref{itm:tree})} has connected complement. Mergelyan's theorem
+\cite{mergelyan} supplies scalar polynomial approximation. For the
+local version one intersects with a small closed round disc. Any holes
+can be filled inside the original set and the round disc, by polynomial
+convexity of both.
+
+For \textup{(\ref{itm:side})} separate first in $z$. If $z\in\overline\Delta\setminus J$
+and $w\ne0$, use $wq(z)$ with $q$ small on $J$ and large at $z$.
+The remaining separation follows from the $w$ coordinate. This proves
+polynomial convexity. Approximate the scalar main value by a polynomial
+in $z$. Subtract the actual main value from the side function. Dilation
+in $w$ followed by Taylor sums approximates the difference uniformly
+by $\sum_{k=1}^N a_k(z)w^k$ on the side. Approximate the continuous
+coefficients on $J$ by polynomials. The proof works also on small
+pieces at a junction, using the intersection of the main disc with a
+small closed disc and a smaller vertical radius. Away from a junction
+one uses ordinary planar approximation or the same argument on a
+product with a real arc.
+
+For \textup{(\ref{itm:parameters})} a polynomial separating a point on one slice can be multiplied
+by a polynomial of the parameters equal to one there and uniformly
+small off a neighborhood of the parameter. This follows by real
+polynomial approximation. Points projecting outside the real compact
+are separated by polynomials in the parameters alone, since polynomials
+on a real compact are dense in its continuous functions. For scalar
+approximation choose a polynomial on one slice. The error stays small
+on nearby slices by compactness and continuity. Use a finite cover, a
+partition of unity in the parameter, and polynomial approximation of
+its coefficients. For local approximation first restrict to a small
+closed parameter box and the small pieces just described. The same
+reasoning applies to any compact subset of a real parameter cube.
+
+Thus $K$ has a Stein neighborhood basis, and $P$ is locally uniformly
+approximable by holomorphic maps, using small target coordinates.
+Poletsky's graph theorem \cite[Theorem~3.1]{pol} supplies a Stein
+neighborhood of the graph. Embed it as a closed submanifold by $I$
+and choose a holomorphic neighborhood retraction $r$
+\cite{gr,dg}. Then $R=\pr_M\circ I^{-1}\circ r$ is a submersion
+near the embedded graph, and the scalar argument applies to each
+coordinate of $I(z,P(z))$. On a sufficiently small compact neighborhood
+$C$ restrict $\dd R_b$ to the orthogonal complement of its kernel.
+The inverse function theorem on the corresponding affine slices,
+with parameters, gives \eqref{eq:adjust}. Uniqueness of the small
+solutions and compactness give uniform constants.
+\end{proof}
+
+The point of \eqref{eq:adjust} is that a single value of an approximating
+disc can be prescribed by adding a \emph{constant} vector to the whole
+polynomial map. The allowed error is fixed before choosing the
+polynomial. One may also translate the embedded graph of a given disc
+directly. In both cases the resulting change is uniformly small on
+the whole disc, by compactness.
+
+\section{Classes of discs and the lifting test}\label{sec:lift}
+Let $\mathcal D$ denote the space of analytic discs with boundary in
+$G$, with the uniform topology, and $\mathcal D_0$ the path component of
+the constant discs in $G$. Lemma~\ref{lem:graph} gives a continuous
+local section of the center map $e(d)=d(0)$ through every disc.
+Two discs sufficiently near a given one can be joined by a path of
+nearby discs, with fixed center if the two centers agree. Indeed embed
+both graphs in the same neighborhood, take straight segments between
+them at equal parameter values, and apply $R$. Thus $\mathcal D_0$
+is open.
+
+Use the smallest equivalence relation on $\mathcal D_0$ which identifies
+only equally centered discs and propagates equivalence along paths
+of equally centered pairs. It exists by intersection. In particular
+a path with a fixed center gives equivalent endpoints by pairing with
+the initial disc. Discs in $G$ with the same center are equivalent by
+radial contraction. This is the variant of
+\cite[Definition~3]{jor} appropriate to our space of discs.
+
+Let $Y$ be the set of classes, $q:\mathcal D_0\to Y$ the class map,
+$p([d])=d(0)$, and $j(x)$ the class of the constant disc at $x\in G$.
+A local section of $e$ through a representative followed by $q$ gives
+a chart over a small ball. If two such charts give the same class at
+one point of an overlap they agree throughout its connected component
+by propagation. In particular different classes over a point have
+disjoint charts over a common small ball. The resulting atlas is
+Hausdorff. The fixed-center path property for nearby discs gives
+continuity of $q$. Local sections through each representative make it
+open. The space of continuous maps from a compact metric space into a
+second countable manifold is second countable in the uniform topology,
+so the same holds for $Y$. It is connected and $p$ is locally
+biholomorphic. The section $j$ is holomorphic.
+
+For comparison, L\'arusson and Poletsky \cite[\S3, Theorem~6]{lap}
+consider homotopies through discs of fixed center. Their construction
+of a complex manifold from the quotient assumes that it is Hausdorff.
+Here every such homotopy in $\mathcal D_0$ identifies its endpoints,
+and propagation also identifies endpoints of pairs whose common
+center moves. This last requirement gives separation of distinct
+sheets in the preceding chart argument. We make no assertion that
+the two equivalence relations agree.
+
+\begin{lemma}\label{lem:disc-recenter}
+Each $d\in\mathcal D_0$ has a lift to $Y$ through $[d]$ agreeing
+with $j\circ d$ on a boundary collar. The lifts depend continuously
+on the disc, including at the boundary.
+\end{lemma}
+\begin{proof}
+For $z\in\Delta$ use the class of $d\circ\varphi_z$, where
+$\varphi_z(w)=(w+z)/(1+\bar z w)$. Along any path from a constant
+disc to $d$ a common boundary collar maps into $G$. For $z$ in the
+open part of that collar pair the recentered discs along the path
+with the constant discs at their centers. Equivalence propagates, so
+the lift equals $j\circ d$ there and extends to the circle. The
+equality propagates also along paths inside the component of $d^{-1}(G)$
+adjacent to the boundary. On a compact family a common collar maps into
+$G$ and the equality holds throughout it on every member. This proves
+the stated continuity, for instance by applying it to each convergent
+sequence together with its limit.
+\end{proof}
+
+\begin{lemma}\label{lem:lift-test}
+For local Steinness of $p$ it suffices to prove the following assertion.
+Suppose $F_t:\overline\Delta\to M$, $0\le t\le1$, is a continuous
+family of analytic discs with a continuous lift on
+\begin{equation}\label{eq:cylinder}
+ ([0,1)\times\overline\Delta)\ \cup\ ([0,1]\times\partial\Delta).
+\end{equation}
+Then the lift extends over the full cylinder.
+\end{lemma}
+\begin{proof}
+We recall the boundary distance argument for the Levi problem on
+Riemann domains \cite{oka,dg}. Over a coordinate ball fix one component
+of the inverse image and write $\delta(y)$ for the largest radius of
+an open Euclidean ball about $p(y)$ contained in the coordinate ball
+on which the inverse branch through $y$ exists. The function is
+positive and continuous by restriction of branches to smaller balls.
+For a disc in the component let $f$ be its projection. Suppose
+$\Re H$ majorizes $-\log\delta$ along the lifted boundary, with $H$
+holomorphic on a neighborhood of $\overline\Delta$. For a constant
+vector $v$ with $|v|<1$ consider
+\[
+             f(z)+t e^{-H(z)}v,\qquad 0\le t\le1 .
+\]
+Its boundary has the specified lifts by the inverse branches and
+its interior stays in the coordinate ball by convexity. Existence of
+a lift along this deformation is open in time by compactness of a
+lifted disc and the local inverse theorem. More explicitly, cover
+the parameter disc by finitely many inverse charts, shrink to closed
+pieces and use uniqueness on their overlaps for sufficiently small
+uniform perturbations. It is closed by \eqref{eq:cylinder}. The
+resulting lifts vary continuously with $v$ by the same finite-chart
+argument along the compact homotopy. Their centers give an inverse
+branch over the ball of radius $|e^{-H(0)}|$. Hence $-\log\delta$
+satisfies harmonic comparison on discs, by uniform approximation
+of continuous boundary values by trigonometric polynomials. It is
+plurisubharmonic. Oka's theorem for pseudoconvex Riemann domains over
+Euclidean space now gives Steinness.
+\end{proof}
+
+We prove the lifting assertion. Prepend a family so that the first disc
+is constant in $G$ with its standard lift. To do so contract the first
+lifted disc to its center and join the center to $j(G)$ by a path in
+$Y$, then reverse this construction. Denote by $g(t,\zeta)$ the given
+lift on the side of the cylinder.
+
+\section{Representatives on a boundary cylinder}\label{sec:tree}
+We adapt the trees and homotopies in \cite[\S\S5,8,9]{jor}.
+
+\subsection{Contours}\label{subsec:contours}
+A finite ordered rooted tree has a contour which runs from the root
+around the tree and back, once in each direction over each edge,
+visiting children in their prescribed order. Realize it in the plane
+in that order. A decorated tree has a continuous map from the tree
+into $Y$, and a continuous choice of representative in $\mathcal D_0$
+along the contour, mapping by $q$ to the indicated tree value on
+each visit. The initial and terminal representatives may be different
+over the root.
+
+\begin{lemma}\label{lem:connector}
+Two discs over one point of $Y$ can be connected by such a decorated
+tree, with the given initial and terminal representatives.
+\end{lemma}
+
+\begin{proof}
+Being connectible in this way is an equivalence relation. Reverse a
+contour with reflected order for symmetry and concatenate trees at
+their roots for transitivity. A path of pairs with matching centers
+propagates this relation. Indeed their classes remain equal by
+definition of $Y$. Add one edge from the new root to the old root,
+traversing the first path backwards and the second forwards. The class
+along this edge is well defined. The minimality in the definition of
+the disc equivalence relation gives the assertion.
+\end{proof}
+
+\subsection{Boundary data for the family}\label{subsec:the-family-to-be-built}
+We permit a change of time by a continuous nondecreasing surjection
+of the unit interval onto itself. A constant subinterval will be
+called a pause. There will be no
+pause at $1$. We seek a continuous family of the following data.
+\begin{itemize}
+\item The closed disc together with finitely many plane trees attached
+to its circle, denoted by $K_t$. Traversing its contour means following
+the circle counterclockwise and inserting the contours of the trees.
+\item A continuous map $P_t:K_t\to M$ equal to $F_t$ on the disc,
+with a lift to $Y$ on the trees agreeing with $g$ at their roots.
+The main disc and its boundary keep their original lifts where defined.
+\item A continuous choice $a_t$ of representatives along the contour
+over this lift. At the initial time all the data can be taken constant
+over the point $F_0(0)$.
+\end{itemize}
+In the construction an edge of length zero is contracted. The maps
+are continuous on the resulting families, including at contractions.
+For contour data this means continuity in the order of traversal,
+allowing intervals on which all data are constant to be suppressed.
+
+Take a finite rectangular grid in $[0,1]\times\partial\Delta$ fine
+enough that on each closed rectangle $g$ has a continuous representative
+in $\mathcal D_0$ by a local section of $q$. On the first time strip
+use the constant discs over $g$ in $j(G)$, possible by compactness and
+openness of $j(G)$. At each change of time strip pause the main disc.
+Replace the representatives on one closed angular arc at a time by
+those for the next strip. Trees already at the endpoints are kept,
+in their original order. Thus the operation only has to deal with
+one arc, with no tree in its interior.
+
+On the arc, parametrized by $0\le s\le1$, write $a(s)$ for the old
+representatives, $b(s)$ for the new ones. Their classes agree at each
+$s$. Choose a decorated tree $C$ from $a(0)$ to $b(0)$ by Lemma~\ref{lem:connector}.
+We call it a connector.
+
+\subsection{Inserting a connector and its reverse}\label{subsec:inserting-a-connector-and-its-reverse}
+First insert $C$ followed by its mirror reverse at $s=0$, immediately
+before the old arc. This insertion is continuous. Run a prefix of the
+decorated contour of $C$, then precisely that prefix backwards. Grow
+the prefix from length zero to full length. To see the tree behind
+this contour, take the path from the root to the current point as a
+spine. Each already completed side subtree is attached to the spine
+in two copies, on the forward and return sides, in the indicated
+orders. When the current point returns along an edge, its remaining
+spine length decreases while two copies of the traversed part grow,
+one on either side. Equivalently the two copies meet at the current
+point and the path to it is shared. At a vertex only edges of length
+zero change in this description. At the end there are precisely $C$
+and its reverse, joined at the root. The labels are those of the
+prefix and its reverse. They match continuously at the turning point.
+
+\subsection{Sweeping the cut}\label{subsec:sweeping-the-cut}
+Keep the first copy $C$ at $0$. For $0\le u\le1$ use $b$ on $[0,u]$
+and $a$ on $[u,1]$. At $u$ attach one edge leading back along the
+parameter arc to $0$, with the reverse copy of $C$ attached at its
+far end. The outgoing label goes from $b(u)$ to $b(0)$, the connector
+goes to $a(0)$, and the returning label runs to $a(u)$. Both visits
+to an edge point have the same class, so the tree map is single valued.
+The new edge starts at length zero. At $u=1$ the change is complete.
+
+Between pauses the representatives move on each closed rectangle. To
+keep each vertex connector, extend it by a single new root edge along
+the time path back to the start of the strip, using the two adjacent
+representatives on its two sides. This is again continuous and starts
+at length zero. The finite construction gives all the required data.
+
+\section{Planar realization and boundary continuity}\label{sec:contours}
+We give details about planar realization and its parametrization.
+They ensure that the holomorphic approximations below really do work
+for a whole interval of discs.
+
+\subsection{Realization}\label{subsec:realization}
+The preceding operations give finitely many elementary motions of
+ordered plane trees. During each motion the roots move in circular
+order, and edges may shrink at its endpoints. The new root edges in
+the construction and the new branches in the prefix construction
+can be placed in small exterior sectors at their vertices. A split
+of a vertex into two by a short edge is possible because the branches
+assigned to each new vertex are consecutive in cyclic order. In a small
+disc about the vertex keep the endpoints on its boundary fixed, separate
+the two vertices slightly, and join each group to its vertex in order,
+with the short edge between them. One can use a separating chord between
+the two groups and put the new vertices on opposite sides very near
+the old point. At a moving root use a half disc in a collar chart. If several roots
+coincide at the instant of a change, keep their separate orders as
+consecutive blocks in the order at the common root. This is possible
+because the sweep inserts its branches between the two pieces of
+the arc being replaced.
+Perform successive local splits in nested smaller discs if necessary.
+A contraction is the reverse operation.
+
+This gives the required motions near either endpoint of each
+combinatorial interval. Between them, move the roots by a collar
+isotopy. Two realizations of the same ordered forest with fixed roots
+are isotopic fixing the disc. For example, thicken the edges to narrow
+bands and the vertices to small discs, map corresponding neighborhoods
+in order, and extend over the remaining annulus out to a large circle
+by the planar Schoenflies theorem. The extension can be chosen with
+zero twist by adjusting in the outer collar, hence isotopic to the
+identity relative to both boundary circles. This gives the intermediate
+motion. We use tame planar arcs throughout. The sets $K_t$ now vary
+continuously in Hausdorff distance. The maps $P_t$ are continuous on the total compact, since the projected
+values agree on all identified points at a contraction.
+
+The compacta $K_t$ are uniformly locally connected.
+Indeed along a converging sequence of times in one combinatorial interval
+use a fixed abstract disc with finitely many attached parameter edges,
+allowing the attachment points to move. In the limit the only
+identifications are contractions of connected edges or the meeting of
+roots along a shrinking circle arc. Two points tending to the same
+point are thus joined by continua of diameters tending to zero.
+This sequential criterion gives the stated uniformity by compactness.
+
+\subsection{Exterior parametrization}\label{subsec:exterior-parametrization}
+Let $\Psi_t$ map the exterior of the closed unit disc conformally onto
+the exterior of $K_t$ in the sphere, normalized at infinity with positive
+leading coefficient. The boundary values parametrize the contour,
+including both sides of every edge. On compact subannuli of
+$1\le |w|<\infty$ they depend jointly continuously on $(t,w)$.
+This follows from the Carath\'eodory kernel theorem and the boundary
+continuity criterion for Riemann maps \cite{pom}, as detailed next.
+
+For clarity, invert about zero so the normalized maps go from the disc
+into bounded domains containing a fixed disc about zero. Kernel
+convergence follows from Hausdorff convergence of the full compacta
+and the connectedness of each exterior. Their complements are uniformly
+locally connected. Here is the boundary estimate. On circles of radii
+between $r^2$ and $r$ about any point of the unit circle, Cauchy--Schwarz
+and the uniform area bound give a crosscut of image length at most
+$C/\sqrt{\log(1/r)}$. Its endpoints can be joined in the complement of
+the image domain by a continuum of uniformly small diameter. The cap
+cut off from zero maps into a uniformly small ball about that continuum.
+Indeed the crosscut with the joining continuum separates that cap from
+zero by planar separation, and zero stays a fixed distance from the
+boundary. Equivalently, for the present finite trees and circle one can
+join the endpoints by a simple arc of small diameter in the complement
+and use the Jordan curve theorem, allowing coincident endpoints.
+Each individual map extends to the circle by local connectivity.
+This proves equicontinuity there, hence the asserted joint continuity.
+
+The labels of representatives on the exterior parametrizations are
+continuous as well. On one combinatorial interval use arc parameters
+in traversal order. Comparing with exterior parameters gives increasing
+circle reparametrizations. At a limiting time take a subsequential limit
+of their graphs as monotone relations, fixing a base point on a free
+circle arc. Any jump must traverse a constant part of the limiting
+contour, by joint continuity of $\Psi_t$. Those parts have constant
+labels by construction. Conversely the exterior map cannot be constant
+on any open arc by boundary uniqueness. Suppressing constant portions
+of the limiting combinatorial contour therefore gives an increasing
+homeomorphism of parameters. It is unique. Indeed two such
+identifications would differ by an increasing automorphism fixing the
+free arc and preserving every value of the limiting contour. Each
+value has finitely many visits, so the ordered set of visits to each
+point would be fixed pointwise. This proves continuity of the labels
+also at contractions.
+
+\subsection{A tip over $G$}\label{subsec:a-tip-over-g}
+Choose a fixed exterior angle whose final point is on a free circle
+arc. Follow the label $a_t$
+at this angle through time. Attach one extra edge along the image by
+$\Psi_t$ of the radial segment from radius $1$ to $2$ at this angle.
+In the outgoing direction use the labels $a_{(1-s)t}$, $0\le s\le1$,
+and return with the reverse labels. The tip has the original constant
+disc in $G$ as its label. This gives a continuous extension, also when
+the root passes a vertex, since the prescribed angle chooses the sector.
+The augmented compacta still vary continuously and are
+uniformly locally connected. In fact the edge is a continuously varying
+simple arc disjoint from the old set except at its root. In the
+sequential criterion above a point on the edge approaching the old
+set must have its radial parameter tending to one, and the segment to
+the root then has diameter tending to zero. At the last time it is attached to an ordinary circle point. In the
+last time strip the old roots stay at finitely many fixed circle points,
+so this remains true for a short final interval.
+
+\section{Two approximations and the limiting sheet}\label{sec:last-lift}
+Keep the notation $K_t,P_t$ for the augmented data, and let
+$\Xi_t$ be the exterior map for the augmented compact. The added edge
+can be parametrized in the old exterior circle order by inserting its
+outgoing and returning traversals at the fixed angle. Thus the same
+boundary continuity argument applies, with no need to count how often
+the root passes a vertex. By continuity and the tip label, the discs
+labeling a uniform small contour neighborhood of the tip have their
+entire images in a fixed compact subset of $G$.
+
+\subsection{The first approximation}\label{subsec:the-first-approximation}
+Apply Lemma~\ref{lem:graph} to the compact family $K_t$ with values $P_t$.
+Obtain maps $R_0(B(t,z))$ with $B$ polynomial, uniformly close to
+$P_t$ and defined on a neighborhood of the whole family. We may
+also add a small constant vector $v$ to $B$. The range of allowable
+$v$ is fixed using the compact graph \emph{before} the approximation.
+For a sufficiently small fixed $\tau>0$ let $U_t$ be bounded by
+\[
+ c_t(\theta)=\Xi_t((1+\tau)e^{i\theta}).
+\]
+These are Jordan domains with analytic boundaries, containing $K_t$.
+Their closures are uniformly near $K_t$ as $\tau\downarrow0$, by joint continuity of the exterior maps. Indeed the annular strip
+between $K_t$ and $c_t$ has this parametrization up to the boundary. Thus the maps are holomorphic on neighborhoods of the
+closures. At $c_t(\theta)$ their values are close to
+$P_t(\Xi_t(e^{i\theta}))$.
+
+We need to move the centers of the original boundary labels to these
+new boundary values, preserving continuity and keeping all boundaries
+in $G$. For this use Lemma~\ref{lem:graph} on the compact family of labeling discs
+indexed by $t,\theta$. The circle parameter can be treated as
+$(\cos\theta,\sin\theta)$ in a real square. The scalar approximation
+in Lemma~\ref{lem:graph} works for any compact subset of a real parameter cube
+by polynomial approximation of continuous functions there. Thus
+sufficiently small changes of centers can be performed for the whole
+family with uniformly small changes of discs. The size can be fixed
+before choosing $B,v,\tau$. The tip neighborhood still has its full
+discs in $G$, and all maps and labels at the initial time still have
+image in $G$.
+
+\subsection{Parametrization}\label{subsec:parametrization}
+Mark the image in $\partial U_t$ of the tip angle for $\Xi_t$.
+The tip angle is continuous. It is the unique boundary parameter
+mapping to the end of the added edge. Use Riemann maps
+$\lambda_t:\overline\Delta\to\overline U_t$ fixing $0$ and taking
+$1$ to the mark. They and their inverses vary continuously, by kernel
+convergence and boundary continuity for the smooth family at this
+fixed $\tau$. The labels near $1$ now have image wholly in $G$ on
+a common nondegenerate closed arc $\Gamma$ with $1$ in its interior.
+
+Fix $z_*\in\Delta$ on the last main disc. For $t_0\le t\le1$, with
+$t_0<1$ sufficiently near $1$, the extra edge has its root on an
+ordinary part of the main circle. Take the following paths in
+$\overline U_t$, with a continuous parameter $0\le s\le1$.
+\begin{enumerate}
+\item\label{itm:tip-path} From $z_*$ go on the straight segment to the root, then along
+the extra edge to its tip.
+\item\label{itm:tip-continuation} Continue from the tip to the mark on $\partial U_t$ by the
+short radial arc under $\Xi_t$.
+\end{enumerate}
+Denote the paths by $z(t,s)$. They are in the interior up to the
+last endpoint. Set $x(t,s)=P_t(z(t,s))$ for the first part, and keep
+the tip value constant on the last arc. For $t<1$ this path of target
+values has the prescribed lift from the lifted main disc through
+the edge to $j(G)$. It starts over $F_t(z_*)$.
+
+On the first part $R_0(B(t,z(t,s)))$ is uniformly close to $x(t,s)$
+by approximation. On the last arc this follows by taking $\tau$
+sufficiently small. Hence the adjustment in \eqref{eq:adjust} supplies a
+continuous $v(t,s)$ in the allowable range, so that
+\[
+ R_0\big(B(t,z(t,s))+v(t,s)\big)=x(t,s).
+\]
+Extend $v$ for $t\le t_0$ by its values at $t_0$. The maps
+\[
+ f_{t,s}(z)=R_0\big(B(t,\lambda_t(z))+v(t,s)\big),\qquad |z|\le1,
+\]
+are continuous in $(t,s)$, holomorphic in $z$ in the disc. They
+have continuous boundary labels $a_{t,s,\zeta}$ centered at
+$f_{t,s}(\zeta)$ by the preceding construction. The full images of the labels over
+$\Gamma$ lie in $G$. The base maps and labels for $t=0$ have image
+in $G$. For $t\ge t_0$ we have
+\[
+ \xi(t,s)=\lambda_t^{-1}(z(t,s)),\qquad
+ f_{t,s}(\xi(t,s))=x(t,s).
+\]
+The compact set of these parameters $\xi(t,s)$ meets the unit
+circle only at $1$.
+
+\step{Order of choices}
+There are two approximations. At this stage the first is finished.
+The extra parameter $s$ was introduced so the values along the
+specified path are exact \emph{before} taking a new graph neighborhood.
+This avoids any assumption that the second neighborhood has a radius
+of adjustment large enough to absorb the first approximation error.
+
+\subsection{The missing arc}\label{subsec:the-missing-arc}
+Choose an open arc $I$ containing $1$ with $\overline I$ in the
+interior of $\Gamma$. Take $J=\partial\Delta\setminus I$. On the set
+$B_J$ of \eqref{eq:side} use the map with main value $f_{t,s}(z)$ at $(z,0)$
+and side value $a_{t,s,\zeta}(w)$ at $(\zeta,w)$ for $\zeta\in J$.
+These agree at their intersections. Lemma~\ref{lem:graph} gives a fixed
+submersion $R_1$ and uniformly close approximations $R_1(P(t,s,z,w))$
+with $P$ a polynomial approximation to the embedded graph.
+Their ranges before applying $R_1$ lie near a fixed compact of its domain.
+
+Take $h$ holomorphic on $\Delta$ and smooth up to the circle, with
+real part given by the harmonic extension of a smooth nonnegative
+function positive on $\overline I$ and supported inside $\Gamma$.
+For $b_m(z)=\exp(-m h(z))$ the following facts hold.
+\begin{itemize}
+\item $|b_m|=1$ off $\Gamma$ on the circle. On $\Gamma\setminus I$
+the whole labeling disc is allowed, and on $\overline I$ we have
+$b_m\to0$ uniformly.
+\item The graphs $(z,b_m(z))$ approach $B_J$ uniformly in distance.
+This follows by considering limiting base points on $J$ and off $J$.
+Also $b_m(\xi(t,s))\to0$ uniformly for $t\ge t_0$.
+\end{itemize}
+Thus for a sufficiently good approximation and then large $m$, the
+discs $R_1(P(t,s,z,b_m(z)))$ have boundaries a uniform positive
+distance inside $G$. At $t=0$ the full discs are in $G$. At $\xi(t,s)$
+the values are uniformly close to $x(t,s)$. Apply \eqref{eq:adjust} once more,
+adding small constant vectors to $P$ for $t\ge t_0$, extended to
+earlier times by the values at $t_0$. This corrects these center-path
+values exactly while retaining the two conditions concerning $G$.
+
+Call the resulting discs $d_{t,s}$. They are in $\mathcal D_0$ by
+continuity from $t=0$. Evaluate their lifts from Lemma~\ref{lem:disc-recenter} at $\xi(t,s)$,
+using $j$ on the final boundary. This gives a continuous lift of
+$x(t,s)$, also for $t=1$. For $t<1$ it agrees with the prescribed
+lift by uniqueness along $s$ starting at $s=1$, where both lifts use $j$. In particular
+the original lift of $F_t(z_*)$ converges in $Y$ as $t\to1$.
+A local inverse of $p$ near this limit lifts a small product neighborhood
+of $(1,z_*)$, agreeing on the connected overlap at $t<1$. Such lifts
+glue by continuity. At each point of the last boundary circle they agree
+with the specified lift, using a local chart there and the connected
+overlap at earlier times. Removing the pauses causes no change near $1$.
+This proves the lifting assertion of Lemma~\ref{lem:lift-test} and completes the proof of Theorem~\ref{thm:disc}. \hfill$\square$

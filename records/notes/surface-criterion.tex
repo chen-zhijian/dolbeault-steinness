@@ -1,0 +1,1695 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Dolbeault vanishing on complex surfaces},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}The surface criterion}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Working proof\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\begin{document}
+\hd{01\quad MAIN RESULT}{Dolbeault vanishing on complex surfaces}
+\claim{Proposed surface theorem}
+Let $X$ be a complex manifold of complex dimension two. Suppose
+\begin{equation}\label{V}\tag{V}
+ H^q(X,\Om_X^p)=0\qquad(q>0,\ 0\le p\le2).
+\end{equation}
+Then $X$ is Stein.
+
+This is a working proof for scrutiny. In particular, no ambient Stein
+manifold or plurisubharmonic exhaustion of $X$ is assumed. Appendices A and B supply the two technical arguments. Appendix C
+extends the conclusion to normal surfaces. The general question in
+higher dimension is discussed separately.
+We work on one connected component of $X$.
+
+\sub{How to read the argument}
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item Cohomology bounds the images of holomorphic disks in terms of
+their whole boundaries. Appendix A constructs a locally Stein Riemann
+domain $p:Y\to X$ containing a copy of any prescribed relatively
+compact domain $G$, with $p(Y)$ contained in a compact subset of $X$.
+Only the projection is asserted to be bounded in this sense.
+\item A positive current $T$ of type $(1,1)$ annihilating
+$i\partial\bd$ on functions is the obstruction to a strictly
+plurisubharmonic function near its compact support. By Appendix B
+we can complete it to a closed compactly supported real current
+$S=T+\alpha+\bar\alpha$ with
+\[
+ Q(S)\ge2\|\alpha\|_2^2,\qquad \alpha\text{ of type }(2,0).
+\]
+Here $Q$ is the intersection form on compactly supported cohomology.
+First this proves the existence of K\"ahler metrics near every compact.
+\item Take $G$ large enough to contain $\supp S$. The metric near
+$\overline{p(Y)}$ supplies a complete K\"ahler metric on $Y$ of infinite
+volume. Its $L^2$ Hodge decomposition gives the reverse bound with
+$\alpha$ replaced by its holomorphic projection. Thus $\alpha=0$.
+Cohomology already rules out compactly supported positive closed
+currents, so $T=0$.
+\item We now have strictly plurisubharmonic functions near every
+compact. Applied over the same kind of Riemann domain, the $L^2$
+method separates points on $G$. Approximation gives global separation
+on $X$ and a cohomological criterion finishes the proof.
+\end{enumerate}
+
+The two uses of the Riemann domain are different. A local K\"ahler
+metric suffices for the intersection argument. A strictly
+plurisubharmonic function enters only after that argument.
+\newpage
+\hd{02\quad COHOMOLOGY}{Approximation and compact primitives}
+The surface is noncompact. On a compact connected surface integration
+detects a nonzero element in $H^2(X,K_X)$, contrary to \eqref{V}.
+Write $A^{p,q}$ for the Fr\'echet space of smooth forms on $X$, with
+its topology of smooth convergence on compacta. We use the Dolbeault
+isomorphism and the open mapping theorem.
+
+\claim{Lemma 1}
+Given a compact $B\subset X$, there is a compact $L\supset B$ such
+that functions holomorphic on neighborhoods of $L$ can be uniformly
+approximated on $B$ by global holomorphic functions.
+\begin{proof}
+The map $\bd:A^{0,0}\to Z^{0,1}_{\bd}$ onto the closed forms is
+surjective by \eqref{V}. The image of the open set
+$\{u:\sup_B |u|<1\}$ contains a neighborhood of zero specified by
+finitely many seminorms on some compact $L\supset B$. Given a
+function holomorphic near $L$, use a smooth cutoff to extend it to
+a smooth $F$ on $X$ unchanged near $L$. All scalar multiples of
+$\bd F$ satisfy the seminorm bounds. Solve for a large multiple
+and divide back to obtain $\bd u=\bd F$ with $\sup_B|u|$ as small
+as desired. Use $F-u$.
+\end{proof}
+
+\claim{Lemma 2}
+Every compactly supported $\bd$-closed $(1,1)$-current on $X$ is
+$\bd u$ for a compactly supported $(1,0)$-current $u$. Every compactly
+supported real $\dd$-closed $(1,1)$-current is $i\partial\bd h$ for
+a compactly supported real distribution $h$.
+\begin{proof}
+The map $\bd:A^{1,1}\to A^{1,2}$ is onto and its kernel is the image
+of $\bd:A^{1,0}\to A^{1,1}$ by \eqref{V}. The current annihilates
+this kernel, hence factors continuously through the map by open
+mapping. This gives $u$ by duality.
+
+For a real closed $T=\bd u$, the compactly supported distribution
+$\partial u$ is holomorphic since $\partial T=0$, hence is zero.
+Thus $\dd u=T=\dd\bar u$ and $a=i(u-\bar u)$ is closed. Now
+$H^3(X,\C)=0$, since holomorphic de Rham cohomology is computed
+by global sections by \eqref{V}. The universal coefficient theorem
+and Poincar\'e duality give $H_c^1(X,\R)=0$. Consequently
+$a=\dd h$ for a compactly supported real distribution, and
+$\partial h=iu$ gives $i\partial\bd h=T$.
+\end{proof}
+
+A positive such $T$ must be zero. The plurisubharmonic representative
+of $h$ is zero off a compact set and attains its maximum. In particular
+there are no compact complex curves, by applying this to integration
+currents.
+\newpage
+\hd{03\quad COHOMOLOGY}{Uniform confinement of analytic disks}
+\claim{Lemma 3}
+For each compact $B\subset X$ there exists a compact $L\supset B$
+containing every closed analytic curve in $X\setminus B$ having
+compact closure in $X$. Consequently all continuous closed disks in
+$X$, holomorphic on the interior with boundary in $B$, have image in $L$.
+
+\begin{proof}
+Fix a smooth cutoff $\chi$ equal to zero near $B$ and one off a larger
+compact $B'$. For a curve $A$ as in the statement set
+$T=\chi[A]$ extended by zero, $R=\bd T$. Then $R$ is an order-zero
+current supported on $B'$ and annihilates every $\bd$-closed smooth
+$(1,0)$-form. By \eqref{V} the map $\bd:A^{1,0}\to Z_{\bd}^{1,1}$
+is surjective. As in Lemma 1 the image of $\{g:\|g\|_{C^0(B')}<1\}$
+contains a neighborhood of zero controlled by a fixed $C^k$ seminorm
+on a fixed compact $L_0$. Therefore the functional
+$\bd g\mapsto R(g)$ is bounded by a multiple of this seminorm. The
+multiple may depend on $A$, but the compact does not. Hahn--Banach
+gives $P$ supported on $L_0$ with $\bd P=R$. By Lemma 2,
+\[
+ T-P=\bd u,\qquad u\text{ compactly supported of type }(1,0).
+\]
+Enclose $B'\cup L_0$ in a compact $L$ with no relatively compact
+complement components, by filling bounded holes of a smooth compact
+domain. In each component of $X\setminus L$ the complement of $A$
+is connected. There $u$ is holomorphic, and zero near infinity. At a
+smooth point of $A$ outside $L$, with local defining equation $z_1=0$,
+the residue formula makes $u$ equal to a nonzero constant times
+$\dd z_1/z_1$ plus a holomorphic form. This contradicts its vanishing
+off $A$. Hence $A\subset L$.
+
+For a nonconstant disk the restriction over $X\setminus B$ is proper,
+since the boundary maps into $B$. The proper mapping theorem shows
+its image there is an analytic curve with compact closure in $X$,
+if nonempty. Constant disks are immediate.
+\end{proof}
+
+\claim{Consequence}
+For every relatively compact connected open $G\subset X$, Appendix A
+gives a connected Riemann domain $p:Y\to X$ with $j:G\hookrightarrow Y$,
+$p\circ j=\mathrm{id}$, with the disk lifting property of page A4 and
+\[
+                         \overline{p(Y)}\ \text{compact in }X .
+\]
+Indeed apply Lemma 3 to $B=\overline G$. The use of a surface here
+is essential to this proof. A curve on a surface is a hypersurface.
+\newpage
+\hd{04\quad POSITIVITY}{K\"ahler metrics on compact neighborhoods}
+\claim{Lemma 4}
+Each compact subset of $X$ has a neighborhood with a K\"ahler metric.
+In fact one can take the metric form to be the restriction of a
+global closed smooth real $(1,1)$-form.
+
+\begin{proof}
+If no such form is positive definite on a compact $K$, separate the
+restrictions of all these forms from the open positive cone in the
+space of continuous real $(1,1)$-forms on $K$, with the uniform norm.
+Hahn--Banach gives a nonzero positive $(1,1)$-current $T$ supported
+on $K$, annihilating every smooth real closed $(1,1)$-form on $X$.
+Indeed a continuous functional on the restrictions is a current of
+order zero, and the positivity is with respect to the usual cone
+of Hermitian forms. In particular $i\partial\bd T=0$.
+
+Apply Appendix B. Write $S=T+\alpha+\bar\alpha$ for the resulting
+closed real compactly supported current. Its compactly supported
+cohomology class maps to an ordinary real class represented by
+a smooth real closed $(1,1)$-form $A$. To see this, take a smooth
+compactly supported real closed representative $B$ of the original
+class, and solve $\bd b=B^{0,2}$ for a smooth $(0,1)$-form by
+\eqref{V}. Set $A=B-\dd(b+\bar b)$. Pairing against the compactly
+supported $S$ gives
+\[
+ 2\|\alpha\|_2^2\ \le\ Q(S)
+ =\int_X S\wedge A=\int_X T\wedge A=0 .
+\]
+The middle equality uses bidegrees. We obtain $\alpha=0$ and hence
+$T$ is closed, contradicting Lemma 2.
+\end{proof}
+
+\sub{Two separation arguments}
+This first separation tests against all closed real $(1,1)$-forms.
+For a strictly plurisubharmonic function one must restrict the test
+space to $i\partial\bd$ of real functions. A separating current may
+then pair nontrivially with $A$ above. To deal with it we put the
+whole compact support of $S$ into a complete K\"ahler surface.
+
+The disk construction gives a copy of the support in $Y$. It also
+bounds the \emph{projection} of $Y$ in $X$, so that Lemma 4 supplies
+a K\"ahler metric near its entire projected closure. The next two
+pages explain how to make the pullback metric complete and why the
+resulting volume is necessarily infinite.
+\newpage
+\hd{05\quad COMPLETENESS}{A function measuring the size of a sheet}
+Let $p:Y\to X$ be a Riemann domain from page 3. Write $\omega_0$ for a
+K\"ahler form near $L=\overline{p(Y)}$ provided by Lemma 4, and
+$\omega=p^*\omega_0$.
+
+\sub{Local radii}
+Take a coordinate ball $V$ meeting $L$. For $y\in p^{-1}(V)$ let
+$r(y)>0$ be the largest radius of an open coordinate polydisk centered
+at $p(y)$ in $V$ admitting a section through $y$. Sections of increasing
+radii agree by uniqueness. This radius is finite and locally continuous,
+by re-centering in both directions over a smaller polydisk.
+
+The function $-\log r$ is plurisubharmonic. Here is a direct verification
+using the test on page A4. Take a closed analytic disk
+$d:\overline\Delta\to p^{-1}(V)$ and a scalar function $h$ holomorphic
+near $\overline\Delta$ with $|h|<r(d)$ on the circle. For each vector
+$v$ of polydisk norm at most one use the family, in coordinates,
+\[
+ z\longmapsto p(d(z))+t\,h(z)v,\qquad 0\le t\le1.
+\]
+It stays in the coordinate ball by the boundary inequality and
+convexity. Its boundaries lift continuously by the defining sections
+of the radii. Starting at $d$, lift the full disks by continuation in
+$t$. The set of times reached is open for small changes of the disk
+by compactness and the local inverse property. The lifting test
+prevents a first failure time, including time one. Lifts vary
+continuously with $v$ as well, by compactness along each lifted path.
+At $z=0$ their values thus give a section over the polydisk of radius
+$|h(0)|$ when this is nonzero. Consequently $r(d(0))\ge |h(0)|$.
+Approximate $\log r(d)$ on the circle from below by real trigonometric
+polynomials and use the exponentials of their holomorphic extensions
+in the sense of real parts. This gives the submean inequality.
+
+\sub{Patching}
+Choose finitely many nested balls $W_i\Subset U_i\Subset V_i$ with the
+$W_i$ covering $L$. Let $u_i=-\log r_i$ using $V_i$. On overlaps of
+the $U_i$ the $u_i$ differ by uniformly bounded amounts. Indeed small
+polydisks contain one another after a fixed reduction of radius under
+coordinate change on the compact overlaps. The radii are bounded
+above, so truncating at a fixed small radius does not affect the
+comparison up to constants. Choose smooth $\psi_i$ on $U_i$ equal
+to zero on $W_i$ and to a sufficiently large negative constant near
+$\partial U_i$. Set $u=\max_{i:p(y)\in U_i}(u_i+\psi_i\circ p)$.
+Terms disappear only where they are strictly dominated.
+\newpage
+\hd{06\quad COMPLETENESS}{Why the volume must be infinite}
+The function $u$ is continuous, bounded below and satisfies
+$i\partial\bd u\ge-C\omega$ locally by the maximum construction. Near
+each point over $W_i$ it differs from $u_i$ by a bounded amount
+uniformly in the sheets. Smooth it to within one using Richberg
+approximation for continuous strictly $(C+1)\omega$-plurisubharmonic
+functions. This form of the theorem follows by using local potentials
+of $(C+1)\omega$ in the regularized maximum construction. After adding
+a constant obtain a smooth $f\ge2$ with
+$i\partial\bd f\ge-C'\omega$ and the same bounded-difference property.
+
+\claim{Lemma 5}
+There is a complete K\"ahler form $\omega_Y\ge\omega$ on $Y$. Every
+such complete metric has infinite volume.
+\begin{proof}
+Use the function $\chi(t)=t-\log t$ for $t\ge2$. Its first derivative
+is positive and bounded by one, and its second derivative is $1/t^2$.
+Thus
+\[
+ \omega_Y=(C'+1)\omega+i\partial\bd \chi(f)
+       \ \ge\ \omega+i\partial\log f\wedge\bd\log f .
+\]
+Any finite-length path has a projected limit in $L$ and bounded
+$\log f$. Choose $W_i$ containing this limit. The sheet radii $r_i$
+on the tail are bounded away from zero. From a sufficiently late point,
+the projection stays in one of these polydisks, so the path agrees
+with the corresponding section by uniqueness and has a limit.
+This proves completeness.
+
+If the volume were finite, $p_*[Y]$ would be a compactly supported
+current of degree zero on $X$, defined by integration of pullbacks
+of top forms. It would be closed. Indeed for a compactly supported
+smooth three-form $\eta$ on $X$, both $p^*\eta$ and $p^*\dd\eta$ are
+bounded for $\omega_Y$ by domination and compactness of $L$. Use
+cutoffs of the complete distance to a fixed point with compact
+support, tending to one, with gradient bounded by $2/R$. Lipschitz
+cutoffs suffice by local smoothing. Stokes' theorem and finite volume
+then give $\int_Y p^*\dd\eta=0$. A closed degree-zero current on the
+connected $X$ is constant. Compact support on noncompact $X$ makes it
+zero. Yet it evaluates positively on a nonnegative volume test form
+positive near a point of $G$. This contradiction proves the assertion.
+\end{proof}
+
+This is where possible multiple sheets are relevant. The proof needs
+neither a bound on their number nor a proper projection. The metric
+on the base is only needed near the projected closure.
+\newpage
+\hd{07\quad INTERSECTION}{The reverse inequality on a complete surface}
+\claim{Lemma 6}
+On a connected complete K\"ahler surface $Y$ of infinite volume, a smooth
+closed real two-form $A$ of compact support satisfies
+\[
+ \int_Y A^2\ \le\ 2\|\Pi(A^{2,0})\|_2^2 ,
+\]
+where $\Pi$ is orthogonal projection onto the $L^2$ holomorphic
+two-forms.
+\begin{proof}
+By the reduced $L^2$ Hodge decomposition, $A=H+e$ with $H$ harmonic
+and $e$ in the $L^2$ closure of exact forms of compact support.
+Completeness allows the compactly supported core, see \cite{gro}.
+No closed-range assertion for $\dd$ is needed. Pairing $e$ against
+$A$ and against $H$ by integration of the wedge product gives zero by
+Stokes and passage to the limit. Hence $\int A^2=\int H^2$.
+
+The K\"ahler identities imply that the types of $H$ are harmonic and
+that the contraction of $H^{1,1}$ with the K\"ahler form is an $L^2$
+harmonic function. Such a function is constant, by the usual cutoff
+energy estimate on a complete manifold. Infinite volume makes it zero.
+Thus $H^{1,1}$ is primitive, hence anti-self-dual. The $(2,0)$ part
+is precisely $\Pi(A^{2,0})$ since $L^2$ harmonic forms of this type
+are exactly the $L^2$ holomorphic ones, by
+$\Delta_{\dd}=2\Delta_{\bd}$ and completeness. The pointwise star
+formulas give the inequality.
+\end{proof}
+
+\claim{Lemma 7}
+There is no nonzero compactly supported positive $(1,1)$-current $T$
+on $X$ with $i\partial\bd T=0$.
+\begin{proof}
+Take $S=T+\alpha+\bar\alpha$ from Appendix B. Choose $G\Subset X$
+connected containing its support and all the supports of the smooth
+approximations $S_\epsilon$ from pages B3--B5 for small $\epsilon$.
+Use the domain of page 3 and the metric of Lemma 5. Transfer the
+forms $S_\epsilon$ by $j:G\to Y$ and extend by zero. By Lemma 6
+and the strong convergence in type $(2,0)$ on page B5,
+\[
+ 2\|\alpha\|_2^2\ \le\ Q(S)=\int_G S_\epsilon^2
+ \ \le\ 2\|\Pi(S_\epsilon^{2,0})\|_2^2
+ \ \longrightarrow\ 2\|\Pi\alpha\|_2^2\ \le\ 2\|\alpha\|_2^2.
+\]
+The norm in top holomorphic degree is unchanged by the transfer.
+Equality in projection means the transferred $\alpha$ is holomorphic.
+It has compact support and $Y$ is noncompact, hence $\alpha=0$.
+Thus $T$ is closed, and Lemma 2 concludes.
+\end{proof}
+\newpage
+\hd{08\quad STEINNESS}{Producing holomorphic functions}
+\claim{Lemma 8}
+Every compact of $X$ has a neighborhood carrying a smooth strictly
+plurisubharmonic function.
+\begin{proof}
+Apply the separation argument of Lemma 4 to the restrictions of
+$i\partial\bd$ of all real smooth functions on $X$. A separating
+current would contradict Lemma 7.
+\end{proof}
+
+\sub{Separating two points on $G$}
+Let $G\Subset X$ be a connected open set. Use the Riemann domain $Y$
+of page 3 and a complete K\"ahler metric as above. By Lemma 8 a smooth
+strictly plurisubharmonic $\varphi$ exists on a neighborhood of
+$\overline{p(Y)}$. Let $a,b\in j(G)$ be distinct. We explain why
+functions on $Y$ separate them.
+
+Write functions as $K_Y^{-1}$-valued $(2,0)$-forms. Use on $K_Y^{-1}$
+a metric pulled back from the base and multiply it by
+$\exp(-A\,\varphi\circ p-\psi_\epsilon)$. Here $\psi_\epsilon$ is the
+sum, in disjoint coordinate balls about $a,b$, of cutoffs times
+$2\log(|z|^2+\epsilon^2)$ in coordinates centered at the two points.
+The cutoffs are nonnegative and equal one on smaller balls. The negative
+curvature contributions from their derivatives are bounded independently
+of small $\epsilon$. Thus for a fixed sufficiently large $A$ the
+curvature is bounded below by a positive pullback form on $Y$.
+
+Choose a smooth function $g$ supported in the first ball, identically
+one near $a$. Its $\bd$ is compactly supported away from the centers.
+The complete K\"ahler $L^2$ theorem \cite[Ch.~VIII]{dem} gives solutions
+$\bd u_\epsilon=\bd g$ with uniformly bounded weighted norms. Indeed
+the inverse curvature term in the estimate need only be bounded on
+$\supp\bd g$, which is compact. Passing to a weak local limit and
+then using monotone convergence of the weights gives a solution $u$
+locally square integrable against $|z|^{-4}$ near both points. It is
+holomorphic there and vanishes at both. Hence $g-u$ is holomorphic on
+$Y$ and separates $a,b$. Restrict by $j$.
+
+\sub{Conclusion}
+For distinct points in $X$ apply Lemma 1 to the two-point compact $B$.
+Choose $G$ containing the resulting $L$. Approximate a function on
+$G$ separating the two points. We have proved holomorphic separability
+of $X$. The cohomological criterion of V\^aj\^aitu
+\cite[Proposition 1]{vaj} applies by \eqref{V}. Indeed by Noetherianity
+a finite tuple of global functions isolates each point locally in
+its common level, since a positive-dimensional germ there would
+contradict separation by the identity theorem. This proves the
+proposed surface theorem. \hfill$\square$
+\newpage
+\hd{A1\quad DISKS}{A Riemann domain over an arbitrary manifold}
+This appendix proves the disk statement used in the main argument.
+It is modeled on J\"oricke's disk construction \cite{jor}. The ambient
+Stein hypothesis in that paper cannot be assumed here. In particular,
+no holomorphic translations of a compact portion of the target will
+be used. The auxiliary Stein neighborhoods are neighborhoods of
+\emph{graphs} obtained from Poletsky's theorem \cite{pol}. We allow
+constant and nonimmersed disks. This removes a transversality issue.
+
+\claim{Disk lemma}
+Let $G$ be a connected open set in a complex manifold $M$. There exist a
+connected complex manifold $Y$, a local biholomorphism $p:Y\to M$, and
+a holomorphic section $j:G\to Y$ over $G$ such that
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item every $p(y)$ is the center of a continuous map
+$\overline\Delta\to M$ holomorphic in $\Delta$ with boundary in $G$,
+\item $p$ is locally Stein. More precisely, the components over a
+coordinate ball are Stein Riemann domains over that ball.
+\end{enumerate}
+Here $\Delta$ is the open unit disk. The projection need not be
+one-to-one. No assertion about the full envelope of holomorphy of $G$
+is required.
+
+\sub{The proof in outline}
+Use disks deformable through disks with boundary in $G$ to constant
+ones, and identify certain disks with the same center. Their classes
+give a Hausdorff Riemann domain. To verify local pseudoconvexity, take
+a family of disks in $M$ whose boundaries lift continuously to this
+domain and whose first member lifts. We must extend the lift across the
+last disk. The proof has three parts.
+
+\begin{enumerate}
+\item Along the boundary, choose representing disks for a lift. Changes
+of representatives can be made continuous by inserting excursions along
+finite plane trees. We describe a moving cut on each boundary arc to do
+this for an entire family.
+\item Enlarge the disks slightly along the trees. Approximate the
+resulting maps, with their boundary families of representing disks,
+by ordinary holomorphic disks having boundaries in $G$. A small arc
+where the representing disk is entirely in $G$ is essential here.
+\item Following a path to that arc identifies the sheet of the lift.
+The adjustments of centers use a single holomorphic submersion on a
+neighborhood of a fixed compact graph. This supplies a uniform size for
+the adjustments before the approximation is made.
+\end{enumerate}
+\newpage
+\hd{A2\quad DISKS}{Graph neighborhoods and small changes of centers}
+We first give details on approximation used throughout this appendix.
+We use Poletsky's Theorem 3.1 \cite{pol}. If $K\subset\C^k$ is a Stein
+compact and $F:K\to M$ is locally uniformly approximable by holomorphic
+maps near $K$, its graph has a basis of Stein neighborhoods in
+$\C^k\times M$. Locally means that the approximation is possible on a
+sufficiently small compact neighborhood of each point relative to $K$.
+All our $K$ will be polynomially convex.
+
+\sub{Three types of sets}
+We record why the hypotheses and the scalar approximation needed below
+hold. The sets can also carry a real parameter $t\in[0,1]\subset\C$.
+\begin{enumerate}
+\item A closed disk, possibly with finitely many disjoint finite plane
+trees attached at their roots, with no cycles added. Continuous scalar
+functions holomorphic on the open disk are uniformly approximable by
+polynomials by Mergelyan's theorem. We use piecewise smooth trees, or
+simple arcs added in the exterior. Local approximation in target charts
+follows by taking small planar pieces with connected complement. One
+may fill the bounded complementary components of a small piece inside
+a slightly larger chart, since the full planar set is polynomially convex.
+\item The compact
+\[
+ B=(\overline\Delta\times\{0\})\ \cup\
+        (J\times\overline\Delta)
+\]
+with $J$ a proper closed arc of $\partial\Delta$. A scalar function is
+continuous, holomorphic on the main disk and holomorphic along each
+vertical disk. Approximate the main value by a polynomial in $z$.
+Subtract the actual main value on the side. Radial dilation in $w$
+and Taylor sums give a uniform approximation to the difference by
+$\sum_{k=1}^N a_k(z)w^k$ on the side. Approximate the coefficients on
+$J$ by polynomials. This also works locally at the junction in small
+coordinates. Polynomial convexity follows by separating first in $z$,
+then for $z\notin J$ and $w\ne0$ by polynomials $w\,q(z)$ small over $J$.
+\item For a compact family in a real parameter interval, polynomial
+convexity holds fiber by fiber. A polynomial separating on one slice
+can be multiplied by a polynomial peaking near that parameter.
+Approximation on the whole compact follows by choosing polynomials on
+finitely many slices, using continuity on nearby slices, taking a
+partition of unity in $t$ and approximating its coefficients by
+polynomials. Locally the same proof is used in target coordinates,
+shrinking the pieces first. This applies also to products of real
+parameter intervals and a disk.
+\end{enumerate}
+\newpage
+\hd{A3\quad DISKS}{A uniform adjustment and the space of disks}
+\sub{A uniform adjustment}
+Take a Stein neighborhood $N$ of the graph as on page A2, embed $N$
+as a closed complex submanifold of $\C^m$ by $I$, and take a
+holomorphic retraction $r$ onto it from a neighborhood (Docquier--Grauert).
+The map
+\[
+ R=\operatorname{pr}_M\circ I^{-1}\circ r
+\]
+is a holomorphic submersion near the embedded graph. Approximate all
+coordinates of $I(z,F(z))$ on the compact by polynomials, then compose
+with $R$. The polynomial approximation applies because these coordinates
+are holomorphic along the required disks. More importantly, a fixed
+compact neighborhood $C$ of the embedded graph can be chosen inside the
+submersion region. For $b\in C$ and $x$ close to $R(b)$ there is a
+continuous small vector $v(b,x)$ with
+\[
+ R(b+v(b,x))=x,\qquad v(b,R(b))=0 .
+\]
+Indeed restrict the differential to the orthogonal complement of its
+kernel and use the inverse function theorem with parameters. Uniqueness
+on these small slices and compactness give a uniform radius and
+$|v|\le C_1\operatorname{dist}(R(b),x)$. Adding this \emph{constant}
+vector to the entire approximating map into $\C^m$ moves one chosen
+value as required and changes the map into $M$ uniformly little. The
+same works on a compact continuous family of disks, by using the graph
+itself in the embedded coordinates. All distances in $M$ use a fixed
+smooth metric.
+
+\sub{The space of representatives}
+Let $\mathcal D$ consist of continuous disks in $M$, holomorphic inside,
+with boundary in $G$, in the uniform topology. Let $\mathcal D_0$ be
+the path component containing the constant disks in $G$. Near any disk
+there are continuous local sections of the center map $e(d)=d(0)$
+through that disk, by the preceding adjustment. Two sufficiently close
+disks near a given disk can be joined by a path of nearby disks, keeping
+their center fixed if it agrees. Use the same Stein graph neighborhood
+over $\overline\Delta$, take straight segments between the two embedded
+graphs evaluated at the same parameter, and apply $R$. Thus
+$\mathcal D_0$ is open.
+
+Use the smallest equivalence relation on $\mathcal D_0$ that identifies
+only equally centered disks and propagates equivalence along every
+continuous path of equally centered pairs. This exists by intersection,
+since equality of centers has the stated property. In particular a path
+of disks with fixed center gives equivalent disks, by pairing with the
+initial disk. The rule is the nonimmersed version of \cite[Definition 3]{jor}.
+\newpage
+\hd{A4\quad DISKS}{The quotient and the lifting test}
+Let $Y$ be the set of classes, $p([d])=d(0)$ and $j(x)$ the class
+of the constant disk at $x\in G$. A local section of $e$ through a
+representative, followed by passage to classes, gives a chart over a
+small ball. Two such sections agree in classes on a whole component
+of overlap as soon as they agree at one point, by propagation along
+paths. This gives a Hausdorff atlas. The class map $q:\mathcal D_0\to Y$
+is continuous by the fixed-center path property for nearby disks on
+page A3, and open by local sections. The uniform mapping space is
+second countable, hence so is its open quotient. Thus $Y$ is a connected
+complex manifold and $p$ a local biholomorphism with the required section.
+
+For $d\in\mathcal D_0$ and $z\in\Delta$ write $d_z=d\circ\varphi_z$,
+where $\varphi_z$ is a continuously chosen automorphism moving $0$ to
+$z$, with $\varphi_0$ the identity. The map $z\mapsto[d_z]$ lifts
+$d$ and agrees with $j\circ d$ in the component of $d^{-1}(G)$
+adjacent to the boundary. Indeed, along a path from a constant disk to
+$d$ a common thin boundary collar maps into $G$. For $z$ there, pair
+the re-centered disks with constant disks, and then propagate along
+paths within that component. The lift extends continuously to the
+boundary. This argument works uniformly on compact families in
+$\mathcal D_0$ by using a common collar for the last path propagation.
+
+\sub{The test for local Steinness}
+Suppose $F_t:\overline\Delta\to M$, $0\le t\le1$, is a continuous
+family of disks with a continuous lift to $Y$ on
+\[
+ ([0,1)\times\overline\Delta)\ \cup\ ([0,1]\times\partial\Delta).
+\]
+We prove the lift extends over the whole cylinder. We may prepend
+a family so that $F_0$ is constant in $G$ with its standard lift.
+Indeed contract the first lifted disk to its center and join it to
+$j(G)$ by a path in $Y$, then run this construction backwards.
+Write $g(t,\zeta)$ for the given lift on the side of the cylinder.
+
+This test suffices by the continuity principle for Riemann domains over
+a ball (Docquier--Grauert). Indeed for disks in such a component whose
+boundaries converge as in the continuous disk property, the projected
+disks extend continuously at the last time by the maximum principle in
+coordinates. They stay in a smaller ball by the same principle.
+The test then gives relative compactness of the entire family in that
+component. One may equivalently use the local Hartogs figure test.
+\newpage
+\hd{A5\quad DISKS}{Changing representatives along trees}
+A direct way to keep track of representative changes is given here.
+This is the topological part of the argument, related to the trees
+and homotopies in \cite[\S\S5,8,9]{jor}.
+
+\sub{Contours}
+A finite ordered rooted tree has a contour which runs from the root
+around the tree and back, once in each direction over each edge,
+visiting children in their prescribed order. Realize it in the plane
+in that order. A decorated tree has a continuous map from the tree
+into $Y$, and a continuous choice of representative in $\mathcal D_0$
+along the contour, mapping by $q$ to the indicated tree value on
+each visit. The initial and terminal representatives may be different
+over the root.
+
+\claim{Connector rule}
+Two disks over one point of $Y$ can be connected by such a decorated
+tree, with those initial and terminal representatives.
+
+\begin{proof}
+Being connectible in this way is an equivalence relation. Reverse a
+contour with reflected order for symmetry and concatenate trees at
+their roots for transitivity. A path of pairs with matching centers
+propagates this relation. Indeed their classes remain equal by
+definition of $Y$. Add one edge from the new root to the old root,
+traversing the first path backwards and the second forwards. The class
+along this edge is well defined. The minimality in the definition of
+the disk equivalence relation gives the assertion.
+\end{proof}
+
+\sub{The family to be built}
+We allow pauses in $t$, so the parameter of the original family is
+a continuous nondecreasing function of the new one. There will be no
+pause at $1$. We seek a continuous family of the following data.
+\begin{itemize}
+\item The closed disk together with finitely many plane trees attached
+to its circle, denoted by $K_t$. Traversing its contour means following
+the circle counterclockwise and inserting the contours of the trees.
+\item A continuous map $P_t:K_t\to M$ equal to $F_t$ on the disk,
+with a lift to $Y$ on the trees agreeing with $g$ at their roots.
+The main disk and its boundary keep their original lifts where defined.
+\item A continuous choice $a_t$ of representatives along the contour
+over this lift. At the initial time all the data can be taken constant
+over the point $F_0(0)$.
+\end{itemize}
+In the construction an edge of length zero is contracted. The maps
+are continuous on the resulting families, including at contractions.
+For contour data this means continuity in the order of traversal,
+allowing intervals on which all data are constant to be suppressed.
+\newpage
+\hd{A6\quad DISKS}{A moving cut on a boundary arc}
+Take a finite rectangular grid in $[0,1]\times\partial\Delta$ fine
+enough that on each closed rectangle $g$ has a continuous representative
+in $\mathcal D_0$ by a local section of $q$. On the first time strip
+use the constant disks over $g$ in $j(G)$, possible by compactness and
+openness of $j(G)$. At each change of time strip pause the main disk.
+Replace the representatives on one closed angular arc at a time by
+those for the next strip. Trees already at the endpoints are kept,
+in their original order. Thus the operation only has to deal with
+one arc, with no tree in its interior.
+
+On the arc, parametrized by $0\le s\le1$, write $a(s)$ for the old
+representatives, $b(s)$ for the new ones. Their classes agree at each
+$s$. Choose a connector $C$ from $a(0)$ to $b(0)$ by page A5.
+
+\sub{Inserting a connector and its reverse}
+First insert $C$ followed by its mirror reverse at $s=0$, immediately
+before the old arc. This insertion is continuous. Run a prefix of the
+decorated contour of $C$, then precisely that prefix backwards. Grow
+the prefix from length zero to full length. To see the tree behind
+this contour, take the path from the root to the current point as a
+spine. Each already completed side subtree is attached to the spine
+in two copies, on the forward and return sides, in the indicated
+orders. When the current point returns along an edge, its remaining
+spine length decreases while two copies of the traversed part grow,
+one on either side. Equivalently the two copies meet at the current
+point and the path to it is shared. At a vertex only edges of length
+zero change in this description. At the end there are precisely $C$
+and its reverse, joined at the root. The labels are those of the
+prefix and its reverse. They match continuously at the turning point.
+
+\sub{Sweeping the cut}
+Keep the first copy $C$ at $0$. For $0\le u\le1$ use $b$ on $[0,u]$
+and $a$ on $[u,1]$. At $u$ attach one edge leading back along the
+parameter arc to $0$, with the reverse copy of $C$ attached at its
+far end. The outgoing label goes from $b(u)$ to $b(0)$, the connector
+goes to $a(0)$, and the returning label runs to $a(u)$. Both visits
+to an edge point have the same class, so the tree map is single valued.
+The new edge starts at length zero. At $u=1$ the change is complete.
+
+Between pauses the representatives move on each closed rectangle. To
+keep each vertex connector, extend it by a single new root edge along
+the time path back to the start of the strip, using the two adjacent
+representatives on its two sides. This is again continuous and starts
+at length zero. The finite construction gives all the required data.
+\newpage
+\hd{A7\quad DISKS}{Realizing the contours continuously}
+We give details about planar realization and its parametrization.
+They ensure that the holomorphic approximations below really do work
+for a whole interval of disks.
+
+\sub{Realization}
+The preceding operations give finitely many elementary motions of
+ordered plane trees. During each motion the roots move in circular
+order, and edges may shrink at its endpoints. The new root edges in
+the construction and the new branches in the prefix construction
+can be placed in small exterior sectors at their vertices. A split
+of a vertex into two by a short edge is possible because the branches
+assigned to each new vertex are consecutive in cyclic order. In a small
+disk about the vertex keep the endpoints on its boundary fixed, separate
+the two vertices slightly, and join each group to its vertex in order,
+with the short edge between them. One can use a separating chord between
+the two groups and put the new vertices on opposite sides very near
+the old point. At a moving root use a half disk in a collar chart.
+Perform successive local splits in nested smaller disks if necessary.
+A contraction is the reverse operation.
+
+This gives the required motions near either endpoint of each
+combinatorial interval. Between them, move the roots by a collar
+isotopy. Two realizations of the same ordered forest with fixed roots
+are isotopic fixing the disk. For example, thicken the edges to narrow
+bands and the vertices to small disks, map corresponding neighborhoods
+in order, and extend over the remaining annulus out to a large circle
+by the planar Schoenflies theorem. The extension can be chosen with
+zero twist by adjusting in the outer collar, hence isotopic to the
+identity relative to both boundary circles. This gives the intermediate
+motion. We use tame planar arcs throughout. The sets $K_t$ now vary
+continuously in Hausdorff distance. They are uniformly locally connected.
+Indeed along a converging sequence of times in one combinatorial interval
+use a fixed abstract disk with finitely many attached parameter edges,
+allowing the attachment points to move. In the limit the only
+identifications are contractions of connected edges or the meeting of
+roots along a shrinking circle arc. Two points tending to the same
+point are thus joined by continua of diameters tending to zero.
+This sequential criterion gives the stated uniformity by compactness.
+
+\sub{Exterior parametrization}
+Let $\Psi_t$ map the exterior of the closed unit disk conformally onto
+the exterior of $K_t$ in the sphere, normalized at infinity with positive
+leading coefficient. The boundary values parametrize the contour,
+including both sides of every edge. On compact subannuli of
+$1\le |w|<\infty$ they depend jointly continuously on $(t,w)$.
+This follows from the kernel theorem and the uniform boundary
+continuity criterion for Riemann maps, as detailed next.
+\newpage
+\hd{A8\quad DISKS}{Boundary continuity and a marked arc}
+For clarity, invert about zero so the normalized maps go from the disk
+into bounded domains containing a fixed disk about zero. Kernel
+convergence follows from Hausdorff convergence of the full compacta
+and the connectedness of each exterior. Their complements are uniformly
+locally connected. Here is the boundary estimate. On circles of radii
+between $r^2$ and $r$ about any point of the unit circle, Cauchy--Schwarz
+and the uniform area bound give a crosscut of image length at most
+$C/\sqrt{\log(1/r)}$. Its endpoints can be joined in the complement of
+the image domain by a continuum of uniformly small diameter. The cap
+cut off from zero maps into a uniformly small ball about that continuum.
+Indeed the crosscut with the joining continuum separates that cap from
+zero by planar separation, and zero stays a fixed distance from the
+boundary. Equivalently, for the present finite trees and circle one can
+join the endpoints by a simple arc of small diameter in the complement
+and use the Jordan curve theorem, allowing coincident endpoints.
+Each individual map extends to the circle by local connectivity.
+This proves equicontinuity there, hence the asserted joint continuity.
+
+The labels of representatives on the exterior parametrizations are
+continuous as well. On one combinatorial interval use arc parameters
+in traversal order. Comparing with exterior parameters gives increasing
+circle reparametrizations. At a limiting time take a subsequential limit
+of their graphs as monotone relations, fixing a base point on a free
+circle arc. Any jump must traverse a constant part of the limiting
+contour, by joint continuity of $\Psi_t$. Those parts have constant
+labels by construction. The identification of visits on noncollapsed
+parts is unique. It is fixed on the main circle, and the two visits
+to an edge are distinguished by opposite directions of traversal.
+At a vertex the adjacent visits give the corresponding endpoint labels.
+This proves continuity also at contractions.
+
+\sub{A tip over $G$}
+Choose a fixed exterior angle whose final point is on a free circle
+arc away from the chosen center of the disk. Follow the label $a_t$
+at this angle through time. Attach one extra edge along the image by
+$\Psi_t$ of the radial segment from radius $1$ to $2$ at this angle.
+In the outgoing direction use the labels $a_{(1-s)t}$, $0\le s\le1$,
+and return with the reverse labels. The tip has the original constant
+disk in $G$ as its label. This gives a continuous extension, also when
+the root passes a vertex, since the prescribed angle chooses the sector.
+The augmented compacta still have the properties on page A7. The edge
+is a continuously varying simple arc disjoint from the old set except
+at its root. At the last time it is attached to an ordinary circle point.
+\newpage
+\hd{A9\quad DISKS}{Holomorphic maps on enlarged disks}
+Keep the notation $K_t,P_t$ for the augmented data, and let
+$\Xi_t$ be the exterior map for the augmented compact. The added edge
+can be parametrized in the old exterior circle order by inserting its
+outgoing and returning traversals at the fixed angle. Thus the same
+boundary continuity argument applies, with no need to count how often
+the root passes a vertex. By continuity and the tip label, the disks
+labeling a uniform small contour neighborhood of the tip have their
+entire images in a fixed compact subset of $G$.
+
+\sub{The first approximation}
+Apply pages A2--A3 to the compact family $K_t$ with values $P_t$.
+Obtain maps $R_0(B(t,z))$ with $B$ polynomial, uniformly close to
+$P_t$ and defined on a neighborhood of the whole family. We may
+also add a small constant vector $v$ to $B$. The range of allowable
+$v$ is fixed using the compact graph \emph{before} the approximation.
+For a sufficiently small fixed $\tau>0$ let $U_t$ be bounded by
+\[
+ c_t(\theta)=\Xi_t((1+\tau)e^{i\theta}).
+\]
+These are Jordan domains with analytic boundaries, containing $K_t$.
+Their closures are uniformly near $K_t$ as $\tau\downarrow0$, by
+page A8. Thus the maps are holomorphic on neighborhoods of the
+closures. At $c_t(\theta)$ their values are close to
+$P_t(\Xi_t(e^{i\theta}))$.
+
+We need to move the centers of the original boundary labels to these
+new boundary values, preserving continuity and keeping all boundaries
+in $G$. For this use page A3 on the compact family of labeling disks
+indexed by $t,\theta$. The circle parameter can be treated as
+$(\cos\theta,\sin\theta)$ in a real square. The scalar approximation
+in page A2 works for any compact subset of a real parameter cube
+by polynomial approximation of continuous functions there. Thus
+sufficiently small changes of centers can be performed for the whole
+family with uniformly small changes of disks. The size can be fixed
+before choosing $B,v,\tau$. The tip neighborhood still has its full
+disks in $G$, and all maps and labels at the initial time still have
+image in $G$.
+
+\sub{Parametrization}
+Mark the image in $\partial U_t$ of the tip angle for $\Xi_t$.
+The tip angle is continuous. It is the unique boundary parameter
+mapping to the end of the added edge. Use Riemann maps
+$\lambda_t:\overline\Delta\to\overline U_t$ fixing $0$ and taking
+$1$ to the mark. They and their inverses vary continuously, by kernel
+convergence and boundary continuity for the smooth family at this
+fixed $\tau$. The labels near $1$ now have image wholly in $G$ on
+a common closed arc $\Gamma$ with $1$ in its interior.
+\newpage
+\hd{A10\quad DISKS}{Preserving a path of prescribed values}
+Fix $z_*\in\Delta$ on the last main disk. For $t_0\le t\le1$, with
+$t_0<1$ sufficiently near $1$, the extra edge has its root on an
+ordinary part of the main circle. Take the following paths in
+$\overline U_t$, with a continuous parameter $0\le s\le1$.
+\begin{enumerate}
+\item From $z_*$ go on the straight segment to the root, then along
+the extra edge to its tip.
+\item Continue from the tip to the mark on $\partial U_t$ by the
+short radial arc under $\Xi_t$.
+\end{enumerate}
+Denote the paths by $z(t,s)$. They are in the interior up to the
+last endpoint. Set $x(t,s)=P_t(z(t,s))$ for the first part, and keep
+the tip value constant on the last arc. For $t<1$ this path of target
+values has the prescribed lift from the lifted main disk through
+the edge to $j(G)$. It starts over $F_t(z_*)$.
+
+On the first part $R_0(B(t,z(t,s)))$ is uniformly close to $x(t,s)$
+by approximation. On the last arc this follows by taking $\tau$
+sufficiently small. Hence the adjustment on page A3 supplies a
+continuous $v(t,s)$ in the allowable range, so that
+\[
+ R_0\big(B(t,z(t,s))+v(t,s)\big)=x(t,s).
+\]
+Extend $v$ for $t\le t_0$ by its values at $t_0$. The maps
+\[
+ f_{t,s}(z)=R_0\big(B(t,\lambda_t(z))+v(t,s)\big),\qquad |z|\le1,
+\]
+are continuous in $(t,s)$, holomorphic in $z$ in the disk. They
+have continuous boundary labels $a_{t,s,\zeta}$ centered at
+$f_{t,s}(\zeta)$ by page A9. The full images of the labels over
+$\Gamma$ lie in $G$. The base maps and labels for $t=0$ have image
+in $G$. For $t\ge t_0$ we have
+\[
+ \xi(t,s)=\lambda_t^{-1}(z(t,s)),\qquad
+ f_{t,s}(\xi(t,s))=x(t,s).
+\]
+The compact set of these parameters $\xi(t,s)$ meets the unit
+circle only at $1$.
+
+\sub{Order of choices}
+There are two approximations. At this stage the first is finished.
+The extra parameter $s$ was introduced so the values along the
+specified path are exact \emph{before} taking a new graph neighborhood.
+This avoids any assumption that the second neighborhood has a radius
+of adjustment large enough to absorb the first approximation error.
+\newpage
+\hd{A11\quad DISKS}{The missing arc and the last lift}
+Choose an open arc $I$ containing $1$ with $\overline I$ in the
+interior of $\Gamma$. Take $J=\partial\Delta\setminus I$. On the set
+$B$ of page A2 use the map with main value $f_{t,s}(z)$ at $(z,0)$
+and side value $a_{t,s,\zeta}(w)$ at $(\zeta,w)$ for $\zeta\in J$.
+These agree at their intersections. Pages A2--A3 give a fixed
+submersion $R_1$ and uniformly close approximations $R_1(P(t,s,z,w))$
+with $P$ polynomial in the graph coordinates in the sense of page A3.
+Their ranges before applying $R_1$ lie near a fixed compact of its domain.
+
+Take $h$ holomorphic on $\Delta$ and smooth up to the circle, with
+real part given by the harmonic extension of a smooth nonnegative
+function positive on $\overline I$ and supported inside $\Gamma$.
+For $b_m(z)=\exp(-m h(z))$ the following facts hold.
+\begin{itemize}
+\item $|b_m|=1$ off $\Gamma$ on the circle. On $\Gamma\setminus I$
+the whole labeling disk is allowed, and on $\overline I$ we have
+$b_m\to0$ uniformly.
+\item The graphs $(z,b_m(z))$ approach $B$ uniformly in distance.
+This follows by considering limiting base points on $J$ and off $J$.
+Also $b_m(\xi(t,s))\to0$ uniformly for $t\ge t_0$.
+\end{itemize}
+Thus for a sufficiently good approximation and then large $m$, the
+disks $R_1(P(t,s,z,b_m(z)))$ have boundaries a uniform positive
+distance inside $G$. At $t=0$ the full disks are in $G$. At $\xi(t,s)$
+the values are uniformly close to $x(t,s)$. Apply page A3 once more,
+adding small constant vectors to $P$ for $t\ge t_0$, extended to
+earlier times by the values at $t_0$. This corrects these center-path
+values exactly while retaining the two conditions concerning $G$.
+
+Call the resulting disks $d_{t,s}$. They are in $\mathcal D_0$ by
+continuity from $t=0$. Evaluate their lifts from page A4 at $\xi(t,s)$,
+using $j$ on the final boundary. This gives a continuous lift of
+$x(t,s)$, also for $t=1$. For $t<1$ it agrees with the prescribed
+lift by uniqueness along $s$ starting at $s=1$ over $G$. In particular
+the original lift of $F_t(z_*)$ converges in $Y$ as $t\to1$.
+A local inverse of $p$ near this limit lifts a small product neighborhood
+of $(1,z_*)$, agreeing on the connected overlap at $t<1$. Such lifts
+glue by continuity. Removing the pauses causes no change near $1$.
+This proves the test on page A4 and the disk lemma. \hfill$\square$
+\newpage
+\hd{B1\quad CURRENTS}{A compactly supported intersection inequality}
+Here $X$ is a connected noncompact complex surface with
+$H^1(X,\OO)=0$. By Siu's theorem $H^2(X,\OO)=0$ as well. Currents
+are graded by bidegree. A $(p,q)$-current acts on forms of bidegree
+$(2-p,2-q)$. Write $D=i\partial\bd$.
+
+\claim{Intersection lemma}
+Suppose $X$ contains no compact complex curves. For every compactly
+supported positive $(1,1)$-current $T$ with $DT=0$, there is a compactly
+supported $(2,0)$-form $\alpha\in L^2$ such that
+\[
+ S=T+\alpha+\bar\alpha,\qquad \dd S=0,\qquad
+ Q(S):=\int_X [S]_c\smile[S]_c\ \ge\
+                 2\int_X\alpha\wedge\bar\alpha .
+\]
+The cup product uses compactly supported real de Rham cohomology.
+The right side uses the complex orientation, so that the integral is
+the squared $L^2$ norm of $\alpha$, independent of the Hermitian metric.
+Only smooth representatives are multiplied in computing $Q$.
+
+\sub{The compact primitive}
+The equation to solve is $\bd\alpha=-\partial T$. On the space of
+smooth $(0,1)$-forms $h$, $\partial T$ annihilates the kernel of $\bd$.
+Indeed, such $h$ in the kernel are $\bd f$ by $H^1(X,\OO)=0$, and
+$\partial\bd T=0$. The map $\bd$ onto all smooth $(0,2)$-forms is a
+continuous surjection of Fr\'echet spaces. Its open mapping property
+gives a continuous functional on the target by factoring through
+$\bd$, with the sign prescribed by duality. This is the required
+compactly supported distributional $\alpha$. It is unique because a
+compactly supported holomorphic two-form is zero. The equation and
+its conjugate give $\dd S=0$.
+
+\sub{What has to be shown about singularities}
+The proof below gives first a uniform bound, then a sharp bound.
+The uniform bound gives $\alpha\in L^2$ even in the presence of
+compact curves. With this bound, logarithmic potentials show that
+weighting $T$ by its Lelong number preserves $D$-closedness. This
+allows a restriction to a level set and an application of the
+Dinh--Lawrence theorem \cite[Theorem 4.1]{dl}. The resulting absence
+of mass at positive Lelong numbers makes the error in the intersection
+estimate tend to zero.
+
+This approach is motivated by the energy and density methods of
+\cite{dns}. We do not assume that $X$ embeds into a compact K\"ahler
+surface, nor use a global regularization theorem requiring that hypothesis.
+\newpage
+\hd{B2\quad CURRENTS}{Mass bounds and the smoothing scale}
+In a coordinate ball write $\mu$ for the trace measure of $T$ for the
+Euclidean Hermitian form, with a fixed normalization. For centers on
+a smaller ball and small $r$,
+\[
+ \mu(B(x,r))\le C r^2,\qquad
+ \lim_{r\downarrow0}r^{-2}\mu(B(x,r))=c_0\nu(T,x).
+\]
+These are the Lelong--Jensen formula and definition for positive
+pluriharmonic currents of bidimension one. In fact the difference of
+the normalized masses at two radii is a positive constant times
+the integral of $T\wedge D\log|z-x|^2$ over the annulus, by
+$DT=0$ (first regularize in coordinates). The Lelong number is
+coordinate invariant, see \cite[Appendix B]{dns}. The trace norms on
+interior compacta are equivalent. Positivity controls all coefficients
+by a multiple of the trace measure.
+
+\claim{Fourier bound}
+For any smooth cutoff $\chi$ supported in such a chart and any scalar
+coefficient $U$ of $\chi T$ or $\chi\alpha$, one has
+\begin{equation}\label{fourier}
+ \|\widehat U\|_{L^2(|\xi|\le R)}=O(R)\quad(R\ge 1).
+\end{equation}
+If $\nu(T,x)=0$ for trace almost every $x$, this is $o(R)$.
+
+\begin{proof}
+For $T$ apply Plancherel with a Gaussian weight on the frequency ball.
+The squared norm is bounded by
+\[
+ C R^4\iint e^{-cR^2|x-y|^2}\,\dd\mu(x)\,\dd\mu(y)
+\]
+on a fixed compact. Dyadic annuli and the mass bound make this
+$O(R^2)$. If the density vanishes almost everywhere, the inner integral
+times $R^2$ tends to zero almost everywhere and stays bounded. This
+gives $o(R^2)$ by dominated convergence.
+
+To see the same estimate for $\alpha$, apply the constant-coefficient
+operator $\bd^*$ in the local equation $\bd\alpha=-\partial T$.
+One obtains a scalar Laplacian on the coefficient of $\alpha$, up to
+a nonzero constant, with right side a sum of second derivatives of
+measure coefficients. Localize the right side with a larger cutoff
+on $T$ before taking those derivatives and convolve with the fundamental
+solution. The result differs from $\alpha$ by a smooth term on the
+smaller ball. The Fourier multipliers for these second derivatives of
+the Newtonian potential are bounded. Multiplication by the original
+cutoff preserves the bounds in \eqref{fourier} by convolution with a
+rapidly decreasing function (use the bound on radius $R+|\eta|$
+for a translate by $\eta$). This gives both estimates.
+\end{proof}
+\newpage
+\hd{B3\quad CURRENTS}{A closed smoothing with a second-order error}
+We construct smooth closed compactly supported real forms $S_\epsilon$
+representing $[S]_c$, converging in currents to $S$. On each of
+finitely many charts meeting a fixed compact containing their supports,
+\begin{equation}\label{split}
+ S_\epsilon^{1,1}=P_\epsilon+E_\epsilon,\qquad P_\epsilon\ge0,\qquad
+ \|P_\epsilon\|_2=O(\epsilon^{-1}),\quad
+ \|E_\epsilon\|_2=O(\epsilon).
+\end{equation}
+Both orders improve to little $o$ in the zero-density case of page B2.
+We will also use that $S_\epsilon^{2,0}\to\alpha$ strongly in $L^2$
+once $\alpha\in L^2$. The details of the cancellation are important.
+An arbitrary first-order error in the $(1,1)$ part would not suffice.
+
+\sub{A choice of vector fields}
+Choose a Hermitian metric near the support of $S$ and its Chern
+connection $\nabla$ on $T^{1,0}X$. On a relatively compact neighborhood
+of the support there is a smooth coisometry
+\[
+ P_x:\C^N\longrightarrow T^{1,0}_x X,\qquad
+ P_xP_x^*=1,\qquad (\nabla P)P^*=0.
+\]
+Here $P$ is independent of $\epsilon$. We give the local construction
+to make this version of the universal connection argument explicit.
+In a unitary frame write $\nabla=\dd+A$ and express
+$A=\sum_l a_l B_l\,\dd x_{k(l)}$ with real bounded coefficients and
+constant skew-Hermitian matrices. Choose positive constants $c_l$
+with $\sum_l 2c_l<1$. For $M$ sufficiently large take the vertical
+stack of blocks
+\[
+ J_{l,\pm}=
+ \sqrt{c_l\pm a_l/(2M)}\,\exp(\pm M x_{k(l)}B_l),
+ \qquad J_0=\sqrt{1-\textstyle\sum_l2c_l}\,1 .
+\]
+The stack $J$ is isometric and $J^*\dd J=A$. The derivatives of
+the scalar factors cancel by the constant sum of squares. Combine
+these local isometric embeddings into the direct sum using a finite
+smooth partition with sum of squares one. Again the derivatives of
+the partition cancel, so the resulting embedding induces $\nabla$.
+Its adjoint is $P$, since differentiating $PJ=1$ gives the stated
+identity for $\nabla P$. In a holomorphic frame, in particular,
+\begin{equation}\label{cancel}
+ (\bd P)P^*=0 .
+\end{equation}
+Extend the fields by a cutoff equal to one near the compact of interest.
+The extension is only used to define global diffeomorphisms.
+\newpage
+\hd{B4\quad CURRENTS}{Averaging diffeomorphisms}
+Use the real tangent vector corresponding to $P_xv$ under the usual
+identification with the holomorphic tangent. For $\epsilon$ small take
+\[
+ F_{\epsilon,v}(x)=\exp_x(\epsilon P_xv),\qquad
+ S_\epsilon=\int_{\C^N} F_{\epsilon,v}^*S\,m(v)\,\dd v ,
+\]
+with a smooth, radial, compactly supported probability density $m$ and
+any smooth Riemannian exponential. These maps are diffeomorphisms for
+small $\epsilon$, being uniformly $C^1$ close to the identity and
+fixed off a compact. Their isotopies preserve the compactly supported
+class by the current homotopy formula. The supports stay in a fixed
+compact on which page B3 applies. The averaging gives smooth forms
+since the parameter map is submersive there. The operators tend to
+the identity on distributions.
+
+\sub{The cancellation in coordinates}
+Write the differential in holomorphic coordinate frames as its linear
+and antilinear parts $L$ and $B$. Uniformly for bounded $v$,
+\[
+ L=1+O(\epsilon),\qquad B=\epsilon\,(\bd P_x)v+O(\epsilon^2),
+\]
+with expansions smooth in $x,v,\epsilon$. For fixed $x$ integrate first
+over $v=P_x^*u+w$ with $w\in\ker P_x$ and $u$ fixed. The image
+$y=\exp_x(\epsilon u)$ is fixed in this integration. The first-order
+term of $B$ then integrates to zero by radial symmetry and
+\eqref{cancel}. No division by the marginal density is needed.
+
+The contribution to type $(1,1)$ from $T$ using only $L$ on both
+arguments is positive, giving $P_\epsilon$ in \eqref{split}.
+The remaining contribution of $T$ has two factors of $B$.
+The terms from $\alpha$ and $\bar\alpha$ have one factor of $B$
+or its conjugate times a linear part. Their first-order terms
+vanish by the preceding averaging. The same cancellation applies to
+the terms going from $T$ into type $(2,0)$. These computations can
+first be made for smooth inputs, and then for distributions by the
+smooth kernel formulas.
+
+After integration in $w$ the remaining kernels in local coordinates
+are of the form
+\[
+ \epsilon^{-4}k_\epsilon(x,(y-x)/\epsilon)
+\]
+with smooth uniformly bounded derivatives of every order and support
+in a fixed bounded set of the second argument. Indeed the change
+from $u$ to $(y-x)/\epsilon$ is smoothly invertible down to
+$\epsilon=0$ on the relevant compacts. For the error terms just
+identified there is an additional factor $\epsilon^2$, with the
+same derivative bounds by Taylor's formula.
+\newpage
+\hd{B5\quad CURRENTS}{The uniform energy estimate}
+\sub{Bounds on the smoothed forms}
+Kernels on page B4 without the extra factor map a distribution
+satisfying \eqref{fourier} to a function of $L^2$ norm
+$O(\epsilon^{-1})$, respectively $o(\epsilon^{-1})$. To see this,
+localize the output smoothly inside a coordinate cube and expand
+$k_\epsilon(x,z)$ in a Fourier series in $x$ on a larger cube. For
+Fourier index $j$ the resulting convolution has multiplier bounded by
+\[
+ C_N(1+|j|)^{-N}(1+\epsilon|\xi|)^{-N}
+\]
+for every $N$, by the uniform derivative estimates. Multiplication by
+the corresponding exponential in $x$ preserves the norm. Plancherel
+on the ball of radius $\epsilon^{-1}$ and then dyadic annuli proves
+the bound, including little $o$ by summability. Summation in $j$ gives
+the claim. We may cut off the input on a slightly larger cube since
+the original kernels have small support about the diagonal.
+
+This proves \eqref{split}. Once $\alpha$ is in $L^2$, its contribution
+by the pullbacks converges strongly in $L^2$, by density of smooth
+forms and uniform bounds on the diffeomorphisms. The contribution
+from $T$ to type $(2,0)$ tends to zero by the $\epsilon^2$ estimate.
+Thus the strong convergence claimed on page B3 follows as well.
+
+\sub{A first bound}
+For a real two-form $A$ on a complex surface,
+\[
+ A\wedge A=(A^{1,1})^2+
+             2A^{2,0}\wedge\overline{A^{2,0}}.
+\]
+Since $P_\epsilon^2\ge0$, \eqref{split} and Cauchy--Schwarz on
+the finite cover yield
+\[
+ \int_X(S_\epsilon^{1,1})^2\ge -C,\qquad
+ 2\|S_\epsilon^{2,0}\|_2^2\le Q(S)+C .
+\]
+Here the pointwise estimates may be integrated with a nonnegative
+partition of unity. The weak compactness of bounded sets of $L^2$
+and convergence as currents prove $\alpha\in L^2$. The proof so far
+has used no assumption about compact curves.
+
+If the Lelong number of $T$ vanishes trace almost everywhere, the
+same estimates give $\int_X(S_\epsilon^{1,1})^2\ge-o(1)$ and prove
+the intersection lemma. We establish this density property next,
+including the details of the local estimate needed to handle the
+nonclosed current $T$.
+\newpage
+\hd{B6\quad CURRENTS}{A logarithmic potential at small scales}
+Work on a smaller coordinate ball in $\R^4=\C^2$. Because
+$\alpha\in L^2$, solve $\partial\beta=\alpha$ locally with
+$\beta$ of type $(1,0)$ in $W^{1,2}$. For example, cut off $\alpha$
+in a larger ball, then apply $\partial^*$ to the Newtonian inverse of
+the $\partial$-Laplacian. The cut-off input is of top holomorphic
+degree, and the first derivatives of the solution are bounded on
+$L^2$ by the Fourier multiplier formula. Hence the closed real
+$(1,1)$-current $S-\dd(\beta+\bar\beta)$ has a real local potential,
+by the local $\partial\bd$ lemma for distributions. Write
+\[
+ Dh=T-\bd\beta-\partial\bar\beta,\qquad
+ \Delta h=c_1\mu+f,\qquad f\in L^2,\quad c_1>0 .
+\]
+Here $\Delta$ is the sum of the real second derivatives.
+Let $h_\epsilon=h*\rho_\epsilon$ for a nonnegative smooth radial
+approximate identity supported in a ball of radius $\epsilon$.
+On compact subsets, with $\ell=\log(1/\epsilon)$, we have
+\begin{align}
+ |h_\epsilon|&\le C(1+\ell),&
+ h_\epsilon(x)/\ell&\longrightarrow-c_2\nu(T,x),\quad c_2>0,
+ \label{logpot}\\
+ \|\dd h_\epsilon\|_2&=O(\sqrt{1+\ell}). \label{loggrad}
+\end{align}
+
+\sub{Proof of the estimates}
+Localizing the right side, $h$ is a smooth harmonic term plus the
+convolution of $c_1\mu+f$ with $-c_3|x|^{-2}$, $c_3>0$. The smoothed
+kernel is unchanged outside radius $\epsilon$ by harmonicity, and
+is bounded by $C\epsilon^{-2}$ inside. Its $L^2$ norm on bounded sets
+is $O(\sqrt{1+\ell})$, giving the corresponding bound for the $f$
+term in $h_\epsilon$. The innermost contribution of $\mu$ is $O(1)$.
+The annular contribution, apart from a bounded term and the negative
+constant factor, is
+\[
+ 2\int_\epsilon^{r_0} \frac{\mu(B(x,r))}{r^2}\,\frac{\dd r}{r}.
+\]
+Page B2 and logarithmic averaging prove \eqref{logpot}. To obtain
+\eqref{loggrad}, use \eqref{fourier} on the localized measure. On
+each dyadic frequency annulus above unit frequency the gradient of
+the Newtonian inverse contributes a factor of order $|\xi|^{-1}$,
+so the squared norm per annulus is bounded. The smoothing gives rapid
+decay above $1/\epsilon$. The low frequencies are locally square
+integrable in four real dimensions. The $f$ term has the same bound.
+\newpage
+\hd{B7\quad CURRENTS}{Weighting by the Lelong number}
+\claim{Density assertion}
+For the compactly supported current above, the current $\nu(T,\cdot)T$
+is again positive, compactly supported and $D$-closed.
+\begin{proof}
+Take a smooth nonnegative real test function $\phi$ supported inside
+the ball of page B6. We show
+\begin{equation}\label{weighted}
+ \int h_\epsilon T\wedge D\phi
+ =\int\phi\, (T*\rho_\epsilon)\wedge T
+       +O_\phi(\sqrt{1+\ell}).
+\end{equation}
+First expand $D(h_\epsilon T)$, using $DT=0$. The cross terms have
+the form $\partial h_\epsilon\wedge\bd T$ and
+$\bd h_\epsilon\wedge\partial T$ up to scalar factors.
+Since $\bd T=-\partial\bar\alpha$ and
+$\partial T=-\bd\alpha$, integrate by parts onto $\phi$.
+The derivatives of the pure first derivatives of $h_\epsilon$
+in these integrations are zero by $\partial^2=\bd^2=0$. The bound
+follows for these terms by \eqref{loggrad} and $\alpha\in L^2$.
+
+In the remaining term use $Dh_\epsilon=T*\rho_\epsilon-
+\bd\beta_\epsilon-\partial\bar\beta_\epsilon$ with
+$\beta_\epsilon=\beta*\rho_\epsilon$. To estimate
+$\int\phi\,\bd\beta_\epsilon\wedge T$ integrate by parts again.
+The term containing $\bd T=-\partial\bar\alpha$ is bounded after
+a second integration by parts, since $\beta_\epsilon$ is bounded in
+$W^{1,2}$ on compact subsets. The other term is bounded by a constant
+times $\int_K|\beta_\epsilon|\,\dd\mu$ on a slightly larger compact.
+This is $O(\sqrt{1+\ell})$. Indeed
+\[
+ \int_K|\beta_\epsilon|\,\dd\mu
+ \le \big\langle (\chi\mu)*\rho_\epsilon,\ |\chi'\beta|\big\rangle
+ \le C\|(\chi\mu)*\rho_\epsilon\|_{H^{-1}}\|\chi'\beta\|_{H^1},
+\]
+with suitable nonnegative cutoffs equal to one on larger compacta.
+Here $H^1$ is the first Sobolev space, and its norm controls that
+of the modulus. The negative Sobolev norm has the same dyadic
+estimate as \eqref{loggrad}. The conjugate term obeys the same bound.
+This proves \eqref{weighted}.
+
+Divide by $\ell$ and let $\epsilon\downarrow0$. By \eqref{logpot}
+and bounded convergence the left side tends to
+$-c_2\langle \nu(T,\cdot)T,D\phi\rangle$. The main term on the right
+is nonnegative. Thus $D(\nu(T,\cdot)T)\le0$ in every chart.
+This distribution is a compactly supported measure of total mass zero,
+by testing against a cutoff equal to one near $\supp T$. It is zero.
+\end{proof}
+\newpage
+\hd{B8\quad CURRENTS}{Removing the part of positive density}
+Write $v=\nu(T,\cdot)$, a bounded Borel function on the support.
+For every bounded nonnegative Borel function $a$, whenever $aT$ is
+$D$-closed, differentiation of measures gives
+\begin{equation}\label{density}
+ \nu(aT,x)=a(x)v(x)\quad\text{for trace almost every }x.
+\end{equation}
+Indeed the trace measure is multiplied by $a$, and the ratio of its
+new and old masses in shrinking balls tends to $a(x)$ almost
+everywhere. Apply page B2.
+
+All compact positive $D$-closed $(1,1)$-currents on $X$ satisfy the
+argument on pages B1--B7, whether or not they have the same support.
+If $aT,bT$ are such currents, applying the density assertion to their
+sum and separately to the summands and using \eqref{density} gives
+\[
+ D(vabT)=0 .
+\]
+In fact the three weights obtained are $v(a+b)^2$, $va^2$ and
+$vb^2$. Starting with $a=b=1$ and then taking $b=1$ proves
+$D(v^kT)=0$ for all $k\ge0$. Polynomial approximation on the compact
+range interval and bounded convergence give
+\[
+ T_\delta=\chi_{\{v\ge\delta\}}T,\qquad
+ DT_\delta=0\qquad(\delta>0).
+\]
+Here one can use continuous functions decreasing to the indicator.
+If $T_\delta\ne0$, then by \eqref{density} its Lelong number is at
+least $\delta$ on a set of full trace measure for $T_\delta$, hence
+on a dense subset of its support.
+
+By the theorem of Dinh and Lawrence \cite[Theorem 4.1]{dl}, a positive
+plurisubharmonic current of bidimension $(1,1)$ whose Lelong number
+is bounded below by a positive constant on a dense subset of its
+support has analytic support of pure dimension one. This is a local
+statement, so it applies in charts to $T_\delta$. Its nonempty compact
+support would therefore contain a compact complex curve. This
+contradiction shows $T_\delta=0$ for all $\delta>0$.
+
+It follows that $v=0$ trace almost everywhere. Applying the little
+$o$ conclusion of page B5 proves the intersection lemma. \hfill$\square$
+
+\sub{Scope}
+The argument uses compact support twice, in solving for $\alpha$ and in
+turning the signed inequality for $D(vT)$ into equality. The conclusion
+is about the mass that $T$ assigns to positive Lelong numbers. It does
+not assert that the Lelong number vanishes at every point.
+\newpage
+\hd{C1\quad NORMAL SURFACES}{Two extensions of the intersection argument}
+We first record consequences of Appendix B that do not require
+$H^1(\OO)=0$. Let $M$ be any complex surface, let $T\ge0$ be a
+compactly supported $(1,1)$-current with $DT=0$, and suppose the compact
+curves meeting its support are among finitely many $C_i$.
+
+\claim{Lemma C1}
+One has $T=T_0+\sum a_i[C_i]$ with $a_i\ge0$, $T_0\ge0$, $DT_0=0$
+and $\nu(T_0,\cdot)=0$ almost everywhere for its trace.
+If $S=T_0+\alpha+\bar\alpha$ is closed with $\alpha$ compactly
+supported of type $(2,0)$, the inequality of Appendix B holds for it.
+\begin{proof}
+We explain why the density argument still works. The current $\partial T$
+is $\bd$-closed. By the Dolbeault isomorphism for compact supports
+using either smooth forms or currents, write
+\[
+ \partial T=\bd U+B
+\]
+with $U$ a compactly supported $(2,0)$-current and $B$ a compactly
+supported smooth form. Thus $S'=T-U-\bar U$ has smooth derivative.
+The compactly supported current and smooth de Rham complexes also
+give the same cohomology. Hence $\dd S'=\dd\Lambda$ for a smooth
+compactly supported real two-form $\Lambda$. Write
+\[
+ S'-\Lambda=T-F+\gamma+\bar\gamma,\qquad
+ F=\Lambda^{1,1},\qquad D F=0 .
+\]
+The last equality follows by closedness and bidegrees.
+
+The estimates on pages B2--B5 apply to this closed current. In the
+equation for $\gamma$ there is just an extra smooth term $\partial F$.
+The smoothed $(1,1)$ part has the additional smooth contribution
+from $-F$, uniformly bounded. Its product with the smoothed $T$ has
+bounded integral since the positive leading part has uniformly bounded
+mass by the averaging formula. Thus still $\gamma\in L^2$.
+On pages B6--B7 the potential formula has the extra smooth term $-F$
+and the integrations by parts have extra smooth coefficients from
+$\dd F$. These terms are $O(1+\sqrt{\ell})$ by the same estimates.
+It follows that $D(\nu(T,\cdot)T)=0$, with no vanishing hypothesis.
+
+The same applies to every compactly supported positive $D$-closed
+current. Page B8 therefore gives $DT_\delta=0$. By
+\cite[Theorem 4.1]{dl} each nonzero $T_\delta$ is integration with
+weakly plurisubharmonic weight on a compact analytic curve. The
+weight is constant on each irreducible component by normalization
+and the maximum principle.
+\newpage
+\hd{C2\quad NORMAL SURFACES}{A complete K\"ahler surface controls the current}
+\textit{Conclusion of Lemma C1.}
+Letting $\delta$ decrease to zero in $T_\delta$ gives the asserted
+finite combination. The remaining $T_0$ gives no mass to the set
+of positive Lelong numbers of $T$, and its own density is no larger.
+For the last assertion apply pages B2--B5 directly to the given
+closed $S$, using this density conclusion.
+\end{proof}
+
+\claim{Lemma C2}
+Suppose $M$ is connected, complete K\"ahler and of infinite volume.
+Every $T$ as on page C1 is closed.
+\begin{proof}
+It suffices to consider the part $T_0$ in Lemma C1. Use the construction
+on page C1 on $T_0$, writing
+\[
+ A=T_0-F+\gamma+\bar\gamma,\quad
+ \dd A=0,\quad \gamma\in L^2,\quad F\text{ smooth},\quad DF=0,
+\]
+with compact supports. There is a smooth, possibly noncompactly
+supported $L^2$ form $\eta$ of type $(2,0)$ satisfying
+$\bd\eta=-\partial F$. Here are the details. For a smooth compactly
+supported $(2,1)$-form $h$ let $h_0$ be its orthogonal projection onto
+$\ker\bd$ in $L^2$. Then $h_0$ belongs to the domain of $\bd^*$ and
+$\bd^* h_0=\bd^*h$ since $h-h_0$ is orthogonal to the range of $\bd$.
+By the complete K\"ahler identities
+$\|\partial^*h_0\|_2\le\|\bd^*h\|_2$. Since $\bd\partial F=0$,
+\[
+ |(\partial F,h)|=|(F,\partial^*h_0)|\le\|F\|_2\,\|\bd^*h\|_2 .
+\]
+Hilbert space duality gives $\eta$, smooth by ellipticity in this degree.
+
+Smooth $A$ by page B4 and add $F+\eta+\bar\eta$ to obtain smooth
+closed $L^2$ forms $A_\epsilon'$. Their type $(2,0)$ parts tend
+strongly to $\gamma+\eta$. Their type $(1,1)$ parts are the positive
+leading terms for $T_0$, plus errors of norm $o(\epsilon)$ and a
+uniform $o(1)$ smooth error on a fixed compact from smoothing $F$
+and adding it back. Thus $\liminf\int ((A_\epsilon')^{1,1})^2\ge0$,
+by page B5 and the uniform leading mass bound. Lemma 6 applies also
+to closed $L^2$ forms by exactly its proof. Consequently
+\[
+ 2\|\gamma+\eta\|_2^2\le2\|\Pi(\gamma+\eta)\|_2^2 .
+\]
+Thus $\gamma+\eta$ is holomorphic. Passing to the distributional
+limit in $\dd A_\epsilon'=0$ gives $\dd T_0=0$.
+\end{proof}
+\newpage
+\hd{C3\quad NORMAL SURFACES}{Resolution and localization of cohomology}
+\claim{Proposed normal surface theorem}
+Let $S$ be a connected noncompact normal complex surface with no
+compact complex curves. Use K\"ahler differentials and suppose
+\[
+ H^1(S,\Om_S^p)=0,\qquad p=0,1,2.
+\]
+Then $S$ is Stein.
+
+\sub{The resolution}
+Take a resolution $\pi:M\to S$ with a simple normal crossings
+exceptional divisor $E$, an isomorphism over the smooth locus.
+All compact curves in $M$ are exceptional by proper mapping. The
+singular set of $S$ is discrete. Use disjoint locally finite small
+Stein neighborhoods of its points with disjoint compact closures,
+and denote the inverse images by $V_j$. They can be chosen arbitrarily
+small around each exceptional fiber. We take small ball sections
+with connected links and exterior collars, using normality and
+local conical structure. In particular deleting their closures leaves
+a connected set reaching outside every compact of $M$. For
+connectedness, detour along the collars, of which a compact path
+meets only finitely many. If there are infinitely many neighborhoods,
+local finiteness supplies collars outside every given compact.
+
+By proper mapping $\pi_*\Om_M^p$ is coherent and the kernel and
+cokernel of $\Om_S^p\to\pi_*\Om_M^p$ have discrete support. Thus
+$H^1(S,\pi_*\Om_M^p)=0$ and $H^2(S,\pi_*\Om_M^p)=0$ by Siu in
+the top degree. The low-degree Leray sequence gives restriction
+isomorphisms
+\[
+ H^1(M,\Om_M^p)\ \simeq\ \prod_j H^1(V_j,\Om_M^p).
+\]
+Indeed $R^1\pi_*\Om_M^p$ is coherent with discrete support, and
+Leray over the chosen Stein neighborhoods computes its sections
+there. Each factor is finite dimensional. In particular the image
+of $\bd:A^{1,0}(M)\to Z^{1,1}_{\bd}(M)$ is closed. On the $V_j$
+it is closed by finite codimension and open mapping after adding
+a finite-dimensional complement to the source. Globally it is the
+intersection of the inverse images of these closed subspaces.
+
+\sub{A vanishing on the resolution}
+By the local Grauert--Riemenschneider vanishing theorem in the
+analytic setting, $R^1\pi_*K_M=0$, see \cite[Theorem 2.4]{take}.
+Hence $H^1(M,K_M)=0$. Also $H^2(M,K_M)=0$ by Siu.
+By the compact duality argument of Lemma 2 this gives
+$H_c^1(M,\OO)=0$, using the complex of currents. In particular
+a real $(1,1)$-current which is $\dd$-exact with compact supports
+is $D$-exact with compact supports, as detailed on the next page.
+\newpage
+\hd{C4\quad NORMAL SURFACES}{The role of the exceptional classes}
+If $T=\dd\lambda$ with $\lambda$ a compactly supported real one-current
+and $T$ of pure type $(1,1)$, then $\bd\lambda^{0,1}=0$.
+By page C3 write $\lambda^{0,1}=\bd f$ with $f$ compactly supported.
+It follows that $T=\partial\bd(f-\bar f)$, so a positive such $T$
+is zero by the maximum principle.
+
+\claim{Lemma C3}
+For every compactly supported $\bd$-closed current $T$ of type $(1,1)$
+on $M$, and the arbitrarily small $V_j$ of page C3, there are compactly
+supported currents $u$ on $M$ and $P_j$ in finitely many $V_j$ such that
+\[
+ T=\bd u+\sum_j P_j,\qquad
+ u\text{ of type }(1,0),\quad \bd P_j=0 .
+\]
+If $T$ is real and $\dd$-closed, its compact de Rham class is in the
+real span of the classes of exceptional curves.
+\begin{proof}
+On smooth forms use the continuous operator
+\[
+ (h,(w_j))\longmapsto
+   (\bd h,(h|_{V_j}-\bd w_j)_j),\qquad
+ h\in A^{1,1}(M),\quad w_j\in A^{1,0}(V_j).
+\]
+Its range consists of the pairs $(a,(b_j))$ with $\bd b_j=a|_{V_j}$.
+Indeed solve $\bd h=a$ by Siu, then adjust $h$ by a closed form for
+$\bd$ realizing the classes of $b_j-h|_{V_j}$ by page C3. This range is
+closed. In a kernel pair $h$ is $\bd$-exact by injectivity on page C3.
+Thus $(h,(w_j))\mapsto T(h)$ kills the kernel. Apply open mapping and
+Hahn--Banach. Functionals on the product involve only finitely many
+coordinates, giving the decomposition, and the disjoint supports
+give $\bd P_j=0$.
+
+If $\dd T=0$, $\partial u$ is holomorphic off the compact supports of
+the $P_j$. On the connected exterior of the $V_j$ it is zero by
+compact support. It is also zero on the adjacent collars by continuation.
+Now $T-\dd u=\sum P_j-\partial u$ is closed and supported in finitely
+many $V_j$, with compact supports there. We may place those neighborhoods
+inside small regular neighborhoods of the exceptional fibers retracting
+onto their curves. By Poincar\'e duality in those regular neighborhoods
+the compact degree-two classes are spanned by the curve classes.
+Take real parts.
+\end{proof}
+
+The intersection form on this span is negative definite on every finite
+collection by the exceptional intersection theorem \cite{neg}.
+\newpage
+\hd{C5\quad NORMAL SURFACES}{Complete neighborhoods of compact sets}
+\sub{K\"ahler metrics near compacta in $M$}
+If the conclusion of Lemma 4 fails on $M$, separation gives a
+compactly supported positive $T\ne0$ annihilating all smooth closed
+real $(1,1)$-forms. Then $DT=0$ and there is again a compactly
+supported $(2,0)$-current $\alpha$ with $\bd\alpha=-\partial T$.
+Indeed for every smooth $\bd$-closed $(0,1)$-form $h$, $\partial h$
+is closed of type $(1,1)$, so $T$ annihilates it by complex linearity.
+The open mapping proof of page B1 works by $H^2(M,\OO)=0$.
+
+Put $S'=T+\alpha+\bar\alpha$. Its compact de Rham class is zero.
+Every ordinary real degree-two class has a smooth $(1,1)$
+representative by Siu as on page 4, and $S'$ pairs to zero with all
+such forms. Use Poincar\'e duality. Remove the curve part of $T$
+given by Lemma C1. The resulting closed current
+$S'_0=T_0+\alpha+\bar\alpha$ has compact class $-\sum a_i[C_i]$.
+Lemma C1 and negative definiteness give
+\[
+ 0\le 2\|\alpha\|_2^2\le Q(S'_0)\le0 .
+\]
+Consequently $T=S'$ is closed and exact with compact supports,
+contradicting page C4. This proves the metric assertion.
+
+\sub{Disk confinement on $M$}
+Run Lemma 3 on $M$, with the following changes. The image of
+$\bd:A^{1,0}\to Z^{1,1}_{\bd}$ is closed by page C3, so open mapping
+onto that image and Hahn--Banach still give $P$ supported on a
+fixed compact $L_0$ with $\bd P=\bd T$ in the notation of Lemma 3.
+Apply Lemma C3 to $T-P$.
+
+Choose a fixed compact $L$ containing $B'\cup L_0$ with all
+complement components reaching infinity. It can be chosen saturated
+for $\pi$, with smooth boundary avoiding $E$, by taking the inverse
+image of a compact domain on $S$ and filling bounded holes.
+If a curve from Lemma 3 has a smooth point $x$ outside $L\cup E$,
+choose the $V_j$ avoiding $x$ and $\partial L$. In the component
+of $M\setminus L$ containing $x$, deletion of the closures of the
+$V_j$ leaves a connected region reaching infinity by the collar
+argument on page C3. The residue contradiction in Lemma 3 works
+there. Thus outside $L$ only exceptional curves can occur.
+A disk with boundary in $B$ cannot leave $L$, since an open part
+mapping into $E$ would put the entire disk in one exceptional fiber
+meeting $B$. This gives the disk bound.
+\newpage
+\hd{C6\quad NORMAL SURFACES}{A positive metric with exceptional divisor class}
+\claim{Lemma C4}
+Every compactly supported positive $D$-closed $(1,1)$-current on $M$
+is a finite nonnegative combination of the exceptional curves.
+\begin{proof}
+Take a connected $G\Subset M$ containing its support. By page C5,
+Appendix A and pages 5--6, there is a complete K\"ahler surface $Y$
+of infinite volume containing a copy of $G$ over $M$. On that copy
+transfer the current by $j$ and extend by zero. The proof of Lemma C2
+needs only finitely many compact curves in the positive-density part.
+Here those curves are inside $j(G)$, since the density restrictions
+are supported in the support of the transferred current. They project
+to exceptional curves and there are only finitely many there. Thus
+the proof of Lemmas C1--C2 applies, and $T$ on $M$ is closed.
+
+In Lemma C1 the residual current $T_0$ is now closed. Its compact class
+is exceptional by Lemma C3. With $\alpha=0$ the intersection estimate
+gives $Q(T_0)\ge0$. Negative definiteness forces its compact class to
+vanish, hence $T_0=0$ by page C4.
+\end{proof}
+
+\claim{Lemma C5}
+For any compact $K\subset M$ there is an effective exceptional divisor
+$Z$ (possibly zero) and a smooth Hermitian metric on $\OO_M(-Z)$ of
+positive curvature on a neighborhood of $K$.
+\begin{proof}
+Enlarge $K$ by all the exceptional fibers meeting it. Let $C_i$ be
+their full list of components and $B_i$ the normalized curvature forms
+of smooth metrics on $\OO_M(C_i)$, representing their first Chern
+classes. Separate on $K$ as in Lemma 4, now using the space
+\[
+ Dh+\sum_i c_i B_i,\qquad h\in C^\infty(M,\R),\qquad c_i\in\R .
+\]
+An obstruction is a current as in Lemma C4 annihilating all the $B_i$.
+Since $(\int_{C_j} B_i)$ is nonsingular, no such nonzero current exists.
+
+Take a strictly positive form in the displayed space. Integrating
+over each component gives $Qc>0$ componentwise for the intersection
+matrix $Q$. This implies $c_i<0$ for every $i$. Indeed the off-diagonal
+entries are nonnegative. If $c_+$ is the vector of positive parts
+and $c_+\ne0$, then
+$0<c_+^{\mathrm T}Qc\le c_+^{\mathrm T}Qc_+<0$.
+A zero entry is impossible as well. Perturb the coefficients to negative
+rationals and clear denominators. Absorbing the function term by a change
+of metric proves the assertion.
+\end{proof}
+\newpage
+\hd{C7\quad NORMAL SURFACES}{Descending the separating functions}
+\sub{A holomorphic function near any prescribed compact}
+Take a relatively compact connected $G\subset M$. By page C5 obtain
+$p:Y\to M$ with $j(G)$ and a complete K\"ahler metric as on pages
+5--6. Apply Lemma C5 to $\overline{p(Y)}$ and let $L=\OO_M(-Z)$
+with the indicated metric. Given two distinct points of $G$ outside
+$E$, repeat the argument of page 8 with coefficients in
+\[
+ K_Y^{-1}\otimes p^*L^m
+\]
+for sufficiently large $m$. The curvature of the pulled back power
+dominates the bounded contributions from the chosen base metric on
+$K_M^{-1}$ and the negative parts of the local logarithmic weights.
+Use a local frame at the first point for the initial cutoff section.
+The resulting holomorphic section of $p^*L^m$ has nonzero value at
+the first lifted point and vanishes at the second. Restrict by $j$
+and use $\OO_M(-mZ)\subset\OO_M$ to obtain a separating function on $G$.
+
+Given a compact subset of $S$, its inverse image is compact.
+We can choose $G$ containing it together with the lifts of two
+prescribed distinct smooth points. After shrinking on the base to
+an open neighborhood of the three sets, the whole inverse image is
+in $G$ by properness. The separating function descends by
+$\pi_*\OO_M=\OO_S$.
+
+\sub{Approximation on $S$}
+For completeness the analogue of Lemma 1 uses a countable cover of
+$S$ by relatively compact Stein open sets. Their finite intersections
+are Stein by the closed diagonal argument. Because $H^1(S,\OO)=0$,
+the \v Cech coboundary from zero-cochains onto one-cocycles is a
+continuous surjection of Fr\'echet spaces, using products and the
+closed cocycle condition. Require the correcting zero-cochain to be
+small at the two points in specified charts. The open mapping theorem
+bounds what is needed by finitely many seminorms involving finitely
+many pairs of indices.
+
+Take a separating function as above on a neighborhood of the union
+of closures of all charts involved, including the specified charts.
+Define a zero-cochain by its restrictions on those indices and zero
+elsewhere. All multiples of its coboundary satisfy the specified
+bounds. Correct it as in Lemma 1 to a zero-cocycle while keeping
+separation at the two points. Thus $S$ has a nonconstant global
+holomorphic function.
+
+Each fiber is Stein since it has dimension at most one and there
+are no compact curves. Theorem 1 of \cite{vaj}, with $H^1(S,\OO)=0$,
+gives Steinness. This finishes the proposed normal surface theorem.
+\hfill$\square$
+\newpage
+\hd{D\quad REFERENCES}{Sources and verification points}
+This draft is an argument for the surface case, not a report of a
+published solution. Two places to check independently are the passage
+from a lifted boundary family to disks in Appendix A, and the estimate
+on the part of positive density in Appendix B. We list the roles of the
+external results to distinguish them from the proposed arguments.
+
+\sub{Analytic disks}
+J\"oricke constructs the envelope of holomorphy for domains in Stein
+surfaces. The disk equivalence relation, tree contours and boundary
+approximation in Appendix A follow that strategy. The argument here
+uses a nonimmersed disk space, the moving cut on page A6, and graph
+neighborhoods at two separate approximation stages. We use only the
+local lifting conclusion. The Stein assumption on the ambient space
+in \cite{jor} would be circular in the present problem.
+
+\sub{Currents}
+The Lelong--Jensen estimates are local. The intersection estimate in
+Appendix B is proved with compact supports on the open surface.
+The compact K\"ahler hypotheses of global results in \cite{dns}
+are not assumed. The Dinh--Lawrence analyticity criterion is used only
+after the current has been restricted to a set of positive density and
+that restriction has been proved pluriharmonic.
+
+\sub{Selected references}
+\begingroup\small
+\renewcommand{\refname}{\vspace{-2.4em}}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{jor} B. J\"oricke, \href{https://arxiv.org/abs/0811.0140}{Envelopes of holomorphy and holomorphic discs}, Invent. Math. \textbf{178} (2009), 73--118.
+Numbered references in Appendix A refer to the arXiv text.
+\bibitem{pol} E. A. Poletsky, \href{https://arxiv.org/abs/1107.5034}{Stein neighborhoods of graphs of holomorphic mappings}, Theorem 3.1.
+\bibitem{dl} T.-C. Dinh and M. G. Lawrence,
+\href{https://afst.centre-mersenne.org/item/10.5802/afst.1051.pdf}{Polynomial hulls and positive currents}, Theorem 4.1.
+\bibitem{dns} T.-C. Dinh, V.-A. Nguy\^en and N. Sibony,
+\href{https://arxiv.org/abs/1811.07450}{Unique ergodicity for foliations on compact K\"ahler surfaces}, especially Appendix B.
+\bibitem{gro} M. Gromov, \href{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/GROMOV/1980-1989/M_89_29/M_89_29.pdf}{K\"ahler hyperbolicity and $L^2$-Hodge theory}, \S1.
+\bibitem{dem} J.-P. Demailly, \href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}{Complex analytic and differential geometry}, Chs.~III, VIII.
+\bibitem{vaj} V. V\^aj\^aitu, \href{https://cmjpapers.math.cas.cz/full/60/3/cmj60_3_5.pdf}{A cohomological Steinness criterion for holomorphically spreadable complex spaces}, Czechoslovak Math. J. \textbf{60} (2010), 655--667.
+\bibitem{siu} Y.-T. Siu, \href{https://people.math.harvard.edu/~siu/siu_reprints/siu_n_dimensional_sheaf_cohomology_tams1969.pdf}{Analytic sheaf cohomology groups of dimension $n$ of $n$-dimensional complex spaces}, Trans. Amer. Math. Soc. \textbf{143} (1969), 77--94.
+\bibitem{take} M. Col\c{t}oiu and J. Ruppenthal, \href{https://www2.math.uni-wuppertal.de/~ruppenth/papers/on-hartogs.pdf}{On Hartogs' extension theorem on $(n-1)$-complete complex spaces}, Theorem 2.4 (Takegoshi's vanishing).
+\bibitem{neg} O. Riemenschneider, \href{https://www.math.uni-hamburg.de/home/riemenschneider/bookchap09.pdf}{Surface singularities}, Ch.~9, Theorem 9.29.
+\end{thebibliography}
+\endgroup
+\end{document}

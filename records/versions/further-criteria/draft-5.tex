@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Further criteria for the Dolbeault problem},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}Further criteria}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Working proof\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\begin{document}
+\hd{01\quad INCOMPLETE METRICS}{An interpolation criterion from compact supports}
+Let $X$ be a connected complex $n$-manifold. Put $D=i\partial\bd$.
+This note supplements \href{dolbeault-and-steinness.pdf}{the overview}
+of the question whether
+\begin{equation}\label{van}\tag{V}
+ H^q(X,\Om_X^p)=0\qquad(p\ge0,\ q>0)
+\end{equation}
+forces $X$ to be Stein. Here is a sufficient geometric condition
+which does not require a complete metric.
+
+\claim{Theorem A}
+Suppose $X$ has a smooth real function $\varphi$ with
+$\omega=D\varphi>0$. Assume there is a smooth proper function
+$w:X\to[1,\infty)$ satisfying
+\begin{equation}\label{growth}
+ Dw\ \ge\ -Cw\omega,
+ \qquad |\dd w|_\omega^2\ \le\ C w^3 .
+\end{equation}
+Let $L$ be a holomorphic line bundle with a smooth metric of curvature
+$i\Theta_L$ such that for every $\epsilon>0$ some $C_\epsilon$ satisfies
+\begin{equation}\label{curv}
+ i\Theta_L\ \ge\ -(\epsilon w+C_\epsilon)\omega .
+\end{equation}
+Set $E=K_X\otimes L$. If $H^1(X,E)$ is Hausdorff in its Dolbeault
+topology, global sections of $E$ interpolate arbitrary finite jets
+at any finite set of points.
+
+\sub{Consequences under \eqref{van}}
+\begin{enumerate}
+\item Take $L=\OO_X$ flat. The canonical system separates points and
+tangent directions, and realizes all finite jets.
+\item If $K_X^{-1}$ has a metric satisfying \eqref{curv}, take that
+bundle for $L$. Then $X$ is Stein by interpolation of functions and
+V\^aj\^aitu's criterion \cite[Proposition 1]{vaj}.
+\item The second assertion holds, in particular, if $c_1(K_X)=0$
+in real cohomology. As on page 8 of the overview, $H^1(X,\OO)=0$
+makes any exact real $(1,1)$-form $D$-exact. Thus a change of metric
+gives curvature zero in this case.
+\end{enumerate}
+
+A bound by any fixed power of $w$ in the gradient estimate of
+\eqref{growth} suffices. Replace $w$ by $w^a$ for a sufficiently
+large $a\ge1$ and use the chain rule. The curvature inequality
+\eqref{curv} persists. The existence of $\varphi,w$ has not been
+deduced from \eqref{van}.
+\newpage
+
+\hd{02\quad PROOF OF THEOREM A}{A dual problem with a fixed compact solution}
+Suppose some prescribed jets cannot be interpolated. Take a nonzero
+linear functional on the finite jet space annihilating the image of
+global sections. Choose disjoint coordinate balls at the finitely many
+points and holomorphic frames for $L$ on them. An $E$-section is a
+holomorphic $L$-valued $(n,0)$-form.
+
+\sub{Representing the functional}
+The functional is represented on germs by a smooth compactly supported
+$L^*$-valued $(0,n)$-form $T$ in arbitrarily small balls about the
+points, by pairing with the wedge product. For each Taylor coefficient
+use integration against a conjugate monomial times a radial bump, with
+a normalizing factor from the square norm of the monomial. Thus we
+can use smooth forms even for higher jets.
+
+The form $T$ has a smooth compactly supported primitive
+\[
+                    \bd U_0=T,\qquad U_0\in A^{0,n-1}_c(X,L^*).
+\]
+Indeed $\bd:A^{n,0}(X,L)\to A^{n,1}(X,L)$ has closed image by the
+Hausdorff hypothesis. The functional defined by $T$ kills the kernel.
+By open mapping onto the closed image and Hahn--Banach it is the
+transpose of a continuous functional on $A^{n,1}(X,L)$ up to sign.
+This gives the primitive as a current. The compactly supported
+Dolbeault complexes of smooth forms and of currents compute the same
+cohomology, so we may take the primitive smooth.
+
+\sub{Separating the supports by a weight}
+Choose a smooth compactly supported $L$-valued $(n,0)$-form $g$
+coinciding near the specified points with local holomorphic sections
+on which the functional has value one. Use fixed cutoffs inside the
+disjoint balls. Choose a smooth real $\psi$ with $D\psi\ge\omega$
+such that, taking the supports of $T$ sufficiently small,
+\begin{equation}\label{gap}
+ \int_X T\wedge g=1,\qquad
+ b:=\max_{\supp T}\psi
+       <m:=\min_{\supp\bd g}\psi .
+\end{equation}
+Indeed add to $A\varphi$ cutoffs times $\log(|z|^2+\delta^2)$ centered
+at the points. Their negative Levi parts are bounded independently of
+small $\delta$ on the cutoff annuli. First fix a sufficiently large $A$.
+The values on $\supp\bd g$ have a uniform lower bound. Then make
+$\delta$ small and fix the smaller balls for $T$. All choices, including
+$U_0$, are now fixed.
+\newpage
+
+\hd{03\quad PROOF OF THEOREM A}{The minimum and its variation}
+Take $t\ge1$, $0<s\le1$, and set $\chi=t\psi+sw$. The volume and
+pointwise norms below use $\omega$ and the initial bundle metrics.
+Let
+\[
+ I_t(s)=\min_{\bd U=T}\int_X |U|^2 e^\chi\,\dd V_\omega ,
+\]
+where $U$ is $L^*$-valued of type $(0,n-1)$, and the constraint is
+in distributions. This is a nonempty closed affine subset of the
+weighted Hilbert space, by $U_0$. Denote its unique element of least
+norm by $U_s$, suppressing $t$.
+
+\sub{Two exponential bounds}
+Test against $g$ and use Cauchy--Schwarz and \eqref{gap}. Conversely
+use the trial solution $U_0$. With constants independent of $s,t$,
+\begin{equation}\label{twobounds}
+ c e^{tm}\ \le\ I_t(s)\ \le\ C_0 e^{tM},
+ \qquad M=\max_{\supp U_0}\psi .
+\end{equation}
+For the first inequality the second factor in Cauchy--Schwarz is the
+norm of $\bd g$ with weight $e^{-\chi}$. The bound on the data is
+\begin{equation}\label{small}
+ \int_X |T|^2 e^\chi\,\dd V_\omega\le C_1e^{tb}=o(I_t(s))
+ \quad(t\to\infty)
+\end{equation}
+uniformly in $s$.
+
+\claim{Variation inequality}
+The finite increasing function $I_t$ satisfies, for almost every $s$,
+\[
+ J_t(s):=\int_X w |U_s|^2 e^{t\psi+sw}\,\dd V_\omega \le I_t'(s).
+\]
+\begin{proof}
+Take a differentiability point $s<1$ and $s'>s$. Using $U_{s'}$
+as a trial solution at $s$ and the inequality $e^v\ge1+v$ gives
+\[
+ \frac{I_t(s')-I_t(s)}{s'-s}
+ \ge \int_X w |U_{s'}|^2 e^{t\psi+sw}\,\dd V_\omega .
+\]
+In the space with weight at $s$, the squared distance of $U_{s'}$
+from $U_s$ is at most $I_t(s')-I_t(s)$ by orthogonality of the
+minimizer to all homogeneous solutions. Thus $U_{s'}$ tends strongly
+to $U_s$ in that space as $s'\downarrow s$. Truncate $w$ first,
+then use monotone convergence. This proves the assertion.
+\end{proof}
+
+In particular $J_t(s)$ is finite at these points. It will control the
+cost of integration by parts at infinity for the incomplete metric.
+\newpage
+
+\hd{04\quad PROOF OF THEOREM A}{A curvature estimate without a boundary term}
+At a differentiability point let $h_s$ be the weighted dual of $U_s$,
+of type $(n,1)$ with values in $L$. More precisely, pairing with $U_s$
+by integration of wedge products is represented by $h_s$ in the
+$L^2$ space with bundle metric multiplied by $e^{-\chi}$. The
+pointwise duality of complementary degrees is isometric. Write
+$\|\cdot\|_{-\chi}$ for the norm with this metric. We have
+\[
+ \|h_s\|_{-\chi}^2=I_t(s),\qquad
+ \int_X w|h_s|^2 e^{-\chi}\,\dd V_\omega=J_t(s).
+\]
+Orthogonality of $U_s$ to compactly supported $\bd$-exact perturbations
+gives $\bd h_s=0$. Testing $\bd U_s=T$ against compactly supported
+smooth $(n,0)$-forms gives
+\[
+ \|\bd^*_{-\chi}h_s\|_{-\chi}^2=\int_X |T|^2 e^\chi\,\dd V_\omega .
+\]
+These are distributional equations with smooth right sides, so $h_s$
+is smooth by interior elliptic regularity for $\bd+\bd^*_{-\chi}$.
+
+For a compactly supported smooth $L$-valued $(n,1)$-form $h$, the
+Bochner--Kodaira--Nakano identity \cite[Ch.~VII]{dem} gives
+\begin{align*}
+ \|\bd h\|_{-\chi}^2+\|\bd^*_{-\chi}h\|_{-\chi}^2
+ &\ge \int_X
+   \langle [i\Theta_L+D\chi,\Lambda_\omega]h,h\rangle
+                           e^{-\chi}\,\dd V_\omega\\
+ &\ge \int_X (t-C_\epsilon-(Cs+\epsilon)w)|h|^2
+                           e^{-\chi}\,\dd V_\omega .
+\end{align*}
+Here $\Lambda_\omega$ is the adjoint of wedging with $\omega$.
+In bidegree $(n,1)$ a lower curvature bound by $a\omega$ gives the
+commutator bound by $a$ even if the scalar $a$ is negative.
+
+Use $h=\theta(w/R)h_s$ with a smooth cutoff equal to one below $1$
+and zero above $2$. On $R\le w\le2R$ the squared gradient of the
+cutoff is at most $C_2 w$ by \eqref{growth}. All errors from its
+derivatives tend to zero in norm by $J_t(s)<\infty$. The scalar
+lower bound is integrable by the same estimate. Hence
+\begin{equation}\label{energy}
+ (t-C_\epsilon) I_t(s)\le C_1e^{tb}+(Cs+\epsilon)J_t(s).
+\end{equation}
+The estimate was used only on compactly supported test forms.
+No equality of minimal and maximal domains on $X$ was assumed.
+\newpage
+\hd{05\quad PROOF OF THEOREM A}{The logarithmic contradiction}
+Increase $C$ in \eqref{growth} to at least one. Fix $0<s_0<1$ and
+use $\epsilon=s_0$ in \eqref{energy}. For $t$ large enough, depending
+on $s_0$, \eqref{small} and the variation inequality yield
+\[
+ \frac{I_t'(s)}{I_t(s)}
+   \ \ge\ \frac{t}{2(C+1)s}
+ \qquad\text{for almost every }s\in(s_0,1).
+\]
+The logarithm of $I_t$ is increasing. Its increment dominates the
+integral of its derivative, whether or not it is absolutely continuous.
+Consequently
+\[
+ \frac{t}{2(C+1)}\log(1/s_0)
+ \ \le\ \log I_t(1)-\log I_t(s_0)
+ \ \le\ t(M-m)+\log(C_0/c)
+\]
+by \eqref{twobounds}. Choose $s_0$ so small that the coefficient
+of $t$ at the left exceeds $M-m$. Then let $t$ increase. This is a
+contradiction and proves Theorem A. \hfill$\square$
+
+\sub{A variant using a signed weight}
+If the lower bound on $Dw$ in \eqref{growth} is replaced by
+$Dw\le Cw\omega$, keep the same gradient bound and use
+$\chi=t\psi-sw$. The conclusion is unchanged. Here $I_t(s)$
+decreases in $s$. At a differentiability point compare it with
+$I_t(s')$ for $s'<s$ and apply the same argument to obtain
+$J_t(s)\le-I_t'(s)$. All estimates on fixed compact supports are
+unchanged up to constants, the curvature has the same lower bound,
+and the final difference is $\log I_t(s_0)-\log I_t(1)$.
+
+\sub{Why the growth condition matters}
+The function $w$ is permitted a negative Levi part proportional
+to $w$, measured against $\omega$. This results in the term $sJ_t(s)$,
+which can be absorbed only at the cost of logarithmic growth of
+the minimum as a function of $s$. The compact solution $U_0$ fixes
+an upper bound independent of that logarithmic interval. A bound by
+a higher power of $w$ in the negative Levi term would introduce a
+higher moment that the variation inequality does not control.
+
+The conditions on $w$ and on the metric of $L$ are assumptions.
+The argument supplies no such functions or metrics on an arbitrary
+manifold satisfying \eqref{van}.
+\newpage
+
+\hd{06\quad A PROJECTIVE LINE}{A Stein divisor with trivial normal bundle}
+Here is a different direction. We study a possible counterexample with
+a holomorphic map to the projective line. This argument does not
+involve the weight assumptions of Theorem A.
+
+\claim{Lemma B}
+Let $X$ satisfy \eqref{van}. Suppose $D$ is a nonempty effective Cartier
+divisor which is Stein as a space and for which $L=\OO_X(D)$ has
+$L|_D$ trivial. Then there are sections $s,t$ of $L$ with no common
+zeros and $D=\{s=0\}$. For the resulting map $f=[s:t]:X\to\mathbb P^1$
+the inverse image of every affine coordinate chart satisfies \eqref{van}.
+Also
+\[
+ H^q(X,\Om_X^p\otimes L^k)=0
+ \qquad (p\ge0,\ q>0,\ k\ge0).
+\]
+\begin{proof}
+Take the canonical section $s$. In the exact sequence
+$0\to\OO_X\to L\to L|_D\to0$ the trivializing section on $D$
+lifts to a section $t$ by $H^1(X,\OO)=0$. This gives a nonconstant
+map. Use the analogous exact sequences for multiplication by $s$
+on $\Om_X^p\otimes L^{k-1}$ and theorem B on $D$ to deduce the
+vanishing by induction on $k$.
+
+Take a chart with coordinate $a/b$ for independent linear combinations
+$a,b$ of $s,t$. The graph in $X\times\C$ is the zero space of
+$a-zb$, a section of the pullback of $L$. It is isomorphic to
+$X_b=\{b\ne0\}$. Suppress the pullbacks. The exact sequence
+\[
+ 0\longrightarrow \Om_X^p\xrightarrow{a-zb}
+ \Om_X^p\otimes L\longrightarrow
+ (\Om_X^p\otimes L)|_{\rm graph}\longrightarrow0
+\]
+has acyclic first two terms on the product, as verified below.
+Trivialize on the graph by $b$ to deduce the assertion.
+\end{proof}
+
+\sub{The product argument}
+For an acyclic bundle $E$ on $X$, use a countable Stein cover and its
+product with $\C$. The finite intersections are Stein, by using the
+closed diagonal. Expand any positive-degree \v Cech cocycle upstairs
+in powers of $z$. Its coefficients $c_j$ are cocycles on $X$ decreasing
+faster than any exponential in every cochain seminorm by Cauchy's
+estimate. The coboundary onto cocycles is open by acyclicity and
+the Fr\'echet open mapping theorem.
+\newpage
+\hd{07\quad A PROJECTIVE LINE}{Consequences for a threefold}
+\textit{Conclusion of the product argument.}
+Choose an increasing sequence of seminorms $p_l$ for the preceding
+cochain space. For each $l$ all sufficiently large $j$ admit
+solutions $\delta b_j=c_j$ with $p_l(b_j)<e^{-lj}$ by open mapping.
+Taking increasing thresholds and using the largest applicable $l$
+gives a series $\sum b_j z^j$ converging on compacta on each chart
+intersection. Use arbitrary solutions for the first finitely many
+terms. This proves the product vanishing.
+
+The graph argument also proves the following extension property for
+each affine chart. Given $h\in\OO(X_b)$, there is a holomorphic
+section $H$ of the pullback of $L$ on $X\times\C$ satisfying
+\begin{equation}\label{lifting}
+            H(x,a(x)/b(x))=h(x)b(x)\qquad(x\in X_b).
+\end{equation}
+Use the graph sequence with $p=0$ and surjectivity on global sections.
+
+\claim{Consequence C, conditional on the surface proof}
+In dimension three, under Lemma B's assumptions, all $X_b$ are
+Stein if the proposed normal surface theorem of the companion holds.
+Moreover every proper closed analytic subset of $X$ is Stein.
+\begin{proof}
+Each $X_b$ has a nonconstant function on each connected component,
+namely the chart coordinate restricted to it. Apply the threefold
+consequence on page 3 of the overview, using the proposed theorem.
+Two such charts cover $X$, and their intersection is Stein. Hence
+$H^j(X,\FF)=0$ for every coherent sheaf and $j\ge2$.
+
+For every proper reduced closed analytic subspace $A$ the quotients
+$\Om_X^p\to\Om_A^p$ therefore give
+$H^1(A,\Om_A^p)=0$. This excludes compact curves, by taking $A$
+to be such a curve and integrating. Compact surfaces are excluded by
+page 6 of the overview. For each irreducible surface component apply
+the finite normalization argument of Proposition 4 there to that
+component and then the proposed normal surface theorem. The curve
+components are Stein as well. The finite surjection theorem gives
+Steinness of $A$. The same follows for a nilpotent thickening.
+\end{proof}
+
+For the remaining argument assume directly that all $X_b$ are Stein.
+In particular the next proposition has no dependence on the surface
+proof when this is given. The projection to $\mathbb P^1$ prevents
+a direct application of the affine-target criterion in \cite{vaj}.
+\newpage
+
+\hd{08\quad A PROJECTIVE LINE}{A complete metric in the pencil class}
+\claim{Proposition D}
+Suppose $s,t$ generate a holomorphic line bundle $L$ on a connected
+complex manifold $X$, $f=[s:t]$ is nonconstant, $H^1(X,\OO)=0$, and
+the inverse images of affine charts of $\mathbb P^1$ are Stein.
+Then countably many global sections of $L$ embed $X$ as a closed
+complex submanifold of the projective space of a separable Hilbert
+space. The induced Fubini--Study metric is complete. In particular
+there is a smooth exhaustion $\rho$ with
+\[
+                 f^*\omega_{\rm FS}+D\rho>0
+\]
+a complete K\"ahler form. Use the normalization
+$\omega_{\rm FS}=D\log(1+|z|^2)$ in an affine coordinate.
+\begin{proof}
+Use the metric on $L$ pulled back from $\OO(1)$ so that
+$|s|^2+|t|^2=1$. Put $\mathcal E=H^0(X,L)$. For each member $a$
+of the pencil with nonempty zero divisor, this divisor is a closed
+subspace of a Stein chart inverse image, hence is Stein. Restriction
+of $\mathcal E$ onto its sections of $L$ is surjective by $H^1(X,\OO)=0$.
+Thus $\mathcal E$ separates points and tangent directions projectively.
+Indeed the pencil separates distinct images. In the same fiber use
+separation on the divisor. A tangent vector killed by $\dd f$ is in the
+Zariski tangent space of the fiber scheme. Prescribe a first jet there
+and lift it. A countable family of sections suffices by second countability
+applied to pairs of points and to nonzero tangent vectors.
+
+\sub{Control of escape}
+For each nonempty compact $K$ consider
+\[
+ r_K(x)=\sup\{|u(x)|:u\in\mathcal E,\ \sup_K|u|\le1\}.
+\]
+Every finite sublevel is relatively compact. Otherwise take an escaping
+sequence $x_j$ with $r_K(x_j)$ bounded. After taking a subsequence,
+$f(x_j)$ converges in a chart with denominator $b$. Discard finitely
+many terms. For any $h\in\OO(X_b)$ obtain \eqref{lifting} as on page 7,
+using only $H^1(X\times\C,\OO)=0$. This last equality follows by the
+same product argument in degree one. The sections $H(\cdot,f(x_j))$
+are uniformly bounded on $K$, and $|b(x_j)|$ is bounded below. Thus
+$h(x_j)$ is bounded for every $h$. This contradicts Steinness of
+$X_b$, by interpolation on the closed discrete sequence.
+\newpage
+
+\hd{09\quad A PROJECTIVE LINE}{Choosing the countable family}
+\textit{Proof of Proposition D, continued.}
+Exhaust $X$ by nested nonempty relatively compact open sets
+$B_j\Subset B_{j+1}$, starting with $j=0$. Use a fixed smooth
+positive volume form, and on $\mathcal E$ for $j\ge1$ take the norm
+$\|u\|_j$ given by integration of $|u|^2$ over $B_j$ and taking the
+square root. If $u_1,\ldots,u_l$ are orthonormal for this norm, then
+\[
+                 \sum_{i=1}^l |u_i(x)|^2\le C_j
+                 \qquad (x\in\overline B_{j-1}).
+\]
+Indeed evaluation in a unit frame has uniformly bounded norm by
+the mean value estimate on smaller coordinate balls. Apply Bessel's
+inequality, or take the supremum over unit linear combinations.
+
+Choose $c_j>0$ with $c_j^2 C_j\le2^{-j}$. The functions
+$r'_j(x)=\sup_{\|u\|_j\le1}|u(x)|$ also have relatively compact finite
+sublevels by page 8 since $r'_j\ge r_{\overline B_j}/\sqrt{\Vol(B_j)}$.
+Choose an increasing compact exhaustion $K_j$ with $K_j$ containing
+$\{r'_j\le j/c_j\}$ in its interior. For the compact shell
+$K_{j+1}\setminus\operatorname{int}K_j$, finitely many unit sections
+in the $j$-th norm witness $r'_j>j/c_j$. Take an orthonormal basis
+of their span and include its members scaled by $c_j$. Their sum of
+squared pointwise norms exceeds $j^2$ on the shell and is at most
+$2^{-j}$ on $\overline B_{j-1}$.
+
+Include $s,t$ and the countably many separating sections, the latter
+scaled by sufficiently small nonzero factors for locally uniform square
+summability. One more operation is needed for projective properness.
+For every included section $u$ the identity
+\begin{equation}\label{square}
+                          u^2=s a_u+t b_u
+\end{equation}
+holds for sections $a_u,b_u\in\mathcal E$, by $H^1(X,\OO)=0$
+and the Koszul sequence for $s,t$. Include nonzero rescalings of the
+new sections and repeat for those added. There are only countably many
+nodes in this family of binary trees. To ensure convergence enumerate
+the nodes with each parent before its children. For the additional
+section at index $l$, choose the rescaling so that the squared norm
+on $\overline B_l$ is at most $2^{-l}$. Zeros may be omitted.
+\newpage
+
+\hd{10\quad A PROJECTIVE LINE}{Why projective properness matters}
+\textit{Conclusion of Proposition D.}
+Let $(u_i)$ be the resulting family and $R^2=\sum |u_i|^2$ in the
+fixed metric. Then $R\ge1$ and $R\to\infty$ at infinity. Locally in a
+holomorphic frame the coordinate functions give holomorphic maps to
+$\ell^2$, by locally uniform convergence of the finite truncations.
+Consequently $R$ is smooth and $j=[u_i]:X\to\mathbb P(\ell^2)$ is a
+holomorphic injective immersion.
+
+For each fixed $i$, \eqref{square} gives
+\[
+                        |u_i|^2\le C_i' R
+\]
+since the two sections on the right side are included up to constant
+factors. Along any sequence escaping all compacta, each coordinate of
+a unit lift of $j$ thus tends to zero in modulus. No subsequence can
+converge projectively, since a projective limit has a nonzero coordinate
+in a unit lift. This proves that $j$ is proper and a closed embedding.
+
+The Fubini--Study metric of Hilbert projective space is complete.
+Indeed its distance is a fixed multiple of the angle
+$\arccos|\langle v,w\rangle|$ for unit lifts. For a Cauchy sequence
+take a subsequence with summable steps and choose phases successively
+to obtain a Cauchy sequence of unit lifts. A Cauchy sequence for the
+induced metric maps to a Cauchy sequence for this ambient metric.
+By properness it has a convergent subsequence in $X$, hence converges.
+The pullback form is
+\[
+                    j^*\omega_{\rm FS}
+                     = f^*\omega_{\rm FS}+D\log R^2 .
+\]
+This follows from the formula in a local frame. Use
+$\rho=\log R^2$ to finish the proof.
+\end{proof}
+
+\sub{The real Chern class of the pencil}
+If $c_1(L)=0$ in real cohomology, the metric is exact. In fact the
+exponential-sequence argument on page 16 of the overview makes $L^m$
+holomorphically trivial on any prescribed relatively compact smooth
+domain of finite topological type for a suitable $m$. On such a domain
+the degree $m$ monomials in the $u_i$ separate points, using the
+trivialization and projective separation. The approximation lemma of
+the overview and $H^1(X,\OO)=0$ give separation on $X$. Under
+\eqref{van} this implies Steinness.
+
+If the class is nonzero, $\rho$ is still strictly plurisubharmonic in
+directions killed by $\dd f$. The proof supplies no sign for its
+Levi form in all directions.
+\newpage
+
+\hd{11\quad CONSTANT FUNCTIONS}{What vanishing imposes on the ends}
+\claim{Proposition E}
+Suppose $n\ge2$ and \eqref{van} holds. For every compact $K\subset X$
+with connected complement, the restriction
+\[
+ H^0(X,\Om_X^p)\ \longrightarrow H^0(X\setminus K,\Om_X^p)
+\]
+is an isomorphism. If $U\Subset X$ is a connected open neighborhood
+of $K$, every holomorphic $p$-form on $U\setminus K$ extends to $U$.
+\begin{proof}
+There are no compact components of $X$, by integration in top degree.
+By duality $H_c^1(X,\Om_X^p)=0$: factor a closed compact current through
+$\bd$ on smooth forms of degree $(n-p,n-1)$, using \eqref{van} in
+degrees $n-1$ and $n$ and the open mapping theorem. Pass back to smooth
+compact supports by the Dolbeault theorem. Multiply an exterior form
+by a cutoff zero near $K$ and one off a larger compact. Its $\bd$ has
+compact support and we can subtract a compactly supported solution.
+The result extends the original form by connectedness. For the
+second assertion use Mayer--Vietoris for $U$ and $X\setminus K$.
+The difference map onto sections on $U\setminus K$ is surjective by
+$H^1(X,\Om_X^p)=0$. The first assertion extends the exterior summand.
+\end{proof}
+
+If $\OO(X)=\C$, choose $U$ containing the fixed relatively compact
+domain of Theorem 8 of the overview. Then $\OO(U\setminus K)=\C$.
+In particular a separating collar here cannot carry even a
+nonconstant local holomorphic function defined on the entire collar.
+
+\claim{Proposition F}
+If $\OO(X)=\C$ and $b_2(X)=0$, there is no nonempty effective divisor. In this
+case the field of meromorphic functions is $\C$, and
+$\dim H^0(X,E)\le\operatorname{rank} E$ for every holomorphic vector
+bundle $E$.
+\begin{proof}
+For an effective divisor, a power of its bundle is trivial near the
+union of that fixed domain and any one point of the divisor, by the
+argument on page 16 of the overview. Use a connected relatively
+compact smooth neighborhood of finite topological type. The powered
+defining section becomes a function with a zero, yet must be constant.
+This is impossible. A meromorphic function has no polar divisor,
+hence is holomorphic by normality. For the last assertion take a
+maximal generically independent family of sections. The coefficients
+expressing any other section in that family are meromorphic by Cramer's
+rule and uniqueness, hence constant.
+\end{proof}
+\newpage
+
+\hd{12\quad THREEFOLDS}{A small list when the second Betti number is zero}
+\claim{Proposition G}
+Suppose $n=3$, \eqref{van} holds, $\OO(X)=\C$, $b_2=0$ and $X$
+has no compact curves. Put $h_p=\dim H^0(X,\Om_X^p)$. Then these
+are the only possibilities allowed by the following argument.
+\[
+\begin{array}{c|ccc|c}
+ & h_1&h_2&h_3&b_3\\\hline
+ 1&0&0&0&0\\
+ 2&0&0&1&1\\
+ 3&0&1&1&0\\
+ 4&1&1&1&1\\
+ 5&3&3&1&1
+\end{array}
+\]
+In case 3 a holomorphic vector field has a unique simple zero with
+trace of the linearization equal to one. In case 4 a global one-form
+is a contact form, and in case 5 there is a global coframe.
+No existence of examples in this table is claimed.
+
+\begin{proof}
+Proposition F gives $h_p\le\binom{3}{p}$. If $h_3=1$ a generator
+$\sigma$ of the top forms has no zeros, so $K_X$ is trivial. Theorem 8
+of the overview gives $b_1=0$. Compute de Rham cohomology by global
+holomorphic forms as permitted by \eqref{van}. With
+$\delta=\rk(\dd:H^0(X,\Om_X^2)\to H^0(X,K_X))$ this gives
+\[
+ \dd:H^0(X,\Om_X^1)\hookrightarrow H^0(X,\Om_X^2),
+ \qquad h_2=h_1+\delta,\qquad b_3=h_3-\delta .
+\]
+
+Suppose first $h_1>0$. For any nonzero holomorphic one-form $\alpha$,
+its zero scheme $Z$ has dimension at most one since there are no
+divisors. It is Stein by the assumption about curves. In the complex
+\[
+ \OO_X\xrightarrow{\alpha\wedge}\Om_X^1
+ \xrightarrow{\alpha\wedge}\Om_X^2
+ \xrightarrow{\alpha\wedge}K_X
+\]
+in degrees $0$ to $3$, the cohomology sheaves are supported on $Z$,
+and are coherent there by the Koszul homotopy. Hence hypercohomology
+in degree three is $H^0(Z,K_X|_Z)$. By \eqref{van} it is also computed
+by global sections, so this space has dimension at most one. Thus $Z$
+is empty or one reduced point, by interpolation on Stein spaces.
+\newpage
+\hd{13\quad THREEFOLDS}{Zeros and the Euler characteristic}
+\textit{Proof of Proposition G, continued.}
+At an isolated zero the three coefficients of $\alpha$ form a regular
+sequence. The complex thus has no cohomology below degree three.
+Taking Euler characteristics gives
+\[
+        0\le 1+\delta-h_3
+        =1-h_1+h_2-h_3=-\operatorname{length}(Z)\le0 .
+\]
+Thus $h_3=1$, $\delta=0$, and $Z$ is empty. For every nonzero $\alpha$
+the map $\alpha\wedge:H^0(X,\Om_X^2)\to H^0(X,K_X)$ is surjective.
+Since $h_1=h_2$, the pairing by wedge product is perfect. The value
+$h_1=2$ is impossible. Indeed for a basis $\alpha_1,\alpha_2$ the
+form $\alpha_1\wedge\alpha_2$ is nonzero by meromorphic independence
+as on page 11, yet pairs to zero with both. For $h_1=1$, $\dd\alpha$
+spans the two-forms and the pairing gives
+$\alpha\wedge\dd\alpha\ne0$ everywhere. For $h_1=3$ the determinant
+of a basis is a nonzero multiple of $\sigma$.
+
+Now take $h_1=0$. Only case 3 requires explanation. Let $\beta$ be a
+two-form with $\dd\beta=\sigma$ and define $v$ by $\iota_v\sigma=\beta$.
+Its zero scheme $Z$ is Stein by the same argument. Use the Koszul
+complex in the opposite direction, with contraction by $v$ and
+$\OO_X$ in degree zero. Its hypercohomology in degree zero is both
+$H^0(Z,\OO_Z)$ and $\C$, since $h_1=0$. Hence $Z$ is a single reduced
+point, so the three coefficients of $v$ generate the maximal ideal
+there. The zero is simple. Evaluating $\mathcal L_v\sigma=\sigma$
+at that zero gives the trace assertion.
+\end{proof}
+
+\sub{Scope}
+A K\"ahler threefold satisfying \eqref{van} has no compact curves by
+integration, as on page 20 of the overview. The table still leaves open
+the case of only constant functions and no global forms of positive
+degree. In case 5 the \href{homogeneous-case.pdf}{homogeneous case note}
+shows that the coframe has the structure equations of
+$\mathfrak{sl}_2$, with Zariski-dense monodromy. Its dual fields
+cannot all generate complete complex flows.
+\newpage
+
+\hd{14\quad THE BOUNDARY}{A negative Levi eigenvalue at full Levi rank}
+Let $X$ be a domain in any complex $n$-manifold $M$. Use the convention
+$X=\{\rho<0\}$ for a local defining function. The boundary need not be
+smooth everywhere, and $X$ need not be relatively compact.
+
+\claim{Theorem H}
+Suppose $b\in\partial X$ is a $C^2$ boundary point where the Levi
+form on the complex tangent space is nondegenerate with $q$ negative
+eigenvalues, $1\le q\le n-1$. For any holomorphic vector bundle $E$
+of positive rank on $X$ admitting a holomorphic frame on the domain
+side of a neighborhood of $b$, at least one of the following holds.
+\begin{itemize}
+\item $H^q(X,E)$ is infinite dimensional.
+\item $H^{q+1}(X,E)$ is non-Hausdorff in the Dolbeault topology.
+\end{itemize}
+In particular, if $H^j(X,\OO)=0$ for $j>0$, the Levi form is
+positive definite at every nondegenerate boundary point.
+
+\begin{proof}
+Choose coordinates $(z,w,t)\in\C^q\times\C^{n-q-1}\times\C$
+centered at $b$. After a holomorphic linear and quadratic change,
+the defining function is
+\[
+ \rho=\Re t-|z|^2+|w|^2+|t|^2+o(|z|^2+|w|^2+|t|^2).
+\]
+Here one first normalizes the linear and tangential Hermitian terms.
+Remove pure quadratic terms using the normal coordinate. The mixed
+Hermitian terms with $t$ can be removed by linear shears in $z,w$
+since the tangential Levi form is invertible. To prescribe the last
+Hermitian coefficient one can first multiply the defining function
+by $1+c\Re t$ and again remove a pure quadratic term.
+Only the following consequences in a small box are needed.
+\begin{enumerate}
+\item On the domain side, $\Re t\le C|z|^2-c_0(|w|^2+|t|^2)$
+for some $C,c_0>0$.
+\item For fixed small $a,d_0>0$, the balls
+$D_d=\{|z|\le a,\ w=0,\ t=-d\}$ lie in $X$ for $0<d\le d_0$,
+and the union $K$ of their boundary spheres including $d=0$ is
+compact in $X$.
+\end{enumerate}
+Use a local frame and a fixed first component throughout this box.
+\newpage
+
+\hd{15\quad PROOF OF THEOREM H}{Localizing a form near the missing point}
+Suppose both alternatives fail. Let $A^j$ be the Fr\'echet space of
+smooth $(0,j)$-forms with values in $E$ and $Z^j$ its closed subspace
+of $\bd$-closed forms. Choose a finite-dimensional space
+$F\subset Z^q$ representing the cohomology. The surjection
+\[
+ A^{q-1}\oplus F\longrightarrow Z^q,\qquad
+                         (v,h)\longmapsto\bd v+h
+\]
+is open. In particular for some compact $L\Subset X$, integer $k$
+and $C_1>0$, each $f\in Z^q$ can be written $f=\bd v+h$ with
+\begin{equation}\label{outer}
+ \|v\|_{C^0(K)}+\|h\|_F
+       \le C_1\|f\|_{C^k(L)}+\epsilon
+\end{equation}
+for any $\epsilon>0$. Fix $K,L,k$ now, before choosing $d$.
+
+Take a smooth cutoff $\chi(w,t)$ supported inside the box and
+identically one near the origin in these variables. Let
+$\eta\in C^\infty_c(\C^q)$ be supported in the unit ball,
+normalized so that
+\[
+ \int_{\C^q}\eta(z)\,\dd\bar z_1\wedge\cdots\wedge\dd\bar z_q
+                   \wedge\dd z_1\wedge\cdots\wedge\dd z_q=1.
+\]
+For integers $\lambda\gg1$ define the first component of a smooth
+form on $X$, extending by zero off the box, by
+\[
+ u_\lambda=\chi(w,t)e^{\lambda t}\lambda^{2q}\eta(\lambda z)
+                       \,\dd\bar z_1\wedge\cdots\wedge\dd\bar z_q .
+\]
+There are constants $c_1,c_2>0$ such that
+\[
+ \|u_\lambda\|_{C^k(L)}=O(e^{-c_1\lambda}),\qquad
+ \|\bd u_\lambda\|_{C^j(B)}=O_{B,j}(e^{-c_2\lambda})
+                       \quad(B\Subset X,\ j\ge0).
+\]
+For the first bound use compactness of $L$ away from $b$ and
+$|z|\le1/\lambda$. For the second, the only surviving derivatives
+come from $\bd\chi$, so $(w,t)$ stays away from zero independently
+of $B$. The first inequality on page 14 gives a negative upper bound
+for $\Re t$ in each case. Decrease the exponents to absorb every
+fixed polynomial loss in derivatives.
+\newpage
+
+\hd{16\quad PROOF OF THEOREM H}{The order of the two estimates}
+Set $\delta=\tfrac12\min(c_1,c_2)$ and now choose a fixed
+$0<d<\min(d_0,\delta)$ so small that $\chi(0,-d)=1$.
+Since $H^{q+1}(X,E)$ is Hausdorff, the map $\bd:A^q\to A^{q+1}$
+has closed image. Open mapping onto this image and the second
+bound on page 15 give forms $a_\lambda$ with
+\[
+ \bd a_\lambda=\bd u_\lambda,\qquad
+ \|a_\lambda\|_{C^k(L)}+\|a_\lambda\|_{C^0(D_d)}
+                      = O_d(e^{-\delta\lambda}).
+\]
+This application can require estimates for the data on a new,
+much larger compact depending on $d$. The exponent $c_2$ on page 15
+works there too. This is why $d$ could be fixed before this step.
+
+Apply \eqref{outer} to $u_\lambda-a_\lambda$ with
+$\epsilon=e^{-\delta\lambda}$, obtaining
+\[
+ u_\lambda=a_\lambda+\bd v_\lambda+h_\lambda,\qquad
+ \|v_\lambda\|_{C^0(K)}+\|h_\lambda\|_F=O_d(e^{-\delta\lambda}).
+\]
+Take first components on $D_d$ and integrate against
+$\dd z_1\wedge\cdots\wedge\dd z_q$. The left side integrates to
+$e^{-d\lambda}$ for large $\lambda$. On the right the $a_\lambda$
+term is $O_d(e^{-\delta\lambda})$, and so is the $h_\lambda$ term
+by finite dimensionality. The remaining integral is, by Stokes,
+\[
+ \int_{\partial D_d}(v_\lambda)_1\wedge
+                  \dd z_1\wedge\cdots\wedge\dd z_q,
+\]
+again $O_d(e^{-\delta\lambda})$ since $\partial D_d\subset K$.
+This is impossible because $d<\delta$.
+\end{proof}
+
+\sub{Limitation}
+If the Levi form has a null direction in addition to negative
+directions, the cutoff derivative along that direction need not have
+the uniform exponential bound on page 15. The two applications of
+open mapping then give no contradiction. In dimension two every
+negative tangential Levi eigenvalue already has full Levi rank.
+\newpage
+
+\hd{17\quad RELATIVELY COMPACT DOMAINS}{A result for real-analytic boundaries}
+\claim{Corollary I}
+Let $X\Subset M$ have smooth real-analytic boundary containing no
+nonconstant germ of a holomorphic disk. The ambient complex manifold
+$M$ is arbitrary. Under \eqref{van}, $X$ is Stein.
+
+\begin{proof}
+We may assume $n\ge2$, since dimension one follows from the open
+Riemann surface theorem. Suppose a negative tangential Levi
+eigenvalue exists. On an open patch where it persists, take a smaller
+open patch of constant maximal Levi rank. By Theorem H the Levi
+kernel there has positive dimension.
+
+For completeness, on that patch take the real form
+$\vartheta=\dd^c\rho|_{\partial X}$ for a defining function $\rho$.
+The real Levi kernel is the kernel of $\dd\vartheta$ restricted to
+$H=\ker\vartheta$, and is invariant under the complex structure.
+For any local section $v$ of the kernel, $\iota_v\dd\vartheta$ is
+a multiple of $\vartheta$, so $\mathcal L_v\vartheta$ is as well.
+Two such sections have bracket tangent to $H$, by the kernel
+condition. The commutator of their Lie derivatives shows that the
+bracket is again in the kernel. Frobenius gives local leaves with
+complex invariant tangent spaces, hence complex submanifolds, a
+contradiction. Thus the boundary is pseudoconvex.
+
+By Sibony \cite[Thms.~2.5 and 1.3]{sib}, the boundary has no Levi
+current and $X$ is a modification of a Stein space. In particular
+$X$ is holomorphically convex. No positive-dimensional compact
+fiber can occur in its Remmert reduction. Indeed at any
+image point global functions on the Stein base cut out the
+point locally, by a finite tuple. On $X$ a compact positive-dimensional
+component would be a component of their common level, contrary to
+Proposition 14 of the overview. The reduction is therefore finite,
+and $X$ is Stein.
+\end{proof}
+
+More generally the first part proves pseudoconvexity for smooth
+boundary whenever no nonempty open patch is foliated by positive
+dimensional complex submanifolds. The real-analytic hypothesis and
+absence of all curve germs are used for the cited theorem.
+
+\newpage
+
+\hd{18\quad EXHAUSTIONS}{Confinement in higher codimension}
+Assume $X$ admits a smooth exhaustion $\rho$ with at least $n-q$
+positive Levi eigenvalues outside a compact set, where
+$1\le q\le n-1$. Thus $X$ is strongly $(q+1)$-convex in the
+Andreotti--Grauert convention.
+
+\claim{Theorem J}
+Suppose $H^q(X,\Om_X^q)=0$. Given any compact $B\subset X$, there
+exists a compact $L\supset B$ such that each closed pure
+$q$-dimensional analytic subset of $X\setminus B$ with compact
+closure in $X$ lies in $L$. In particular for $q=1$ the conclusion
+holds for images of analytic disks with boundary in $B$.
+
+\begin{proof}
+Fix $\chi$ identically zero near $B$ and equal to one outside a
+larger compact $B'$. Enlarge $B'$ to include the region where the
+Levi hypothesis may fail. For a subset $A$ in the statement, set
+\[
+              T=\chi[A],\qquad R=\bd T.
+\]
+They are extended by zero near $B$. The order-zero current $R$
+is supported in $B'$ and kills every closed test form of type
+$(q,q-1)$, where closed means $\bd$-closed.
+
+There is a compact $L_0$ independent of $A$ and a current $P$ supported
+there with $\bd P=R$. Indeed $\bd$ from smooth $(q,q-1)$-forms
+onto closed $(q,q)$-forms is open by the hypothesis. It maps
+$\{\|v\|_{C^0(B')}<1\}$ onto a set containing a neighborhood given by
+a fixed finite-order seminorm on a compact $L_0$. Thus the functional
+$\bd v\mapsto R(v)$ is bounded by a multiple of that seminorm.
+Extend by Hahn--Banach with the sign prescribed by duality.
+
+Fix $L=\{\rho\le c\}$ with $B'\cup L_0$ in its interior. Suppose
+$A$ escapes $L$ and let $m=\max_{\overline A}\rho>c$. For every
+$d>m$ put $U=\{\rho<d\}$. Then $T-P$ is supported compactly in $U$
+and kills every closed smooth $(q,q)$-form on $U$. Indeed it kills
+those from $X$ by the cohomology hypothesis. The
+Andreotti--Grauert approximation theorem
+\cite[Ch.~IX, Thm.~4.10]{dem} gives density on $U$ in degree $q$
+modulo exact forms, which it also kills. The same theorem gives
+$H^{q+1}(U,\Om_U^q)$ Hausdorff.
+\newpage
+
+\hd{19\quad PROOF OF THEOREM J}{A transverse slice at a maximum}
+In particular there is a compactly supported current $V$ in $U$
+with $\bd V=T-P$. Use open mapping for $\bd$ from smooth $(q,q)$-forms
+to its closed image on $U$ and factor $T-P$ through this map.
+Continuity on the image and Hahn--Banach give $V$.
+There is no required estimate uniform in $d$.
+
+Choose $x\in A$ at the maximum $m$. Take coordinates
+$(z,w)\in\C^q\times\C^{n-q}$ centered there, disjoint from $L$,
+with the $w$-plane strictly Levi positive for $\rho$ and meeting
+the tangent cone of $A$ only at zero. Indeed positivity is open and
+the second condition holds on a dense open set of planes by the
+dimension of the projectivized tangent cone. In a product box the
+projection of $A$ to $z$ is finite proper of some degree $l>0$.
+Moreover $|w|\le C|z|$ there on $A$, after shrinking, by the
+tangent cone condition. This works at singular points too.
+
+Taylor expansion on the $w$-plane gives a holomorphic polynomial
+$h(w)$ with $h(0)=0$ and constants $c',C'>0$ such that
+\[
+       \rho(z,w)\ \ge\ m+\Re h(w)+c'|w|^2-C'|z|
+\]
+on a smaller box. Choose a cutoff $\kappa(w)$ equal to one near
+zero with support inside the box and derivative supported where
+$|w|\ge a>0$. Now fix $d$ with $0<d-m<c'a^2/4$, and take the
+primitive $V$ on this $U$. Let $\nu_\lambda$ be a smooth nonnegative
+top-degree form of mass one in the $z$ variables supported in
+$|z|<\lambda^{-2}$, obtained by rescaling a fixed bump. On $U$ use
+\[
+                    u_\lambda=e^{\lambda h(w)}\kappa(w)\nu_\lambda(z)
+\]
+extended by zero outside the box. These smooth forms need not have
+compact support in $U$. Where $\bd u_\lambda\ne0$ we have
+$\Re h(w)<-c'a^2/2$ for large $\lambda$. Thus $\bd u_\lambda$
+tends to zero in all smooth seminorms on compact subsets of $U$.
+Consequently $(T-P)(u_\lambda)=\pm V(\bd u_\lambda)\to0$.
+
+But $P$ misses the box and $T=[A]$ there. On $A$ over
+$\supp\nu_\lambda$, $\lambda h(w)=O(\lambda^{-1})$ and $\kappa=1$.
+Integration by the finite projection therefore gives limit $l>0$.
+This contradiction proves the confinement. For a disk use proper
+mapping over $X\setminus B$ as on page 7 of the overview.
+\end{proof}
+\newpage
+
+\hd{20\quad A CONSEQUENCE}{A criterion with one possible bad direction}
+\claim{Corollary K, using the disk lemma}
+Suppose $X$ satisfies \eqref{van} and admits a smooth exhaustion
+with at least $n-1$ positive Levi eigenvalues outside a compact set.
+Suppose also that every compact has a neighborhood carrying a smooth
+strictly plurisubharmonic function. Then $X$ is Stein, subject only
+to the disk lemma of Appendix A in the
+\href{surface-criterion.pdf}{surface note}.
+
+\begin{proof}
+Assume $n\ge2$. For a connected $G\Subset X$, the disk lemma gives
+a locally Stein Riemann domain $p:Y\to X$ and a section $j:G\to Y$.
+Its projected points are centers of analytic disks with boundary in
+$G$. By Theorem J with $q=1$, $\overline{p(Y)}$ is a compact subset
+of $X$. Take a smooth strictly plurisubharmonic function $\varphi$
+near that compact. The argument on pages 5--6 of the surface note
+up to the construction of the complete metric is independent of
+dimension. Use $D\varphi$ as the initial metric. Local negative
+logarithms of sheet radii patch to a continuous function bounded
+below with Levi form bounded below by $-C p^*D\varphi$. After
+smoothing and adding a constant to obtain $u>1$, one uses
+\[
+            C' p^*D\varphi+D(u-\log u)
+\]
+with $C'$ sufficiently large. Completeness follows from the control
+of $\dd\log u$ and the lower bound for sheet radii along a Cauchy
+sequence. Neither the volume nor the surface intersection arguments
+are used.
+
+Now repeat page 8 of that note with $n$ in place of $2$ in the
+logarithmic weights. The curvature of the metric on $K_Y^{-1}$
+pulled back from $X$ is bounded relative to $p^*D\varphi$ by
+compactness of the projected closure. The complete K\"ahler estimate
+therefore gives separating functions on $Y$, hence on $G$ by $j$.
+Apply the approximation lemma of the overview to obtain global
+separation, then \cite[Prop.~1]{vaj}.
+\end{proof}
+
+The second assumption holds, in particular, if $X$ is K\"ahler and
+$b_2(X)=0$, by page 8 of the overview. No such assumption is needed
+in Theorem J. For $q>1$ Theorem J bounds images of dimension $q$,
+and by itself gives no control of arbitrary disks.
+\newpage
+
+\hd{21\quad GUIDE}{Using these criteria}
+\sub{What each extra assumption accomplishes}
+\begin{itemize}
+\setlength{\itemsep}{7pt}
+\item Theorem A (pages 1--5) starts with a strictly plurisubharmonic
+function and a separate control at infinity. It applies to line bundles
+and uses Hausdorffness of just one cohomology group.
+\item The projective line argument (pages 6--10) constructs a
+complete K\"ahler metric in the Chern class of a pencil. Its
+exhaustion has a Levi form positive on the kernel of the pencil
+differential. Thus, in dimension at least two, Theorem J applies to
+analytic disks there. The further hypothesis on compact neighborhoods
+in Corollary K still needs proof in general.
+\item Pages 11--13 give constraints on a hypothetical example with
+only constant holomorphic functions. The threefold table assumes
+$b_2=0$ and absence of compact curves.
+\item Theorem H (pages 14--16) concerns a single boundary point,
+with no global convexity assumption. Page 17 combines it with
+Sibony's theorems for a domain without boundary curve germs.
+\item Theorem J (pages 18--19) instead uses an exhaustion whose
+Levi form has enough positive directions at infinity. Page 20
+adds a positivity hypothesis on compact sets and the disk lemma.
+\end{itemize}
+
+These results do not show that one of their extra geometric hypotheses
+always follows from \eqref{van}.
+\sub{References for this note}
+\begingroup\small
+\renewcommand{\refname}{\vspace{-2.4em}}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{dem} J.-P. Demailly, \href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}{Complex analytic and differential geometry}, Chs.~VII--VIII.
+\bibitem{vaj} V. V\^aj\^aitu, \href{https://cmjpapers.math.cas.cz/full/60/3/cmj60_3_5.pdf}{A cohomological Steinness criterion for holomorphically spreadable complex spaces}, Czechoslovak Math. J. \textbf{60} (2010), 655--667.
+\bibitem{sib} N. Sibony, \href{https://arxiv.org/pdf/1610.07768}{Levi problem in complex manifolds}, Thms.~1.3 and 2.5.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,355 @@
+\chapter{Bundles and smooth quotients}\label{ch:quotients}
+
+\section{Reductive fibers}\label{sec:reductive}
+For a connected reductive structure group the passage from a
+principal bundle to its base is closely related to the classical
+Stein bundle theorem of Matsushima and Morimoto \cite{matsushima}.
+Here we use a direct cohomological argument.
+
+\begin{proposition}\label{prop:reductive}
+If $X\to B$ is a holomorphic principal bundle with connected
+complex reductive linear algebraic group and $X$ satisfies
+\eqref{eq:vanishing}, then $B$ satisfies \eqref{eq:vanishing}. In particular $B$
+cannot be compact of positive dimension.
+\end{proposition}
+\begin{proof}
+Denote the projection by $\pi$. Apply Lemma~\ref{lem:split} to
+the fundamental fields of a basis of the Lie algebra. Their
+annihilator is $\pi^*\Om_B^1$. Thus $\pi^*\Om_B^p$ is acyclic.
+Since the group is Stein, $\pi$ is a Stein map.
+The pullback inclusion of $\Om_B^p$ in $\pi_*\pi^*\Om_B^p$ splits
+by averaging in the fibers over a compact real form of the group.
+More precisely, average right translates. The resulting section is
+invariant under the compact form, hence under its complexification
+by holomorphicity, and descends. Leray and the splitting give
+\eqref{eq:vanishing} on $B$.
+The compact case follows from Proposition~\ref{prop:topology}.
+\end{proof}
+
+\section{A finite group normalizing a torus action}\label{sec:torus}
+Write $T=(\Cstar)^r$, $r>0$. Here a principal $T$-bundle
+$\pi:Y\to B$ is holomorphic and locally trivial over a connected
+compact complex manifold $B$. Suppose a finite group $F$ acts on
+$Y$ and $B$, $\pi$ is equivariant, and
+\[
+          g(y t)=g(y)\rho(g)(t),\qquad
+             \rho:F\to\Aut_{\mathrm{group}}(T)=\mathrm{GL}_r(\Z).
+\]
+Allow fixed points, but suppose the quotient $X=Y/F$ is smooth.
+For an integral character $m\in M=\operatorname{Hom}(T,\Cstar)$
+write $L_m$ for the line bundle on $B$ whose sections are fiberwise
+functions of weight $m$, transforming by $m(t)$ under $t$.
+Thus $L_{m+n}=L_m\otimes L_n$ canonically.
+
+\begin{theorem}\label{thm:torus}
+If $H^q(X,\OO_X)=0$ for every $q>0$ then all $L_m$ are torsion in
+$\Pic B$. If \eqref{eq:vanishing} holds, $B$ is a point and $X$ is Stein.
+\end{theorem}
+
+The action may, for instance, invert torus coordinates. No K\"ahler
+condition on $B$ is used. The proof first treats the case
+\begin{equation}\label{eq:nontorsion}
+      L_m\ \text{is nontorsion whenever }m\ne0 .
+\end{equation}
+Section~\ref{sec:torsion} reduces the general case to this one.
+
+\subsection{The weight calculation}\label{subsec:the-weight-calculation}
+Let $F_m$ be the subgroup fixing $m$ for the induced action on $M$.
+By the action on fiber functions, $L_m$ is $F_m$-linearized.
+On a local trivialization take Laurent coefficients in the torus
+coordinates. This splits each finite orbit of weights off
+$\pi_*\OO_Y$ as an $F$-equivariant direct summand, namely the
+sum of the $L_{m'}$ for $m'\in Fm$. No assertion about a direct sum
+of \emph{all} weights is needed. The projection is intrinsic since
+the changes of frames are translations on each fiber.
+
+The map $\pi$ is Stein and the quotient map finite. Taking finite
+group invariants is exact by averaging. Thus
+$H^q(B,L_m)^{F_m}$ is a direct summand of
+$H^q(Y,\OO_Y)^F=H^q(X,\OO_X)$, by identifying an invariant tuple
+with its component at $m$. In particular
+\[
+                 H^q(B,L_m)^{F_m}=0\qquad(q>0).
+\]
+
+For $g\in F$ set
+\[
+          a(g)=\sum_j(-1)^j
+                  \tr\big(g\mid H^j(B,\OO_B)\big).
+\]
+Since $B$ is compact connected, the preceding calculation at $m=0$
+gives
+\begin{equation}\label{eq:index-trace}
+                    \sum_{g\in F}a(g)=|F|.
+\end{equation}
+
+\begin{lemma}\label{lem:torsion-character}
+If $L_m$ is nontorsion then $\sum_{g\in F_m}a(g)=0$.
+\end{lemma}
+
+\begin{proof}
+Put $d=|F|$. For all integers $k$ form
+\[
+       P(k)=\sum_j(-1)^j\dim H^j(B,L_m^{dk})^{F_m}.
+\]
+This is a polynomial in $k$. Indeed average the equivariant Euler
+characteristic over $F_m$. By the holomorphic Lefschetz formula of
+Atiyah and Singer \cite[Holomorphic Lefschetz theorem~(4.6), p.~566]{as}, for each $g$ one integrates over the components
+of its fixed locus on $B$. The only varying factor there is
+$\exp(dk c_1(L_m))$, truncated in finite cohomological dimension.
+The eigenvalue of $g$ on $L_m$ at a fixed point has $d$-th power
+one. This argument includes the identity and allows positive
+dimensional fixed loci. It does not require projectivity of $B$.
+
+For $k\ne0$ one has $F_{dkm}=F_m$ because the lattice is torsion
+free. Thus $P(k)=\dim H^0(B,L_m^{dk})^{F_m}$ by the weight calculation.
+A nonzero polynomial would give nonzero sections of the powers for
+both $k$ and $-k$ when $k$ is large. Their product is a nonzero
+holomorphic function on $B$, necessarily a nonzero constant, so
+these powers are trivial. This contradicts the assumption.
+Hence $P(0)=0$, as claimed.
+\end{proof}
+
+Under \eqref{eq:nontorsion}, every nonempty finite intersection of
+stabilizers of nonzero weights is itself such a stabilizer. Take a
+general integral linear combination of the weights. To avoid each
+unwanted group element and the zero weight one excludes only finitely
+many proper rational linear subspaces in the coefficient space.
+Since $F$ has only finitely many subgroups, inclusion--exclusion
+together with Lemma~\ref{lem:torsion-character} gives
+\[
+   \sum_{\{g\in F:\ g\text{ fixes some }0\ne m\in M\}}a(g)=0.
+\]
+
+Continue under \eqref{eq:nontorsion}. Consider $g\in F$ which fixes no
+nonzero weight. The endomorphism
+\[
+                  t\longmapsto t\,\rho(g)(t)^{-1}
+\]
+of $T$ is surjective, since its lattice map has nonzero determinant.
+For example reduce the matrix to Smith normal form. If $g$ fixed
+a point on $B$, its action on the corresponding fiber, after choosing
+an origin, would be a translate of $\rho(g)$. The surjectivity just
+proved gives a fixed point on that fiber.
+
+\subsection{The obstruction at a fixed point}\label{subsec:why-that-fixed-point-is-impossible}
+For a free action this is immediate. In general let $y$ be a fixed
+point. Its stabilizer is generated, modulo any ineffective kernel,
+by complex reflections on $T_yY$. Indeed a finite action is
+holomorphically linearizable locally by averaging, and the quotient
+is smooth, so the Chevalley--Shephard--Todd theorem
+\cite{shephard-todd,chevalley} applies.
+
+Every such reflection $h$ acts trivially on the vertical tangent
+space. Otherwise the nonidentity eigenvalue occurs vertically, so its
+action on the tangent of the base at $\pi(y)$ is the identity.
+By finite order and connectedness $h$ acts identically on $B$.
+Then $L_m\simeq L_{hm}$ for all $m$, contradicting \eqref{eq:nontorsion}
+unless $\rho(h)=1$. This would make the vertical action trivial
+after all. An ineffective element also acts identically on vertical
+tangents. Since the action on them is the differential of the torus
+automorphism, every element of the stabilizer has trivial lattice
+action. This is impossible for the chosen $g$.
+
+Thus $g$ has no fixed point on $B$. The same Lefschetz formula gives $a(g)=0$. Together with inclusion--exclusion this
+contradicts \eqref{eq:index-trace}. We have excluded \eqref{eq:nontorsion} whenever
+$r>0$ and the asserted vanishing of the structure sheaf holds.
+
+\section{Removing the torsion characters}\label{sec:torsion}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:torus}]
+Set $M_0=\{m:L_m\text{ is torsion}\}$. This is an $F$-stable
+saturated sublattice of $M$. By the preceding section its rank $s$ is positive.
+Choose an integer $d>0$ so that $L_m$ is trivial for every
+$m\in dM_0$. Trivialize on a basis and use products and inverses.
+The resulting nonvanishing functions on $Y$ define a map
+\[
+                \Phi:Y\longrightarrow
+                   T_0=\operatorname{Hom}(dM_0,\Cstar).
+\]
+On each fiber it is a translate of the surjective homomorphism
+$T\to T_0$ given by the inclusion $dM_0\subset M$. In particular
+$\Phi$ is a submersion. It is equivariant for a finite action on
+$T_0$ by monomial maps times constants. Indeed two nonvanishing
+functions of the same weight have ratio pulled back from $B$, thus
+constant. Surjectivity gives the action law.
+
+\step{Slicing the quotient}
+Take a general $t\in T_0$ where the stabilizer $F_t$ acts trivially
+on the whole $T_0$, by avoiding the fixed loci of all elements
+acting nontrivially. There are $s$ invariant holomorphic functions on
+$T_0$ with independent differentials on the orbit $Ft$ and value zero
+there. Prescribe compatible first jets on that finite set, interpolate
+by Laurent polynomials and average. Their pullbacks by $\Phi$
+descend to $X$. Their differentials are independent all along the
+image $Z_t$ of $\Phi^{-1}(t)$, since even after pullback to $Y$ they
+are independent there. The set $Z_t$ is therefore a smooth open and
+closed part of the common zero scheme and
+\[
+                     Z_t=\Phi^{-1}(t)/F_t .
+\]
+For the complex structure one may also use exactness of invariants on
+the quotient by the ideal generated by the invariant equations.
+Near the orbit those equations cut it out with its reduced structure.
+
+On this part of the zero scheme one inherits
+$H^{>0}(Z_t,\OO)=0$ and, when assumed on $X$, \eqref{eq:vanishing}.
+Indeed the Koszul complex splits in hypercohomology over
+this open and closed part by the proof of Lemma~\ref{lem:koszul}.
+On a neighborhood of $Z_t$ it resolves the restriction, as the
+functions form a regular sequence there. The conormal of $Z_t$
+is trivial with the chosen equations as basis. Apply the inductive
+argument of Proposition~\ref{prop:regular}.
+
+\step{The induced bundle}
+Write $T'$ for the identity component of $\ker(T\to T_0)$.
+Its character group is $M/M_0$. The map $\Phi^{-1}(t)\to B$ is
+locally a disjoint union of principal $T'$-bundles. Indeed after
+a choice of bases it prescribes a nonzero $d$-th power for each of
+the first $s$ fiber coordinates, with the remaining ones free.
+Choose a connected component $Y'$ of $\Phi^{-1}(t)$. Its quotient
+by $T'$ is a connected compact finite unramified cover $B'\to B$.
+The subgroup $F'\subset F_t$ preserving $Y'$ also acts on $B'$ and
+normalizes this torus action. The smooth quotient $Y'/F'$ is a
+component of $Z_t$ and inherits the same vanishing.
+
+For a character of $T'$ represented by $m\in M$, the associated
+line bundle on $B'$ is the pullback of $L_m$. This follows by
+restricting the original weight functions to the reduction of the
+pulled-back principal bundle to $T'$. A nontorsion bundle stays
+nontorsion on this cover by the norm map, since the norm of a
+pullback is the power given by the covering degree. Thus, if
+$r-s>0$, we are precisely in the impossible situation
+\eqref{eq:nontorsion} on this new bundle. It follows that $s=r$ and all
+$L_m$ are torsion.
+
+In that case $Y'$ is compact, of dimension $\dim B$. Under
+\eqref{eq:vanishing} its smooth finite quotient cannot have positive dimension,
+by integration in top degree. Thus $B$ is a point. A finite quotient
+of the Stein torus $(\Cstar)^r$ is Stein, as required.
+\end{proof}
+
+\section{Affine quotients of Cousin groups}\label{sec:cousin}
+A Cousin group here is
+a connected complex abelian Lie group $W=V/\Lambda$ with
+$\OO(W)=\C$, where $V$ is a complex vector space and $\Lambda$ is a
+discrete subgroup of its additive group. Assume $\dim V=n>0$.
+
+\begin{theorem}\label{thm:cousin}
+Let a discrete group act properly by holomorphic automorphisms on
+$W$. If the quotient $X$ is smooth, it cannot satisfy \eqref{eq:vanishing}.
+There is no finite generation or compactness assumption on the
+acting group or on the space. Finite stabilizers are allowed.
+\end{theorem}
+
+Here and in the proof, properness of a discrete group action means
+that only finitely many elements can move one given compact set
+to meet a second one. We prove the following stronger assertion.
+
+\begin{proposition}\label{prop:affine-cousin} Let $\Pi$ be a group acting properly
+by invertible complex affine maps on $V$. Assume it contains the
+translations by $\Lambda$, and that the linear parts preserve
+$\Lambda\otimes_{\Z}\mathbb Q$ inside $V$. Then the same conclusion
+holds for a smooth quotient $V/\Pi$.
+\end{proposition}
+
+\begin{proof}[Derivation of Theorem~\ref{thm:cousin} from Proposition~\ref{prop:affine-cousin}]
+A holomorphic automorphism of $W$ lifts to $V$. Its derivative is
+$\Lambda$-periodic, so all matrix entries are constant by the
+hypothesis on functions. The lift is affine and normalizes the
+translation lattice. The group of all lifts acts properly. For two
+compact sets upstairs first use properness on their projections and
+then discreteness of the lattice for the finitely many possible
+maps downstairs. One may divide out the ineffective kernel.
+\end{proof}
+
+\subsection{The compact real torus}\label{subsec:the-compact-real-torus}
+A finite group permits averaging of positive Hermitian forms.
+For an infinite group there need not be an invariant positive
+Hermitian form. The proof replaces this averaging by a determinant
+on a carefully chosen invariant subspace. The issue is to retain
+linear independence on the complex tangent space of a compact
+\emph{real} torus in $W$. This is where the rational structure of the
+lattice enters. The argument does not require any information about
+small divisors in the analytic cohomology of $W$.
+
+Set $U=\operatorname{span}_{\R}\Lambda$, $P=U\cap iU$, and
+$K=U/\Lambda$, a compact real torus. Then $U+iU=V$, since
+otherwise a complex linear functional gives a nonconstant function
+on $W$. Put $E=\operatorname{Hom}_{\R}(U,\C)$ and let $A\subset E$
+be the restrictions of complex linear forms on $V$. The restriction
+is injective, and
+\[
+           A+\bar A=E,\qquad A\cap\bar A
+               =\{\ell\in E:\ell|_P=0\}.
+\]
+Indeed on $P$ a form both linear and antilinear vanishes. A complex
+basis of $P$ extended by a real basis of a complement to $P$ in $U$
+is a complex basis of $V$, giving both assertions. The intersection
+contains no nonzero rational vector in the structure from $\Lambda$.
+Otherwise multiply by an integer to get an integral form on
+$\Lambda$ and exponentiate $2\pi i$ times its complex linear
+extension. This gives a nonconstant function on $W$.
+
+\begin{lemma}\label{lem:covectors}
+There is a nonzero $\Pi$-invariant subspace $S\subset A$ such that
+restriction to $P$ is injective on $S$.
+\end{lemma}
+
+\begin{proof}
+Act on $E$ by the contragredient linear parts of $\Pi$, in a rational
+basis. Let $\mathcal R$ be the complex algebra spanned by their
+matrices and $I$ the sum of its minimal nonzero left ideals. It is
+nonzero by finite dimension. Both $\mathcal R$ and $I$ are preserved
+by every field automorphism of $\C$ over $\mathbb Q$ applied to matrix
+entries. Thus $IE$, the span of all images, is a nonzero rational
+subspace. For the rationality, the unique reduced echelon basis has
+entries fixed by all these automorphisms, hence in $\mathbb Q$.
+Here the fixed field is $\mathbb Q$ by extension of embeddings of
+algebraic fields and change of transcendence basis.
+
+Now $IA$ is a sum of simple submodules. Indeed the image of each
+minimal left ideal under $r\mapsto r a$, $a\in A$, is zero or simple.
+If $IA\subset A\cap\bar A$, the same would hold for $I\bar A$ by
+conjugation. This would put $IE$ in the intersection, a contradiction.
+Choose one simple summand $S$ not contained in $A\cap\bar A$. Since
+the intersection is invariant, its intersection with $S$ is zero.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:affine-cousin}]
+Assume \eqref{eq:vanishing}. Since functions pull back to $W$, $\OO(X)=\C$,
+so $H^1(X,\R)=0$ by Proposition~\ref{prop:periods}. We use two consequences of properness,
+also valid for the branched quotient.
+\begin{enumerate}
+\item\label{itm:invariant-resolution} The complex of $\Pi$-invariant smooth forms on $V$ computes
+$H^*(X,\C)$ and the map from smooth forms on $X$ is pullback.
+Indeed on the quotient this complex of sheaves resolves the constant
+sheaf by the Poincar\'e lemma averaged on balls for finite stabilizers.
+Such balls can be chosen disjoint from translates outside the
+stabilizer. The sheaves are fine by partitions of unity on $X$.
+\item\label{itm:no-character} Every homomorphism $c:\Pi\to\R$ is zero. There is a smooth
+real function $h$ on $V$ with $h(gx)=h(x)+c(g)$. Locally over the
+quotient use the value zero on one such ball and $c(g)$ on its
+$g$-translate (finite stabilizers lie in the kernel). Patch with
+partitions of unity pulled back from $X$. The invariant $\dd h$
+has an invariant primitive by item \textup{(\ref{itm:invariant-resolution})} and $H^1(X,\R)=0$. Their
+difference is constant, proving the assertion.
+\end{enumerate}
+Let $p=\dim S$. Wedge the complex linear extensions of a basis of $S$
+to obtain a constant holomorphic $p$-form $\beta$ on $V$. The line it
+spans transforms by a character, necessarily of unit modulus by
+item \textup{(\ref{itm:no-character})} applied to the logarithm of its modulus. Consequently
+$\beta\wedge\bar\beta$ is a closed invariant form.
+
+By \eqref{eq:vanishing} every class in degree $2p$ on $X$ is represented
+by a closed holomorphic $2p$-form $\alpha$ (take zero above dimension
+$n$). With $q:V\to X$ the quotient map, item \textup{(\ref{itm:invariant-resolution})} would give
+\[
+                    \beta\wedge\bar\beta=q^*\alpha+\dd\eta
+\]
+for an invariant smooth form $\eta$. Descend to $W$, restrict to $K$,
+then average over the translations of $K$. The exact term averages
+to zero since invariant forms on the real torus are closed. On
+$P\subset U$ the averaged holomorphic term has type $(2p,0)$.
+The unchanged left side on $P$ has type $(p,p)$ and is nonzero since
+the covectors restrict independently by Lemma~\ref{lem:covectors}. This is impossible.
+\end{proof}

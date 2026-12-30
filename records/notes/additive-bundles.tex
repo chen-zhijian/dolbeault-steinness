@@ -1,0 +1,714 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Additive bundles and the Dolbeault problem},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}Additive bundles}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Working proof\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ga}{\mathfrak a}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\gs}{\mathfrak s}
+\newcommand{\gn}{\mathfrak n}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\slc}{\mathfrak{sl}_2(\C)}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\Hom}{\operatorname{Hom}}
+\begin{document}
+
+\hd{01\quad THE ADDITIVE CASE}{Translation bundles and Dolbeault vanishing}
+One possible source of examples for the question in
+\href{dolbeault-and-steinness.pdf}{the overview} is an affine bundle
+over a compact complex manifold. Here the structure group is the
+group of translations. The following is a proposed exclusion result
+for the case where there are only constant global holomorphic functions.
+
+\claim{Theorem 1}
+Let $\pi:X\to B$ be a holomorphic principal $\C^a$-bundle on a
+connected compact complex manifold of positive dimension $b$.
+Suppose $K_B$ is holomorphically trivial and $b\le5$. Then
+the two conditions
+\begin{equation}\tag{A}\label{A}
+ \OO(X)=\C,\qquad H^q(X,\Om_X^p)=0\quad(p\ge0,\ q>0)
+\end{equation}
+cannot hold together. The same conclusion holds if $K_B$ is torsion.
+
+For arbitrary $b$, if $B$ admits a K\"ahler metric the impossibility
+holds without a condition on $K_B$, by page 2. The substantive case
+here has non-K\"ahler base. The result concerns the constant-function
+case and does not assert that all translation bundles satisfying the
+vanishing are Stein.
+
+\sub{Organization}
+Pages 2--6 give a finite-dimensional reduction in any dimension for
+trivial $K_B$. The main step uses Serre duality with auxiliary
+coefficients. It recovers the relevant holomorphic forms from a
+finite-dimensional representation of the translation group, without
+a growth assumption on forms along the affine fibers.
+
+Pages 7--10 apply this reduction when $b\le5$. Two further facts
+are needed. Pages 11--12 give an integration argument along the orbits
+of a semisimple Lie algebra on a compact manifold. Pages 13--14 address one remaining Lie algebra case. Page 15 treats
+completeness in the presence of a global coframe.
+These facts are stated for broader use. The last page lists dependencies
+and open issues. All arguments here are research drafts.
+
+\sub{Convention}
+For a Lie algebra of holomorphic vector fields the bracket is the
+usual vector field bracket. Cohomology of holomorphic sheaves is taken
+in the analytic topology. Vector spaces and Lie algebras are complex
+unless indicated otherwise.
+\newpage
+
+\hd{02\quad THE BASE}{An exterior algebra and a splitting}
+Assume \eqref{A}. The bundle has a smooth section, by affine averaging
+with a partition of unity. Thus $H^*(X,\C)=H^*(B,\C)$. We have
+$b_1(B)=0$ by Theorem 8 on page 5 of the
+\href{dolbeault-and-steinness.pdf}{overview}. In fact on the compact
+base any nonzero first Betti number gives an integral period character,
+lifted on $X$ by $H^1(X,\OO)=0$ to a closed holomorphic one-form
+whose exponential integral is a nonconstant function.
+Since $H^{2b}(X,\C)\ne0$, computing de Rham cohomology by global
+holomorphic forms gives $a\ge b$.
+
+Put $\ga=\C^a$. The relative holomorphic de Rham complex of $\pi$
+resolves $\pi^{-1}\OO_B$ by the Poincar\'e lemma with parameters.
+Its terms are $\OO_X\otimes\ex^j\ga^*$. It computes the cohomology of
+$\OO_B$, as can also be seen by pushforward over trivializing Stein
+balls, using integration in the affine variables. By \eqref{A}
+the global complex has zero differential. Products are preserved, so
+\[
+         H^*(B,\OO_B)=\ex^\bullet\ga^*,\qquad a=b .
+\]
+Here the second assertion follows from $a\ge b$ and the vanishing
+above $b$ on $B$. The degree-one classes are, up to the convention
+on signs, the translation cocycles, by taking local primitives of
+the relative coordinate differentials. The K\"ahler assertion on
+page 1 follows from Hodge symmetry. Also $h^0(B,K_B)=1$ by Serre
+duality, so torsion of $K_B$ implies triviality by taking a power of
+its nonzero section.
+
+\sub{A simultaneous splitting}
+Let $v_i$ denote the vertical fields of a basis of $\ga$.
+There exist global holomorphic forms $\theta_i$ dual on these fields,
+and every $\pi^*\Om_B^p$ is acyclic. Indeed start with $E=\Om_X^1$.
+Given acyclicity of all $\ex^j E$ and a pointwise nonzero functional
+on $E$, the exact exterior contraction complex ending in $\OO_X$
+shows that $1$ lifts to a global section of $E$. This splits off
+a trivial line, so all exterior powers of the kernel are acyclic.
+Apply this successively with the functionals given by $v_i$.
+They remain nonzero by independence, and the resulting triangular
+evaluation matrix is invertible. The final kernel is $\pi^*\Om_B^1$.
+This is Lemma 14 of the
+\href{homogeneous-case.pdf}{homogeneous case note}.
+\newpage
+
+\hd{03\quad SERRE DUALITY}{A finite quotient of the horizontal forms}
+From now on fix a nowhere vanishing $\sigma\in H^0(B,K_B)$ and use
+the same letter for its pullback. Put
+\[
+ W^p=H^0(X,\pi^*\Om_B^p),\qquad D_i=\cL_{v_i}.
+\]
+The $D_i$ are commuting derivations. In degree $b$ the space is
+$\C\sigma$. Let $N^p$ be the left kernel of the pairing by wedge
+product
+\[
+                   W^p\times W^{b-p}\longrightarrow\C\sigma .
+\]
+The quotient $R^p=W^p/N^p$ has dimension at most $\binom{b}{p}$,
+since vanishing at any one point implies membership in $N^p$.
+These quotients are paired perfectly, with the $D_i$ skew for the
+pairing. We will need actual sections lifting these quotients.
+
+\claim{Lemma 2}
+The subspace $U^p$ consisting of elements of $W^p$ in finite-dimensional
+$D_i$-stable subspaces maps isomorphically to $R^p$. The kernel $N^p$
+has zero Lie algebra cohomology for $\ga$, also after tensoring with
+any finite-dimensional representation $E$ of $\ga$.
+
+\begin{proof}
+Use any such $E$, with commuting operators $A_i$. The Koszul
+cochain complex on $W^p\otimes E$ for the operators
+$D_i\otimes 1+1\otimes A_i$ computes
+\[
+                     H^q(B,\Om_B^p\otimes E_B).
+\]
+Here the bundle $E_B$ on $B$ has sections given by functions on the
+torsor transforming by $\exp(-\sum t_i A_i)$ under translation by
+$t$. Indeed the same relative resolution as on page 2 works with
+this differential, by conjugating locally with the exponential.
+The terms upstairs are acyclic by page 2. Pairing with the complex
+for $W^{b-p}\otimes E^*$, using the dual representation, induces
+Serre duality. This follows by compatibility of exterior products
+and evaluation of coefficients with the resolutions. In top degree
+the identified trace space is
+$\C\sigma\otimes\ex^b\ga^*$, since $D_i\sigma=0$. Any nonzero
+normalization of its trace suffices.
+\renewcommand{\qedsymbol}{}\end{proof}
+\newpage
+
+\hd{04\quad THE LIFT}{Recovering actual forms from the quotient}
+\textit{Conclusion of the proof of Lemma 2.}
+Pass to the complexes for $R^p$ and $R^{b-p}$ in the preceding
+pairing. The maps in cohomology from $W$ to $R$ are injective,
+because the perfect Serre pairing factors through them. In degree
+$b$ the maps are also onto, since the top cochain maps are onto.
+The finite-dimensional quotient complexes are dual to one another,
+with degrees adding to $b$, by elementary exterior duality.
+Thus the degree-zero maps are isomorphisms as well.
+
+Now take $E=(R^p)^*$. Lifting the identity of $R^p$ in degree zero
+gives a $\ga$-equivariant splitting $R^p\to W^p$. The cohomology
+of $N^p\otimes E$ for any $E$ is therefore a direct summand mapping
+to zero, hence is zero. A nonzero finite-dimensional submodule
+$F\subset N^p$ would give a nonzero invariant in $N^p\otimes F^*$.
+This proves the assertion. \hfill$\square$
+
+\sub{Finite-dimensional choices of vertical one-forms}
+For any original choice of $\theta_i$ on page 2, the forms
+$D_j\theta_i$ are horizontal and constitute a one-cocycle of $\ga$
+with coefficients in $W^1$. Its component in $N^1$ is a coboundary
+by Lemma 2. Subtract a horizontal form from $\theta_i$ accordingly.
+Thus we may and do assume $D_j\theta_i\in U^1$ for all $i,j$.
+
+Call a tensor finite under translations if it belongs to some
+finite-dimensional subspace stable under all $D_i$. This is
+equivalent to finite span under translations, by integrating the
+commuting linear equations. Such tensors are stable under exterior
+differentiation and all natural tensor operations, including
+contractions. Let $A$ denote the graded algebra of global
+holomorphic forms finite under translations. Expanding in the
+$\theta_i$ and horizontal forms gives
+\[
+                A=\ex(\theta_1,\ldots,\theta_b)\otimes U^\bullet
+\]
+as a graded algebra. Indeed horizontal coefficients can be extracted
+using contractions by the $v_i$ and subtraction of previously extracted
+terms. Hence $A$ is finite dimensional, with a perfect product pairing
+to its top degree $2b$. Each $A^k$ injects under evaluation at any
+point, by that pairing.
+\newpage
+
+\hd{05\quad THE LIE ALGEBRA}{The vertical volume survives in cohomology}
+Write $\Theta=\theta_1\wedge\cdots\wedge\theta_b\wedge\sigma$.
+All holomorphic top forms on $X$ are multiples of $\Theta$. Since
+$H^{2b}(X,\C)\ne0$, every global holomorphic $(2b-1)$-form is closed.
+The kernel of the pairing with complementary forms in $A$ on the
+full complex of global forms is therefore stable under $\dd$, by
+the product rule. This gives a projection of complexes onto $A$
+using the perfect pairing there.
+
+\sub{A nonzero restriction}
+On $B$ the integral of $\sigma\wedge\bar\sigma$ is nonzero. Represent
+the pullback of $[\bar\sigma]$ on $X$ by a closed holomorphic
+$b$-form, using \eqref{A}, and project it to $A$. The resulting
+closed $\tau\in A^b$ satisfies $\tau\wedge\sigma\ne0$. Equivalently,
+$\tau(v_1,\ldots,v_b)$ is a nonzero constant.
+
+Let $\fg$ consist of holomorphic vector fields finite under
+translations. Contraction with $\Theta$ identifies $\fg$ with
+$A^{2b-1}$. It is a Lie algebra by naturality of brackets, dual to
+$A^1$ by evaluation. It contains the abelian algebra $\ga$.
+Put $r=\dim U^1$, $d=b-r$. Then
+\[
+ \dim\fg=b+r,\qquad
+ A=\ex\fg^*\otimes P,\qquad
+ P=\{\alpha\in A:\iota_w\alpha=0\text{ for every }w\in\fg\}.
+\]
+The algebra decomposition follows by expanding along a dual basis
+as on page 4. The graded algebra $P$ has top degree $d$,
+perfect multiplication into $P^d\simeq\C$, $P^0=\C$, $P^1=0$.
+In particular $d\ne1$. It embeds by evaluation into the exterior
+algebra of a $d$-space. Lie derivatives along $\fg$ preserve $P$.
+
+Evaluating $\tau$ on fields of $\fg$ gives an ordinary Lie algebra
+cocycle since all the evaluations are constant. Thus
+\begin{equation}\tag{B}\label{B}
+ H^b(\fg,\C)\longrightarrow H^b(\ga,\C)\quad\text{is nonzero}.
+\end{equation}
+No coboundary restricts nontrivially to the abelian subalgebra.
+\newpage
+
+\hd{06\quad THE DIFFERENTIAL}{A constraint on an abelian quotient}
+For $\ell\in A^1=\fg^*$ we have
+\[
+          \dd\ell=\dd_{\fg}\ell+F(\ell),\qquad
+                        F:\fg^*\longrightarrow P^2,
+\]
+since $P^1=0$ and the values on two fields give the Lie differential.
+The map $F$ is equivariant for $\fg$, by naturality, with the
+coadjoint action on the source. The transpose image
+$J=\im(F^*:(P^2)^*\to\fg)$ is therefore an ideal, and
+\begin{equation}\tag{C}\label{C}
+                     \fg=[\fg,\fg]+J .
+\end{equation}
+Indeed a linear functional killing the right side is closed and must
+be zero by $H^1(X,\C)=0$ and $\OO(X)=\C$.
+
+\sub{The case of an abelian $\fg$}
+If $\fg$ is abelian then $F$ is injective. There is a subspace
+$M\subset\fg^*$ restricting isomorphically to $\ga^*$ such that
+\[
+            F(M)\ \subset\ \sum_{j=1}^b D_j P^2 .
+\]
+For the containment, in the expansion of $\tau$ of page 5 use
+the part with no $P$-factor, denoted by $\tau_0\in\ex^b\fg^*$.
+The component of $\dd\tau=0$ in $\ex^{b-1}\fg^*\otimes P^2$
+is the sum of replacing one factor of $\tau_0$ by its $F$ and
+differentiating the $P^2$ coefficients of the part in
+$\ex^{b-2}\fg^*\otimes P^2$ along the fields. Restrict the $b-1$
+arguments to $\ga$. Modulo $\sum_j D_j P^2$ this says
+$F(\iota_{v_{i_1}}\cdots\iota_{v_{i_{b-1}}}\tau_0)=0$ for the
+corresponding classes. The resulting $b$ one-forms are independent
+on $\ga$.
+
+Take $M$ to be their span. Thus when $r=0$ the containment holds
+on the entire dual. When all $D_j$ vanish on $P^2$ even one such
+form contradicts injectivity.
+\newpage
+
+\hd{07\quad DIMENSION COUNT}{Cases with a transverse part of dimension at least three}
+We now assume $b\le5$. A quotient of a solvable Lie algebra that is
+perfect is zero. Thus for solvable $\fg$, equation \eqref{C}
+implies $J=\fg$, so $F$ is injective.
+
+\sub{Case $d=5$}
+Here $r=0$ and $\fg=\ga$ is abelian. Since $P^4=0$ by perfectness
+and $P^1=0$, all products of two elements of $P^2$ are zero.
+In an exterior algebra on five generators, such a subspace of
+two-forms has dimension at most four. This contradicts injectivity
+of $F$.
+
+Indeed all nonzero members are decomposable since their squares
+vanish. The associated two-planes intersect pairwise. Two distinct
+planes span a three-space $H$ and meet in a line $L$. Every other
+plane is either in $H$ or contains $L$. If one plane is outside $H$
+then it meets $H$ just in $L$, so all planes contain $L$. The bounds
+on the two-form space are respectively $\binom32$ and $5-1$.
+
+\sub{Case $d=4$, $r=0$}
+Now $b=4$. All $D_j$ vanish on $P^4$, since $\fg$ is abelian and
+all fields preserve $\Theta$ by $\dd\iota_w\Theta=0$. Hence
+$F(\fg^*)$ is totally isotropic in $P^2$ for the symmetric top
+pairing. Indeed it is killed by all $D_j$ by equivariance and is in
+$\sum_j D_jP^2$ by page 6. Since $\dim P^2\le6$, its isotropic
+subspace has dimension at most three. This contradicts injectivity.
+
+\sub{Case $d=4$, $r=1$}
+Here $\fg$ has an abelian subalgebra of codimension one, so is
+solvable. For example the image of that subalgebra in a nonzero
+semisimple quotient would be abelian of codimension at most one,
+which is impossible by projection to a simple factor. Indeed the
+Killing form pairs the bracket of any element with this abelian
+hyperplane orthogonally to the hyperplane, giving adjoint ranks
+at most one for its elements, whereas ranks are even. Consequently
+$F$ is an isomorphism onto $P^2$, by $\dim\fg=6$.
+\newpage
+
+\hd{08\quad THE SMALL QUOTIENTS}{Reduction to one simple factor}
+\textit{Conclusion for $d=4$, $r=1$.}
+As $\dim\fg=6$ and $P^2$ is the full space of two-forms in
+dimension four, its action preserves multiplication to $P^4$, possibly
+with a character on this line. In fact the character is zero.
+Write $t=\tr\ad x$ on $\fg$. On $\ex^6\fg^*$ the infinitesimal
+trace is $-t$, so the character on $P^4$ is $t$ by preservation of
+$\Theta$. Conformality of the nondegenerate symmetric pairing on
+$P^2$ gives trace $3t$ there. But by $F$ that trace is $-t$.
+Thus $\fg$ has an invariant nondegenerate symmetric form. Such
+an algebra with an abelian hyperplane is abelian, since the
+three-form $\langle[x,y],z\rangle$ vanishes on any triple with
+two members in the hyperplane. Equivariance then gives $D_jP^2=0$.
+Page 6 rules this out.
+
+\sub{Cases $d=0,2,3$}
+For $d=0,3$ we have $P^2=0$, so $\fg$ is perfect. For $d=2$ the
+ideal $J$ has dimension at most one. If $\fg$ is not perfect then
+it is a direct sum of a perfect algebra and a central line.
+Indeed $J$ is then a line complementary to the derived algebra.
+It is central since the derived algebra acts trivially on any
+one-dimensional ideal. A solvable $\fg$ cannot occur, since
+$\dim\fg\ge2$ in this case.
+
+Write $\fg=\gn\rtimes\gs$ with radical $\gn$ and a Levi factor $\gs$.
+Here $\gn$ is nilpotent. For the perfect summand use the standard
+inclusion of $[\fg,\gn]$ in the nilradical, or triangularize $\gn$
+in the adjoint representation. Its weights vanish on $[\fg,\gn]$
+since the connected adjoint group preserves the finite weight set.
+The possible central line does not affect nilpotence.
+
+By \eqref{B} we have $H^b(\gn,\C)^{\gs}\ne0$, so $\dim\gs\le r$.
+We justify this below. Since $r\le5$, the only possibility is
+$\gs=\slc$. This rules out $d=3$ ($r\le2$). If $d=2$ we must have
+$b=5,r=3$. If $d=0$, $b=r=3,4$ or $5$.
+\newpage
+
+\hd{09\quad THE RESTRICTION}{The radical and the abelian subalgebra}
+The Hochschild--Serre factorization
+\cite[\S4.7]{burde} gives representatives for $H^*(\fg)$ which are
+sums of products of Lie cocycles of $\gs$ with invariant Lie cocycles
+of $\gn$, extended by zero on $\gs$. The latter extension is closed
+by invariance. Positive-degree classes on $\gs$ restrict to zero on
+any abelian subalgebra. To see this without choosing generators,
+one may use the fact that a commuting family in a semisimple Lie
+algebra lies in a Borel subalgebra. The latter has cohomology
+represented by its Cartan factor, by contraction with a regular
+element positive on all positive roots. The restriction from $\gs$
+to a Cartan algebra has Weyl-invariant image, and the only invariants
+in its exterior algebra are constants. Indeed each simple reflection
+forces a fixed alternating form to kill its normal direction.
+This proves the assertion used on page 8.
+
+In particular some invariant $b$-cocycle on $\gn$ is nonzero on
+$W=\pr_{\gn}\ga$. Thus $\dim W=b$. For $d=0,b=4$ the nilpotent
+radical has dimension five. Then $H^4(\gn)^{\gs}=0$ by Poincar\'e
+duality for the unimodular Lie algebra $\gn$, since
+$H^1(\gn)^{\gs}=0$ by perfectness of $\fg$. The top exterior power
+is a trivial $\gs$-module. This excludes that case.
+
+\sub{When $\dim\gn=b$}
+This includes $d=0,b=3$ and $d=2,b=5$. We claim $\ga=\gn$.
+Otherwise the projection to $\slc$ has dimension one, since any
+abelian subalgebra there has dimension at most one. Write
+\[
+              \ga=K+\C(e+y),\quad K=\ga\cap\gn,\quad
+              0\ne e\in\gs,\quad y\in\gn.
+\]
+In $Q=\gn/[\gn,\gn]$ the element $e$ kills the image of $K$.
+This image has codimension at most one. Moreover $Q$ is a sum of
+nontrivial $\slc$-modules and at most one trivial line, by page 8
+and perfectness of the other summand. In dimension at least three
+a nilpotent algebra cannot be generated by just one element, so
+there is a nontrivial module here.
+\newpage
+
+\hd{10\quad THE LAST CASES}{Two ways of excluding a radical subalgebra}
+Hence $e$ has rank one on $Q$. By the elementary representation theory
+of $\slc$ it is nilpotent, and the nontrivial part of $Q$ is one
+standard two-dimensional module. Any trivial line comes from the
+separate central summand. Since $\dim\gn=b$, the possibility that
+$\gn$ is abelian with this $Q$ is excluded by the dimensions
+($b=3$ has no extra line, $b=5$ permits at most one).
+Thus $\gn_2/\gn_3$ is nonzero, where $\gn_i$ is the lower central
+series, starting at $\gn_1=\gn$. It is the trivial module obtained
+by bracketing the two standard directions.
+
+The image of $K$ in $Q$ is exactly $\ker e$ and $y$ projects outside
+it since $W=\gn$. Choose $k\in K$ projecting to a highest vector for
+$e$. Modulo $\gn_3$ one has $e\cdot k=0$ by splitting the modules,
+but $[y,k]\ne0$ there. This contradicts $[e+y,k]=0$ and proves
+$\ga=\gn$.
+
+\sub{What remains when $d=0$}
+For $b=3$ the preceding argument puts $\ga$ in the radical.
+For $b=5$ we prove $\ga\subset\gn$ on pages 13--14. With $d=0$
+the algebra on page 5 gives a holomorphic coframe with constant
+brackets on $X$. Page 15 proves completeness in this situation.
+The result for discrete quotients on pages 8--17 of the
+\href{homogeneous-case.pdf}{homogeneous case note} then gives the
+contradiction. That result allows a nilpotent radical of any
+dimension when the whole semisimple part is $\slc$.
+
+\sub{What remains when $d=2$}
+Here $\ga=\gn$ is abelian of dimension five and the Levi factor
+$\gs=\slc$ normalizes $\ga$. The corresponding vector fields on $X$
+therefore project to a locally free Lie algebra action on $B$.
+The dual $\gs$-valued one-form on $X$ (projection of the
+$\fg$-valued coframe on the fields) is horizontal for $\ga$ and
+invariant by its translations, since $\ga$ is an ideal.
+It descends to a holomorphic form on $B$ dual on the three fields.
+It satisfies the Maurer--Cartan equation since the ideal $J$ of
+page 6 has dimension at most one, hence projects to zero in $\gs$.
+In particular the product of its three scalar components is closed.
+Pages 11--12 show that this is impossible.
+\newpage
+
+\hd{11\quad THE SEMISIMPLE ACTION}{Integration along the orbits}
+In the last case of page 10 the action preserves the volume measure
+$\mu$ defined by $\sigma\wedge\bar\sigma$ with a positive normalization.
+Indeed the action on $H^0(B,K_B)$ has dimension one and $\gs$ is
+perfect. Its action on $H^1(B,\OO_B)$ is the dual of its action
+on $\ga$. For example use the relative resolution on page 2.
+The projectable flows act on relative differentials by the dual
+action, and integration in the fibers identifies the resulting
+cohomology action with the one downstairs. Infinitesimally, for $x\in
+\gs$ and $v\in\ga$ the relative evaluation is
+$(\cL_x\ell)(v)=-\ell([x,v])$. This also follows by pulling back
+the translation cocycles. These local flows exist on whole affine
+fibers for small times by their affine dependence on the fiber
+coordinates, which follows from the constant brackets with $v_i$.
+
+Consequently $H^1(B,\OO_B)$ has at most one trivial summand, by
+page 9 with $Q=\ga$. Nevertheless the exterior product of the three
+holomorphic dual forms of page 10, followed by conjugation, is a
+$\bd$-closed $(0,3)$-form restricting on the conjugate vector fields
+to the constant one. Its evaluation on those fields, integrated
+against $\mu$, is nonzero. We explain why this integral must vanish
+on every class of $H^3(B,\OO_B)$ in this situation.
+
+\sub{A complex of differential operators}
+Write $h=\bar{\gs}$ for the Lie algebra of conjugate fields on $B$.
+The Lie algebra differential $\delta$ on cochains of $h$ with smooth
+scalar coefficients is the restriction of $\bd$ to these directions.
+In top degree its integral after evaluation on a fixed basis vanishes
+on coboundaries, by invariance of $\mu$ and unimodularity of $h$.
+
+On $C^j=L^2(B,\mu)\otimes\ex^j h^*$ choose a fixed Hermitian metric
+for the finite-dimensional factor. Give $\delta$ its maximal
+distributional domain. The reduced cohomology (kernel modulo closure
+of image) is represented by elements killed by $\delta$ and its
+Hilbert adjoint. This is immediate from orthogonal decomposition
+of the kernel. We use it in degree one.
+\newpage
+
+\hd{12\quad THE CASIMIR}{Why nontrivial summands disappear}
+For each such harmonic element $u$, all derivatives along the real
+orbit directions are locally in $L^2$, hence globally on compact $B$.
+Indeed in local foliated coordinates the pair $\delta,\delta^*$ is
+the Dolbeault operator and its formal adjoint along complex leaves,
+in a smooth frame. Its joint symbol is injective on every nonzero
+real covector along a leaf. Apply interior elliptic estimates leaf
+by leaf and integrate in the transverse variables. Distributional
+equations hold on almost every plaque by Fubini and a countable
+dense set of test functions. Constants on smaller boxes are uniform
+by smooth dependence of coefficients. Integration by parts for these
+leaf derivatives follows also by local smoothing.
+
+Let $C$ be the quadratic Casimir of $\gs$, acting on coefficients.
+Holomorphic fields commute with the conjugate fields, so this is
+the infinitesimal action on restricted cochains. The formal adjoint
+$\bar C$ is the conjugate Casimir acting on coefficients, since each
+holomorphic field $x$ has adjoint $-\bar x$ by volume preservation.
+Both commute with $\delta$ and $\delta^*$, which use the fields and
+constant matrices. We have $\bar C u=0$. In fact, for dual bases
+$Y_i,Y^i$ of $h$ for its Killing form, on cochains Cartan homotopy
+gives
+\[
+ \delta\Big(\sum_i Y_i\iota_{Y^i}\Big)
+  +\Big(\sum_i Y_i\iota_{Y^i}\Big)\delta
+    =\sum_i Y_i Y^i=\bar C .
+\]
+Here $Y_i$ outside the contractions acts on coefficients only.
+To check the identity, the commutators $[\delta,Y_i]$ contribute
+$\sum_{i,j} e^j\wedge [Y_j,Y_i]\iota_{Y^i}$ for a basis $Y_j$ with
+dual covectors $e^j$. This cancels the action on exterior indices
+in $\sum_i Y_i\cL_{Y^i}$, by invariance of the Killing form.
+Thus $\bar C u$ is exact and harmonic, proving the assertion.
+
+For a $\bd$-closed $(0,1)$-form representing a class in a nontrivial irreducible
+summand, apply $C$ and restrict. It gives zero in reduced cohomology
+by pairing with harmonic $u$. The Casimir scalar on that summand
+is nonzero. Hence the restriction itself is a limit of coboundaries.
+Its product with two smooth closed restricted forms integrates to
+zero by continuity and page 11. Here one may use smooth approximating coboundaries, by local smoothing in foliated charts and a partition of unity. Every triple spanning $H^3(B,\OO_B)$
+by page 2 can be expanded into such products, since the trivial part
+has dimension at most one. This is the required contradiction.
+\newpage
+
+\hd{13\quad THE SEVEN-DIMENSIONAL RADICAL}{The rank of one operator}
+Return to $d=0,b=5$. Here $\fg$ is perfect, $\dim\gn=7$ and
+$\gs=\slc$. Suppose the projection of $\ga$ to $\gs$ is nonzero
+and write $\ga=K+\C(e+y)$ as on page 9. Then $\dim K=4$ and
+$W=K+\C y$ has dimension five. On the graded pieces of the lower
+central series the operator $\ad(e+y)$ acts by $e$. Thus the graded
+space of $K$, using the induced filtration, lies in the kernel of
+$e$. Complete reducibility gives
+\[
+              \rk(e|_{\gn})\le 3.
+\]
+The module $Q=\gn/\gn_2$ has no trivial constituent and generates
+$\gn$ via any choice of lifts. A nonzero element of $\slc$ on an
+irreducible module of dimension $m$ has rank at least $m-1$.
+Equality holds for a nonzero nilpotent and for a nonzero semisimple
+element in odd dimension. Denote irreducibles by $V_m$.
+
+\sub{Enumerating $Q$}
+Put $q=\dim Q$. We have $2\le q\le6$ by the rank bound.
+Each graded piece $\gn_{i+1}/\gn_{i+2}$ is a quotient of
+$Q\otimes(\gn_i/\gn_{i+1})$, and the second piece is a quotient
+of $\ex^2 Q$.
+\begin{itemize}
+\item If $q=2$ then $Q=V_2$, the second piece is trivial of
+dimension one, and the third is $V_2$. The fourth, if present, is
+a quotient of $\operatorname{Sym}^2 V_2=V_3$ by Jacobi, since the
+bracket of the two degree-two terms is zero. It cannot have the
+required size of at most two. If $q=3$ then the first two pieces
+are both $V_3$, impossible by rank.
+\item If $q=5$ then only $Q=V_3\oplus V_2$ can meet the bound.
+The remaining two dimensions must be trivial, but $\ex^2Q$ has
+only one trivial constituent and $Q$ times it has none.
+\item For $q=4$, the irreducible $V_4$ would require three further
+trivial dimensions. Again $\ex^2 V_4$ has just one trivial constituent.
+\end{itemize}
+The remaining possibilities are two or three copies of $V_2$ in
+$Q$. The element $e$ must then be nilpotent by the rank bound.
+\newpage
+
+\hd{14\quad THE SEVEN-DIMENSIONAL RADICAL}{Testing the invariant cocycle}
+Use page 9. Under contraction with a volume form of $\gn$, the
+invariant five-cocycle is given by an invariant two-vector
+$T\in\ex^2\gn$. It satisfies $[T]=0$ under the bracket map
+$\ex^2\gn\to\gn$ since $\gn$ is unimodular. Indeed this is the formula
+for the Lie differential of contraction of a volume by a bivector.
+The projection of $T$ to $\ex^2(\gn/W)$ is nonzero because the
+five-cocycle is nonzero on $W$.
+
+\sub{Three standard modules}
+When $Q=V_2^{\oplus 3}$, $\gn_2$ is a trivial central line.
+The graded space of $K$ fills $\ker e$ by the rank count. Thus
+$K$ contains $\gn_2$, and its image in $Q$ is the whole highest
+weight space. An invariant two-vector in $\ex^2Q$ projects to zero
+on quotienting out these highest directions, since all remaining
+directions have weight $-1$. This contradicts the projection of $T$.
+
+\sub{Two standard modules}
+When $Q=V_2^{\oplus 2}$, the remaining three dimensions are
+either all trivial or one trivial line plus $V_2$. In the latter
+case the second piece must be the trivial line by
+$\ex^2Q=V_3\oplus\C^3$, and the third is $V_2$. Again the graded
+space of $K$ fills $\ker e$. Thus the highest directions of $Q$
+commute with the second piece in the graded algebra, because $K$
+is abelian. By equivariance the bracket from $Q$ with the second
+piece vanishes identically, contrary to generation of the third.
+
+In the all-trivial case $\gn_2$ is central of dimension three.
+The map $(\ex^2Q)^{\gs}\to\gn_2$ given by bracket is an isomorphism
+by surjectivity and dimension. Hence the projection of $T$ to
+$\ex^2Q$ is zero. There are no mixed invariant terms, so
+$T\in\ex^2\gn_2$. But $K$ maps to a subspace of $\ker(e|_Q)$ of
+dimension at most two. Thus $\dim(K\cap\gn_2)\ge2$, and this $T$
+also projects to zero modulo $W$. This finishes the proof that
+$\ga\subset\gn$.
+\newpage
+
+\hd{15\quad COMPLETENESS}{Using the lower central series}
+Suppose $d=0$ and $\ga\subset\gn$. The fields of $\fg$ form a
+global frame on $X$ with dual $\fg$-valued form $\omega$. Its
+Maurer--Cartan equation gives a local biholomorphism
+$f:\widetilde X\to G$ from the universal cover to the simply
+connected group of $\fg$, with $f^*(g^{-1}\dd g)=\omega$ upstairs.
+We show that it is a covering. Write
+$G=N\rtimes S$ for the simply connected groups of $\gn,\gs$.
+The lower central groups $N_i$ are closed and simply connected by
+nilpotence.
+
+Using a smooth section $s$ write $X=B\times\ga$. Then
+\[
+ \omega_{(x,z)}(\xi,t)=
+         \Ad(\exp(-z))\big((s^*\omega)_x(\xi)+t\big).
+\]
+Indeed the vertical translations are the complete flows of $\ga$,
+which is abelian. For any $u\in\fg$ the equation
+$(s^*\omega)_x(\xi)+t=u$ defines a smooth vector field on $X$
+independent of $z$, complete for real times by compactness of $B$.
+It lifts to a complete field on $\widetilde X$.
+
+Starting at any point upstairs take its time-one map for
+$u\in\gs$. In $G/N$ this multiplies the starting value on the right
+by $\exp(u)$. Near the identity of $S$ use a fixed local logarithm.
+To obtain a specified displacement in $G$ over this neighborhood,
+the remaining right correction lies in $N=N_1$. At step $i$ use
+the same time-one construction with $u\in\gn_i$ lifting the log of
+the remaining correction modulo $N_{i+1}$, via a fixed linear
+splitting. The form along that flow takes values in $\gn_i$ and
+equals $u$ modulo $\gn_{i+1}$, because $z\in\gn$. Thus the new
+correction belongs to $N_{i+1}$. This finite procedure is smooth
+and fixes the starting point for identity displacement.
+
+This gives inverse sections through every point over a common
+translated neighborhood, of size independent of the initial lift.
+A left invariant metric on $G$ gives a uniform radius of lifted balls,
+so paths lift by finite subdivision. Equivalently, over smaller
+geodesic balls lift radial segments and their reverses, obtaining
+disjoint inverse sections covering the inverse image by uniqueness.
+Hence $f$ is a covering and therefore an isomorphism. The deck
+group acts by left translations, giving exactly the discrete quotient
+used on page 10. This completes the proof of Theorem 1. \hfill$\square$
+\newpage
+
+\hd{16\quad SOURCES AND SCOPE}{Which hypotheses enter the argument?}
+The finite quotient on pages 3--4 uses triviality of $K_B$ essentially.
+It makes the product of complementary horizontal forms a scalar
+multiple of one nowhere vanishing form. With a canonical divisor,
+sections upstairs could instead yield meromorphic ratios. The
+dimension estimate by evaluation at a single point would need a
+replacement.
+
+The dimension bound $b\le5$ is used from page 7 onwards. The
+general restrictions on $\fg$, $P$ and $F$ from pages 5--6, including
+the nonzero restriction in \eqref{B}, require no such bound. The
+completeness proof on page 15 works in any dimension if $d=0$
+and $\ga\subset\gn$. The discrete quotient result used after that
+step assumes that the semisimple part is $\slc$.
+
+The integration argument on pages 11--12 only uses compactness,
+a smooth invariant volume, a locally free holomorphic action and
+the indicated representation on cohomology. Its operator argument
+works for a complex semisimple Lie algebra in any dimension, using
+the Casimir for the Killing form. In degree one its conclusion is
+that the restriction of every class in a nontrivial irreducible
+summand to the conjugate orbit directions is in the $L^2$ closure
+of coboundaries. No global Hausdorff assumption on the cohomology
+along orbits is made.
+
+\sub{References and internal dependencies}
+\begingroup
+\renewcommand{\refname}{\vspace{-2.4em}}
+\begin{thebibliography}{9}
+\bibitem{burde} D. Burde, \href{https://homepage.univie.ac.at/dietrich.burde/papers/burde_76_coho.pdf}{lecture notes on cohomology of Lie algebras},
+\S4.7, Hochschild--Serre formula.
+\end{thebibliography}
+\endgroup
+Page 15 uses the integration of the Maurer--Cartan equation on a
+simply connected manifold, as in the flat connection argument on
+page 5 of \href{homogeneous-case.pdf}{the homogeneous case note}.
+The group-theoretic inputs for its discrete quotient proof are listed
+on page 19 there. In particular the compact case uses the projection
+to a discrete subgroup of the simple factor, a recurrence argument
+and a first cohomology vanishing theorem for lattices.
+
+These additional restrictions do not decide whether the Dolbeault
+vanishing alone forces an arbitrary complex manifold to be Stein.
+\end{document}
+

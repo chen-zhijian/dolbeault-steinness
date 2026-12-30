@@ -1,0 +1,252 @@
+\chapter{Counting sections on a level space}\label{ch:sections}
+
+\section{A complete intersection with constant restrictions}\label{sec:ci}
+Two kinds of interpolation have different consequences for the
+question of Steinness. Holomorphic functions themselves can be used
+immediately in Theorem~\ref{thm:vaj}. A large space of sections of
+a line bundle instead gives many meromorphic quotients. To exploit
+them one has to control division near the zero divisor. The next
+argument uses the open mapping theorem to reduce the count to a
+space of smaller dimension. Throughout this argument the bundle is
+fixed as the order of interpolation increases.
+
+\begin{lemma}\label{lem:bad-ci}
+Assume $\dim H^q(X,\OO_X)<\infty$ for all $q>0$. If $X$ is not
+Stein there are a pure $d$-dimensional complete intersection $Y$ in
+$X$ defined by $n-d$ global functions, $d>0$, and an irreducible
+component $A$ of $Y_{\red}$ such that
+\begin{equation}\label{eq:constant-component}
+         \dim H^1(Y,\OO_Y)<\infty,\qquad \OO(Y)|_A=\C.
+\end{equation}
+The component $A$ can be taken to be an irreducible component of a
+level set of the tuple in Lemma~\ref{lem:tuple}. If $\OO_X$ is
+acyclic then so is $\OO_Y$ and restriction $\OO(X)\to\OO(Y)$ is
+onto.
+\end{lemma}
+\begin{proof}
+Some fiber of that tuple has a positive-dimensional component by
+Theorem~\ref{thm:vaj}. Translate the tuple $F$ to make the fiber
+$F^{-1}(0)$. Take a component $A$ of maximal dimension $d$ with its
+reduced structure. Successively choose $n-d$ linear combinations of
+the entries of $F$. Before each cut all current components have
+dimension greater than $d$, so the combination may be chosen to
+vanish identically on none, by avoiding countably many proper linear
+subspaces. At each step the space is Cohen--Macaulay, hence the
+new equation is a nonzerodivisor and the intersection remains pure.
+If $d=n$ take $Y=X$.
+
+In the spectral sequence computing the Koszul resolution from the
+cohomology of its terms, all positive-degree sheaf cohomology groups
+are finite dimensional. This proves finiteness of $H^1(Y,\OO_Y)$
+and finite codimension of the image of $\OO(X)$ in $\OO(Y)$,
+since the only contribution to total degree zero from sheaf degree
+zero is at the last term of the complex. The image of $\OO(X)$ on
+$A$ consists of constants by \eqref{eq:test-pairs}. Thus $\OO(Y)|_A$
+is a finite-dimensional algebra of functions on a reduced irreducible
+space. Each element satisfies a nonzero polynomial over $\C$, hence
+is constant. The last assertion follows from Lemma~\ref{lem:koszul}.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+Let $Y$ now be any pure $d$-dimensional complex space, $d\ge1$,
+and $A$ a component of $Y_{\red}$ satisfying
+\eqref{eq:constant-component}. Choose a small closed coordinate ball
+$B\subset A_{\reg}$ with nonempty relative interior contained in a
+relatively compact Stein chart of $Y$. We use the canonical Fr\'echet
+topologies on sections of coherent sheaves \cite{gr,dem}. They are
+given locally by quotients in presentations and globally by restriction
+to such open sets. In particular restriction and sheaf morphisms are
+continuous. Nilpotents are allowed.
+
+\begin{theorem}\label{thm:count}
+There is a finite list of relatively compact Stein opens $U_i\subset Y$,
+one containing $B$, with the following property. Let $\FF$ be coherent
+on a neighborhood $W$ of $\bigcup_i\overline U_i$, with restriction
+to $A$ a line bundle near $B$. Assume a section $\sigma$ gives
+\[
+ 0\longrightarrow\OO_W\xrightarrow{\ \sigma\ }\FF
+    \longrightarrow Q\longrightarrow0,\qquad\dim\supp Q\le d-1,
+\]
+and $\sigma|_B$ is nonzero somewhere. For linear maps
+$P_m:\C^{N_m}\to\Gamma(W,\FF)$ satisfying
+\begin{align}
+ \sup_B |P_m(a)|&\ge e^{-C m}\|a\|_\infty,\label{eq:count-lower}\\
+ p(P_m(a))&\le e^{C_p m}\|a\|_\infty
+       \quad\text{for every continuous seminorm }p,\label{eq:count-upper}
+\end{align}
+one has $N_m=O(m^{d-1})$. Here $m$ ranges over any unbounded set of
+positive integers. The constants are independent of $m$ and a fixed
+continuous metric is used on $B$. It suffices to impose
+\eqref{eq:count-upper} for a finite list of seminorms determined
+after $W,\FF,\sigma$ have been fixed.
+\end{theorem}
+\begin{proof}
+\step{Choosing the opens}
+Take a countable cover by relatively compact Stein opens including
+$U_0$ containing $B$. All finite intersections are Stein by the closed
+diagonal argument. Thus \v Cech cohomology computes $H^1(Y,\OO_Y)$.
+The coboundary $\delta:C^0\to Z^1$ has finite codimension image in
+the closed Fr\'echet space of one-cocycles. As in
+Lemma~\ref{lem:resolution-coh}, adding a finite-dimensional complement
+shows that the image is closed. Open mapping onto this image gives
+for any zero-cochain $(h_i)$
+\begin{equation}\label{eq:cochain-diff}
+ \inf_{c\in\C}\sup_B|h_0-c|
+          \le C_0\max_{i,j}p_{ij}(h_i-h_j)
+\end{equation}
+for finitely many pairs and continuous seminorms on the overlaps.
+Indeed solve for the same differences with a small zeroth entry on
+$B$, allowing arbitrary positive slack, and subtract to obtain a global
+function, constant on $A$. Keep precisely the charts of these pairs
+and $U_0$. Arbitrary entries on the retained charts may be used by
+extending a cochain by zero on the other charts.
+
+\step{Division by the fixed section}
+Now fix $W,\FF,\sigma$. For $s\in\Gamma(W,\FF)$ denote its image
+in $Q$ by $\bar s$. For suitable continuous seminorms $q_i$ on
+$\Gamma(U_i,Q)$ we have
+\begin{equation}\label{eq:count-quotient}
+    \inf_{c\in\C}\sup_B|s-c\sigma|
+           \le C_1\max_i q_i(\bar s|_{U_i}).
+\end{equation}
+In fact on each overlap division by $\sigma$ is continuous on its
+image, the closed kernel of the quotient map. Writing
+$s|_{U_i}=\sigma h_i+r_i$, we have
+\[
+ p_{ij}(h_i-h_j)\le p'_{ij}(r_j-r_i)
+\]
+for suitable seminorms on the overlaps. Bound the right side by chart
+seminorms of $r_i,r_j$ and include $\sup_B|r_0|$ among the seminorms
+required. The surjections $\Gamma(U_i,\FF)\to\Gamma(U_i,Q)$ are open
+by Cartan's theorem B and open mapping. Choose lifts $r_i$ of $\bar s$
+with those seminorms bounded by a constant times $q_i(\bar s)$ plus
+arbitrarily small errors. The $h_i$ exist by exactness. Now
+\eqref{eq:cochain-diff} and passage to zero error give
+\eqref{eq:count-quotient}.
+
+Pick $x_0\in B$ with $\sigma(x_0)\ne0$. When $s(x_0)=0$, estimating
+$|c|$ at $x_0$ shows that the left side of
+\eqref{eq:count-quotient} controls $\sup_B|s|$ up to a constant.
+This costs one linear equation on $a$ for $s=P_m(a)$.
+
+\step{Jets on the support of the quotient}
+Give $\supp Q$ the structure defined by the annihilator of $Q$.
+By local finite projection, near each point we may use a piece $T$
+finite over a polydisc $D'\subset\C^k$, $k\le d-1$. The finite direct
+image of $Q$ is coherent, generated after shrinking by finitely many
+sections. Thus there is a continuous open surjection
+\[
+                   \OO(D')^l\longrightarrow\Gamma(T,Q)
+\]
+by Cartan's theorem B and open mapping. Continuity also follows directly
+by pulling back scalar functions under the projection and multiplying
+by the fixed generators. Sections of $Q$ on its annihilator space
+carry the same topology as the corresponding sections on $Y$, since
+locally the presentations are related by passage to the quotient
+by the annihilator ideal.
+
+Use smaller concentric polydiscs $D_1\Subset D_2\Subset D'$ and
+the corresponding inverse images $T_1\Subset T_2\Subset T$.
+The sets $T_1$ can be chosen to cover the support locally in each
+$U_i$. By the local description of the topology, finitely many such
+pieces and seminorms on $\Gamma(T_1,Q)$ suffice to bound the $q_i$.
+Each of those seminorms on the image of a tuple is bounded by a
+constant times its supremum on $D_1$.
+
+For each standard basis vector $e_j$, lift the image of $P_m(e_j)$
+on $T$ to a tuple bounded by $e^{C_2m}$ on $D_2$. This is possible
+by openness and \eqref{eq:count-upper}, using one seminorm on the
+source of the restriction to $T$ for each of the finitely many pieces.
+Extend these choices linearly. In seeking a contradiction along
+$N_m/m^{d-1}\to\infty$, we may first truncate to at most $m^d+1$
+coordinates. The resulting factor in the upper bound for unit vectors
+is absorbed in the exponential.
+
+Require all Taylor coefficients of these tuples of total degrees
+less than $J=\lceil D_0m\rceil$ at the centers to vanish. For $k=0$
+require the tuples to vanish. This costs $O_{D_0}(m^{d-1})$ equations.
+Cauchy's estimate on concentric polydiscs bounds the resulting tuples
+on $D_1$ by $C_3 e^{C_4m}\tau^J$ for a fixed $0<\tau<1$, using a
+slightly larger ratio than the largest ratio of the radii to absorb
+the number of monomials in each degree. Choose $D_0$ so large that
+$C_4+D_0\log\tau<-C-1$. For large $m$ there is a unit vector satisfying
+all equations, including evaluation at $x_0$. Then
+\eqref{eq:count-quotient} contradicts \eqref{eq:count-lower}.
+\end{proof}
+
+\section{Jet interpolation as a Stein criterion}\label{sec:jet}
+Fix coordinates at a point and a holomorphic frame of a line bundle
+there. Write $j_x^m$ for the Taylor polynomial of degree $m$ in this
+frame, normed by the maximum modulus of its coefficients. Fix a smooth
+Hermitian metric for the supremum norm on any compact set.
+
+\begin{proposition}\label{prop:jets}
+Assume $\dim H^q(X,\OO_X)<\infty$ for all $q>0$. Suppose a fixed
+holomorphic line bundle $E$ has the following property. For every
+$x\in X$ and compact $K\subset X$, there are linear right inverses
+of $j_x^m$ with values in $H^0(X,E)$ such that
+\begin{equation}\label{eq:jet-lift}
+         \|s\|_K\le e^{C_K(m+1)}\|j_x^m s\|_\infty
+\end{equation}
+on their images, with $C_K$ allowed to depend also on the point and
+local frame. Then $X$ is Stein.
+\end{proposition}
+\begin{proof}
+If $X$ were not Stein, take $Y,A$ as in Lemma~\ref{lem:bad-ci}. Choose $x$
+in the smooth locus of $A$ and coordinates $(z,t)$ centered at $x$
+with $A=\{t=0\}$ locally. Use a small closed ball $B$ in $A$ and
+the finite list of charts from Theorem~\ref{thm:count}. Global sections
+of $E$ have no common zero. By Baire choose a section nonzero at $x$
+and at one point of each irreducible component of $Y$. Its restriction
+$\sigma$ to $Y$ is a nonzerodivisor, since $Y$ is Cohen--Macaulay
+and has no embedded associated primes. In particular the cokernel
+has dimension of support at most $d-1$. Equivalently this can be checked
+on local branches, since a section identically zero on one branch
+would vanish identically on the corresponding irreducible component.
+
+Use the finitely many seminorms of Theorem~\ref{thm:count} for
+$\FF=E|_Y$. Their pullbacks to sections on $X$ are controlled by the
+supremum on a single compact $K$. Prescribe the jets of the monomials
+$z^\alpha$, $|\alpha|\le m$, by \eqref{eq:jet-lift}. On $B$ the
+tangential Taylor coefficients are those prescribed, so Cauchy's
+estimate gives \eqref{eq:count-lower} for their linear combinations.
+The upper bound \eqref{eq:count-upper} for the required seminorms
+holds by construction. But $\binom{m+d}{d}$ grows faster than
+$m^{d-1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:complete-strict}
+Let $X$ admit both a complete K\"ahler metric and a smooth strictly
+plurisubharmonic function $\varphi$. If $\dim H^q(X,\OO_X)<\infty$
+for all $q>0$, then $X$ is Stein. In particular under
+\eqref{eq:vanishing} a complete K\"ahler metric and a de Rham exact
+K\"ahler form suffice. The two metrics can be different.
+\end{theorem}
+\begin{proof}
+We verify Proposition~\ref{prop:jets} for $E=K_X$. Take
+\[
+        C(m+n)\varphi+(m+n)\eta(z)\log(|z|^2+\epsilon)
+\]
+as weight, with a nonnegative cutoff $\eta$ equal to one near the
+point and supported in a small coordinate ball. Take $C$ sufficiently
+large for a strict positive curvature lower bound on each compact,
+uniform in $m$ and small $\epsilon$. Cut off a monomial of degree at
+most $m$ in the local top form frame, identically unchanged near zero,
+and solve for its $\bd$ error as in Lemma~\ref{lem:point-interpolation}.
+The estimate uses the inverse curvature on a fixed annulus away from
+zero. Thus the weighted squared norm of the correction is at most
+$e^{C'(m+1)}$. Pass to a weak local limit and use monotone convergence
+for the weights. Integrability against $|z|^{-2(m+n)}$ near zero
+forces the holomorphic correction there to vanish through order $m$,
+as is seen by integrating the first nonzero homogeneous part.
+On each prescribed compact the resulting holomorphic section has
+exponential supremum bound by the mean value inequality on a slightly
+larger compact. Taking linear combinations of the lifts of a basis
+costs a polynomial factor, absorbed in the exponential.
+
+For the last assertion write the given exact K\"ahler form as
+$\dd\lambda$ with $\lambda$ real. Then $\bd\lambda^{0,1}=0$, so
+$\lambda^{0,1}=\bd f$ by $H^1(X,\OO_X)=0$. Hence
+$\dd\lambda=\partial\bd(f-\bar f)$ and $2\Im f$ is strictly
+plurisubharmonic.
+\end{proof}

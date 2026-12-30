@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Additive bundles and the Dolbeault problem},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}Additive bundles}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Working proof\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ga}{\mathfrak a}
+\newcommand{\ggg}{\mathfrak g}
+\newcommand{\gs}{\mathfrak s}
+\newcommand{\gn}{\mathfrak n}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\slc}{\mathfrak{sl}_2(\C)}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\Hom}{\operatorname{Hom}}
+\begin{document}
+
+\hd{01\quad THE ADDITIVE CASE}{Translation bundles and Dolbeault vanishing}
+One possible source of examples for the question in
+\href{dolbeault-and-steinness.pdf}{the overview} is an affine bundle
+over a compact complex manifold. Here the structure group is the
+group of translations. The following is a proposed exclusion result
+for the case where there are only constant global holomorphic functions.
+
+\claim{Theorem 1}
+Let $\pi:X\to B$ be a holomorphic principal $\C^a$-bundle on a
+connected compact complex manifold of positive dimension $b$.
+Suppose $K_B$ is holomorphically trivial and $b\le5$. Then
+the two conditions
+\begin{equation}\tag{A}\label{A}
+ \OO(X)=\C,\qquad H^q(X,\Om_X^p)=0\quad(p\ge0,\ q>0)
+\end{equation}
+cannot hold together. The same conclusion holds if $K_B$ is torsion.
+
+For arbitrary $b$, if $B$ admits a K\"ahler metric the impossibility
+holds without a condition on $K_B$, by page 2. The substantive case
+here has non-K\"ahler base. The result concerns the constant-function
+case and does not assert that all translation bundles satisfying the
+vanishing are Stein.
+
+\sub{Organization}
+Pages 2--6 give a finite-dimensional reduction in any dimension for
+trivial $K_B$. The main step uses Serre duality with auxiliary
+coefficients. It recovers the relevant holomorphic forms from a
+finite-dimensional representation of the translation group, without
+a growth assumption on forms along the affine fibers.
+
+Pages 7--10 apply this reduction when $b\le5$. Two further facts
+are needed. Pages 11--12 give an integration argument along the orbits
+of a semisimple Lie algebra on a compact manifold. Pages 13--15 treat
+completeness and discrete quotients in the case of a global coframe.
+These facts are stated for broader use. The last page lists dependencies
+and open issues. All arguments here are research drafts.
+
+\sub{Convention}
+For a Lie algebra of holomorphic vector fields the bracket is the
+usual vector field bracket. Cohomology of holomorphic sheaves is taken
+in the analytic topology. Vector spaces and Lie algebras are complex
+unless indicated otherwise.
+\newpage
+
+\hd{02\quad THE BASE}{An exterior algebra and a splitting}
+Assume \eqref{A}. The bundle has a smooth section, by affine averaging
+with a partition of unity. Thus $H^*(X,\C)=H^*(B,\C)$. We have
+$b_1(B)=0$ by Theorem 8 on page 5 of the
+\href{dolbeault-and-steinness.pdf}{overview}. In fact on the compact
+base any nonzero first Betti number gives an integral period character,
+lifted on $X$ by $H^1(X,\OO)=0$ to a closed holomorphic one-form
+whose exponential integral is a nonconstant function.
+Since $H^{2b}(X,\C)\ne0$, computing de Rham cohomology by global
+holomorphic forms gives $a\ge b$.
+
+Put $\ga=\C^a$. The relative holomorphic de Rham complex of $\pi$
+resolves $\pi^{-1}\OO_B$ by the Poincar\'e lemma with parameters.
+Its terms are $\OO_X\otimes\ex^j\ga^*$. It computes the cohomology of
+$\OO_B$, as can also be seen by pushforward over trivializing Stein
+balls, using integration in the affine variables. By \eqref{A}
+the global complex has zero differential. Products are preserved, so
+\[
+         H^*(B,\OO_B)=\ex^\bullet\ga^*,\qquad a=b .
+\]
+Here the second assertion follows from $a\ge b$ and the vanishing
+above $b$ on $B$. The degree-one classes are, up to the convention
+on signs, the translation cocycles, by taking local primitives of
+the relative coordinate differentials. The K\"ahler assertion on
+page 1 follows from Hodge symmetry. Also $h^0(B,K_B)=1$ by Serre
+duality, so torsion of $K_B$ implies triviality by taking a power of
+its nonzero section.
+
+\sub{A simultaneous splitting}
+Let $v_i$ denote the vertical fields of a basis of $\ga$.
+There exist global holomorphic forms $\theta_i$ dual on these fields,
+and every $\pi^*\Om_B^p$ is acyclic. Indeed start with $E=\Om_X^1$.
+Given acyclicity of all $\ex^j E$ and a pointwise nonzero functional
+on $E$, the exact exterior contraction complex ending in $\OO_X$
+shows that $1$ lifts to a global section of $E$. This splits off
+a trivial line, so all exterior powers of the kernel are acyclic.
+Apply this successively with the functionals given by $v_i$.
+They remain nonzero by independence, and the resulting triangular
+evaluation matrix is invertible. The final kernel is $\pi^*\Om_B^1$.
+This is Lemma 14 of the
+\href{homogeneous-case.pdf}{homogeneous case note}.
+\newpage
+
+\hd{03\quad SERRE DUALITY}{A finite quotient of the horizontal forms}
+From now on fix a nowhere vanishing $\sigma\in H^0(B,K_B)$ and use
+the same letter for its pullback. Put
+\[
+ W^p=H^0(X,\pi^*\Om_B^p),\qquad D_i=\cL_{v_i}.
+\]
+The $D_i$ are commuting derivations. In degree $b$ the space is
+$\C\sigma$. Let $N^p$ be the left kernel of the pairing by wedge
+product
+\[
+                   W^p\times W^{b-p}\longrightarrow\C\sigma .
+\]
+The quotient $R^p=W^p/N^p$ has dimension at most $\binom{b}{p}$,
+since vanishing at any one point implies membership in $N^p$.
+These quotients are paired perfectly, with the $D_i$ skew for the
+pairing. We will need actual sections lifting these quotients.
+
+\claim{Lemma 2}
+The subspace $U^p$ consisting of elements of $W^p$ in finite-dimensional
+$D_i$-stable subspaces maps isomorphically to $R^p$. The kernel $N^p$
+has zero Lie algebra cohomology for $\ga$, also after tensoring with
+any finite-dimensional representation $E$ of $\ga$.
+
+\begin{proof}
+Use any such $E$, with commuting operators $A_i$. The Koszul
+cochain complex on $W^p\otimes E$ for the operators
+$D_i\otimes 1+1\otimes A_i$ computes
+\[
+                     H^q(B,\Om_B^p\otimes E_B).
+\]
+Here the bundle $E_B$ on $B$ has sections given by functions on the
+torsor transforming by $\exp(-\sum t_i A_i)$ under translation by
+$t$. Indeed the same relative resolution as on page 2 works with
+this differential, by conjugating locally with the exponential.
+The terms upstairs are acyclic by page 2. Pairing with the complex
+for $W^{b-p}\otimes E^*$, using the dual representation, induces
+Serre duality. This follows by compatibility of exterior products
+and evaluation of coefficients with the resolutions. In top degree
+the identified trace space is
+$\C\sigma\otimes\ex^b\ga^*$, since $D_i\sigma=0$. Any nonzero
+normalization of its trace suffices.
+\end{proof}
+\newpage
+
+\hd{04\quad THE LIFT}{Recovering actual forms from the quotient}
+\textit{Conclusion of the proof of Lemma 2.}
+Pass to the complexes for $R^p$ and $R^{b-p}$ in the preceding
+pairing. The maps in cohomology from $W$ to $R$ are injective,
+because the perfect Serre pairing factors through them. In degree
+$b$ the maps are also onto, since the top cochain maps are onto.
+The finite-dimensional quotient complexes are dual to one another,
+with degrees adding to $b$, by elementary exterior duality.
+Thus the degree-zero maps are isomorphisms as well.
+
+Now take $E=(R^p)^*$. Lifting the identity of $R^p$ in degree zero
+gives a $\ga$-equivariant splitting $R^p\to W^p$. The cohomology
+of $N^p\otimes E$ for any $E$ is therefore a direct summand mapping
+to zero, hence is zero. A nonzero finite-dimensional submodule
+$F\subset N^p$ would give a nonzero invariant in $N^p\otimes F^*$.
+This proves the assertion. \hfill$\square$
+
+\sub{Finite-dimensional choices of vertical one-forms}
+For any original choice of $\theta_i$ on page 2, the forms
+$D_j\theta_i$ are horizontal and constitute a one-cocycle of $\ga$
+with coefficients in $W^1$. Its component in $N^1$ is a coboundary
+by Lemma 2. Subtract a horizontal form from $\theta_i$ accordingly.
+Thus we may and do assume $D_j\theta_i\in U^1$ for all $i,j$.
+
+Call a tensor finite under translations if it belongs to some
+finite-dimensional subspace stable under all $D_i$. This is
+equivalent to finite span under translations, by integrating the
+commuting linear equations. Such tensors are stable under exterior
+differentiation and all natural tensor operations, including
+contractions. Let $A$ denote the graded algebra of global
+holomorphic forms finite under translations. Expanding in the
+$\theta_i$ and horizontal forms gives
+\[
+                A=\ex(\theta_1,\ldots,\theta_b)\otimes U^\bullet
+\]
+as a graded algebra. Indeed horizontal coefficients can be extracted
+using contractions by the $v_i$ and subtraction of previously extracted
+terms. Hence $A$ is finite dimensional, with a perfect product pairing
+to its top degree $2b$. Each $A^k$ injects under evaluation at any
+point, by that pairing.
+\newpage
+
+\hd{05\quad THE LIE ALGEBRA}{The vertical volume survives in cohomology}
+Write $\Theta=\theta_1\wedge\cdots\wedge\theta_b\wedge\sigma$.
+All holomorphic top forms on $X$ are multiples of $\Theta$. Since
+$H^{2b}(X,\C)\ne0$, every global holomorphic $(2b-1)$-form is closed.
+The kernel of the pairing with complementary forms in $A$ on the
+full complex of global forms is therefore stable under $\dd$, by
+the product rule. This gives a projection of complexes onto $A$
+using the perfect pairing there.
+
+\sub{A nonzero restriction}
+On $B$ the integral of $\sigma\wedge\bar\sigma$ is nonzero. Represent
+the pullback of $[\bar\sigma]$ on $X$ by a closed holomorphic
+$b$-form, using \eqref{A}, and project it to $A$. The resulting
+closed $\tau\in A^b$ satisfies $\tau\wedge\sigma\ne0$. Equivalently,
+$\tau(v_1,\ldots,v_b)$ is a nonzero constant.
+
+Let $\ggg$ consist of holomorphic vector fields finite under
+translations. Contraction with $\Theta$ identifies $\ggg$ with
+$A^{2b-1}$. It is a Lie algebra by naturality of brackets, dual to
+$A^1$ by evaluation. It contains the abelian algebra $\ga$.
+Put $r=\dim U^1$, $d=b-r$. Then
+\[
+ \dim\ggg=b+r,\qquad
+ A=\ex\ggg^*\otimes P,\qquad
+ P=\{\alpha\in A:\iota_w\alpha=0\text{ for every }w\in\ggg\}.
+\]
+The algebra decomposition follows by expanding along a dual basis
+as on page 4. The graded algebra $P$ has top degree $d$,
+perfect multiplication into $P^d\simeq\C$, $P^0=\C$, $P^1=0$.
+In particular $d\ne1$. It embeds by evaluation into the exterior
+algebra of a $d$-space. Lie derivatives along $\ggg$ preserve $P$.
+
+Evaluating $\tau$ on fields of $\ggg$ gives an ordinary Lie algebra
+cocycle since all the evaluations are constant. Thus
+\begin{equation}\tag{B}\label{B}
+ H^b(\ggg,\C)\longrightarrow H^b(\ga,\C)\quad\text{is nonzero}.
+\end{equation}
+No coboundary restricts nontrivially to the abelian subalgebra.
+\newpage
+
+\hd{06\quad THE DIFFERENTIAL}{A constraint on an abelian quotient}
+For $\ell\in A^1=\ggg^*$ we have
+\[
+          \dd\ell=\dd_{\ggg}\ell+F(\ell),\qquad
+                        F:\ggg^*\longrightarrow P^2,
+\]
+since $P^1=0$ and the values on two fields give the Lie differential.
+The map $F$ is equivariant for $\ggg$, by naturality, with the
+coadjoint action on the source. The transpose image
+$J=\im(F^*:(P^2)^*\to\ggg)$ is therefore an ideal, and
+\begin{equation}\tag{C}\label{C}
+                     \ggg=[\ggg,\ggg]+J .
+\end{equation}
+Indeed a linear functional killing the right side is closed and must
+be zero by $H^1(X,\C)=0$ and $\OO(X)=\C$.
+
+\sub{The case of an abelian $\ggg$}
+If $\ggg$ is abelian then $F$ is injective, and
+\[
+            F(\ggg^*)\ \subset\ \sum_{j=1}^b D_j P^2 .
+\]
+For the containment, in the expansion of $\tau$ of page 5 use
+the part with no $P$-factor, denoted by $\tau_0\in\ex^b\ggg^*$.
+The component of $\dd\tau=0$ in $\ex^{b-1}\ggg^*\otimes P^2$
+is the sum of replacing one factor of $\tau_0$ by its $F$ and
+differentiating the $P^2$ coefficients of the part in
+$\ex^{b-2}\ggg^*\otimes P^2$ along the fields. Restrict the $b-1$
+arguments to $\ga$. Modulo $\sum_j D_j P^2$ this says
+$F(\iota_{v_{i_1}}\cdots\iota_{v_{i_{b-1}}}\tau_0)=0$ for the
+corresponding classes. The resulting $b$ one-forms are independent
+on $\ga$.
+
+For clarity, this last argument on its own gives the containment
+only on the span of those $b$ forms. In all applications below either
+$r=0$, when they span the entire dual, or $D_jP^2=0$, when even
+one such form contradicts injectivity. Only these two conclusions
+will be used.
+\newpage

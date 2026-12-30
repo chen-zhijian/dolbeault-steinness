@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Quasi-projective threefolds and the Dolbeault problem},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}Quasi-projective threefolds}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Working proof\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\begin{document}
+
+\hd{01\quad THE THREE-DIMENSIONAL CASE}{A boundary calculation for the analytic problem}
+
+\claim{Proposed theorem}
+Let $X$ be the complex manifold of a smooth quasi-projective variety
+of dimension three over $\C$. If
+\begin{equation}\label{V}\tag{V}
+ H^q(X,\Om_X^p)=0\qquad(p\ge0,\ q>0)
+\end{equation}
+in the analytic category, then $X$ is Stein.
+
+\sub{Scope of the proof}
+This is a research draft. The intersection argument on pages 2--16
+is independent of the other notes. It gives a smooth projective
+compactification $Z$ with a simple normal crossings boundary $D$ and
+a general very ample section $S$ such that
+\[
+       S\cap X\ \text{is affine},\qquad X\setminus S\ \text{is Stein}.
+\]
+To pass from this conclusion to the theorem, the proof uses the
+Stein divisor criterion on page 21 of the companion
+\href{positive-case.pdf}{note on growth of sections}. That criterion
+and the argument here are proposed proofs requiring independent
+review. They do not settle the problem on arbitrary complex manifolds.
+
+\sub{Outline}
+Cut the boundary by an ample surface. A positive direction in its
+intersection matrix gives the required section. The semidefinite case
+is controlled by compactly supported cohomology. For a negative
+definite matrix the analytic hypothesis implies vanishing in degree
+one for certain bundles on the compactification. The point is to
+extend \emph{splittings} with finite pole order, without comparing
+analytic and algebraic cohomology on the open variety.
+
+In dimension three this forces nonnegativity of several Euler
+characteristics. Minimize the boundary cubic on a cone given by the
+matrix. A positive minimum leads to logarithmic Bogomolov--Sommese
+vanishing. At a zero minimum, a blowup test, the surface cone theorem,
+and elimination in a positive semidefinite matrix force cancellation
+of the linear terms in Riemann--Roch. The constant terms then give
+a contradiction, even if the minimizing divisor is numerically
+trivial on part of the boundary.
+
+Throughout, divisors in numerical calculations may have real
+coefficients. Integral divisors are used for twists. Products without
+a restriction symbol are intersection numbers on the threefold.
+\newpage
+
+\hd{02\quad FIRST REDUCTIONS}{The ample surface and its boundary curves}
+Work componentwise and suppose $X$ connected. Take a smooth
+projective compactification $Z$ with reduced simple normal crossings
+boundary $D=\bigcup_{i=1}^s D_i$, using resolution and principalization
+away from $X$. Write $K=K_Z$. Three facts follow immediately.
+\begin{enumerate}
+\item No compact complex curve lies in $X$. A K\"ahler form induced
+from $Z$ is $\bd$-exact on $X$ by $H^1(X,\Om^1)=0$, contradicting its
+positive integral on the normalization of such a curve. In particular
+$D$ is nonempty.
+\item The holomorphic de Rham resolution and \eqref{V} imply
+$H^j(X,\R)=0$ for $j>3$. Hence $H_c^1(X,\R)=H_c^2(X,\R)=0$ by
+Poincar\'e duality.
+\item The exact sequence of the pair $(Z,D)$ now gives connectedness
+of $D$ and injectivity of $H^2(Z,\R)\to H^2(D,\R)$.
+\end{enumerate}
+For any ample class $H$ consider the symmetric matrix
+\[
+                 Q=Q_H=(H D_iD_j)_{1\le i,j\le s}.
+\]
+The off-diagonal entries are nonnegative. Their positive entries
+give a connected graph, since two meeting components intersect along
+curves. The largest eigenvalue has an eigenvector with strictly
+positive entries, by Perron--Frobenius after adding a scalar matrix.
+
+\claim{Positive case}
+If that eigenvalue is positive for some $H$, choose $H$ rational
+and then very ample after scaling, and choose positive integers
+$a_i$ with $Qa>0$ entrywise. For a general $S\in |H|$, the
+$C_i=D_i\cap S$ are smooth irreducible curves meeting transversely
+on the smooth surface $S$. The divisor $C=\sum a_i C_i$ has
+$C\cdot C_i>0$ and $C^2>0$. Every other irreducible curve on $S$
+meets the boundary by item 1, hence also has positive intersection
+with $C$. Nakai--Moishezon makes $C$ ample and $S\cap X$ affine.
+
+The complement $Z\setminus S$ is affine. Removing the support
+of a Cartier divisor from it leaves a Stein space analytically,
+by the local Stein property in a Stein manifold and the Levi problem
+(or by affineness of the open immersion). This proves the required
+conclusion. Henceforth assume the largest eigenvalue is nonpositive
+for \emph{every} ample $H$ on this $Z$.
+\newpage
+
+\hd{03\quad THE SEMIDEFINITE CASE}{Why a null vector cannot occur}
+If for some $H$ the largest eigenvalue is zero, write $A=\sum a_iD_i$
+for a strictly positive kernel vector. Vary $H$ by small multiples
+of any divisor class $T$, in both directions. Since the ample cone
+is open and $A^2H=0$, the inequalities
+\[
+                         A^2(H\pm tT)\le0
+\]
+give $A^2T=0$. In particular $B_i=A|_{D_i}$ satisfies
+$B_i^2=0$ and $B_i\cdot H|_{D_i}=0$. By Hodge index its real
+cohomology class on the smooth projective surface $D_i$ vanishes.
+
+\sub{Passing from components to the union}
+Take a smooth real $(1,1)$-form $\eta$ on $Z$ representing $A$.
+By the $\partial\bd$-lemma on $D_i$,
+$\eta|_{D_i}=\dd\dd^c u_i$ with $u_i$ smooth and real. On any
+connected component of $D_i\cap D_j$ the difference of the two
+potentials is pluriharmonic and constant by compactness. Thus the
+one-forms $\dd^c u_i$ agree upon restriction to the intersections.
+
+Triangulate the pair compatibly with all strata, with simplices
+smoothly parameterized (one can use a smooth triangulation of
+a normal crossings pair). On a two-cycle in $D$, Stokes on each
+simplex computes the integral of $\eta$ as integrals of these
+one-forms on its edges. All edge terms cancel. Equivalently, the
+compatible forms give a primitive in the simplicial de Rham complex
+of the components and their intersections. Thus $[A]|_D=0$.
+
+This contradicts injectivity on page 2 since $AH^2>0$. The only
+remaining possibility is
+\begin{equation}\label{neg}\tag{N}
+                         Q_H<0\quad\text{as a quadratic form}.
+\end{equation}
+Fix a very ample integral $H$ and abbreviate $Q=Q_H$. The entries
+of $(-Q)^{-1}$ are strictly positive. Indeed choose $t>0$ large
+enough that $R=I+Q/t$ is nonnegative with spectral radius below one.
+The sum $t^{-1}\sum_{k\ge0}R^k$ has positive entries by connectedness.
+In particular there is an integral $P=\sum p_iD_i$ with $p>0$ and
+$Qp<0$. Each principal submatrix has the analogous inverse property
+with nonnegative entries and strictly positive diagonal.
+\newpage
+
+\hd{04\quad FROM ANALYSIS TO FINITE POLES}{Extending sections by slicing}
+\claim{Lemma 1}
+Under \eqref{neg}, any holomorphic section over $X$ of the restriction
+of a holomorphic vector bundle $F$ on $Z$ extends to a section of
+$F(lP)$ on $Z$ for some $l\ge0$.
+
+\begin{proof}
+For a general $S$ as on page 2 the boundary curves have negative
+definite intersection matrix. Grauert's contraction criterion
+\cite{gr} gives a proper analytic contraction of the connected
+boundary to a point on a normal surface $T$, biholomorphic elsewhere.
+This may also be done on a neighborhood of the curves. Denote the
+contraction by $\pi$. The sheaf $G=\pi_*(F|_S)$ is coherent.
+Sections away from the point extend in $G^{**}$ by the extension
+property of reflexive sheaves on normal spaces. Locally choose a
+nonzero holomorphic multiplier sending $G^{**}$ into $G$ (the
+quotient is supported at the point). Pulling back shows that the
+original section on $S\cap X$ is meromorphic along the curves. Its
+only possible poles are there.
+
+For clarity, this conclusion for each general slice gives a uniform
+order on an open piece of each $D_i$. Choose a good $S_0$ and a
+pencil through it, with parameter $t$ in a small disk of good
+members, avoiding the base locus at a chosen point of $S_0\cap D_i$
+away from the other components. In a polydisk about that point take
+coordinates $(z,w,t)$ with $D_i=\{z=0\}$ and the members given by
+constant $t$. Expand the section in a frame in Laurent series in
+$z$. For each $t$ all coefficients of $z^{-j}$ for $j>N(t)$ vanish
+identically in $w$. For a fixed $N$ the condition is closed in $t$.
+By Baire, for some $N$ it holds on an open set, hence everywhere
+in the disk by holomorphicity of the coefficients.
+
+The same order propagates along the connected open stratum of
+$D_i$ by Laurent expansion and the identity theorem on overlapping
+polydisks. Having chosen orders for all components, multiply by
+the corresponding local equations to those powers. Hartogs extension
+across the remaining codimension-two set finishes the proof, after
+taking $l$ sufficiently large.
+\end{proof}
+
+By GAGA the extended sections are algebraic for algebraic $F$.
+All uses of GAGA below are on projective spaces or varieties in the
+sense of proper algebraic geometry, including proper closed subschemes.
+\newpage
+
+\hd{05\quad DEGREE ONE}{A vanishing region for boundary twists}
+For $b\in\R^s$ let $D(b)=\sum b_i D_i$. Use componentwise
+inequalities for vectors. If $E$ is a vector bundle on $Z$ such
+that $H^1(X,E|_X)=0$, then for any integral $B=D(b)$ each class in
+$H^1(Z,E(B))$ is killed by some map
+\[
+               H^1(Z,E(B))\longrightarrow H^1(Z,E(B+lP)).
+\]
+Indeed it is an extension of $\OO_Z$ by $E(B)$, which splits on $X$.
+A lift of $1$ there extends by Lemma 1 as a section of the middle
+bundle twisted by $lP$. Its image in $\OO_Z(lP)$ is the canonical
+section, exactly the condition for the class to die.
+
+\claim{Lemma 2}
+There is a constant $c_E\ge0$ such that
+\begin{equation}\label{inject}\tag{1}
+          Qb<-c_E\underline{1}\quad\Longrightarrow\quad H^1(Z,E(B))=0 .
+\end{equation}
+For $E=\OO_Z$, even $Qb\le0$ suffices.
+
+\begin{proof}
+On $D_i$ embed $E|_{D_i}$ into a finite sum of $\OO_{D_i}(kH)$
+for a fixed $k\ge0$, by global generation of a twist of the dual.
+Thus $H^0(D_i,E(B')|_{D_i})=0$ whenever
+$(Qb')_i<-k H^2D_i$. For $\OO_Z$ we may take $k=0$.
+
+To add $lP$ one component at a time, order the steps $(i,j)$,
+$1\le j\le l p_i$, by increasing $j/p_i$, breaking ties arbitrarily.
+Just after a step on component $i$ at time $t=j/p_i$, the increments
+$r_h$ satisfy $r_i=tp_i$ and $r_h\le tp_h$ for $h\ne i$. Thus
+\[
+                (Q(b+r))_i\le (Qb)_i+t(Qp)_i <(Qb)_i .
+\]
+With $c_E=\max_i kH^2D_i$, the quotient sheaf at each step has
+no global sections. The long exact sequence gives injectivity on
+$H^1$ at every step. The killing property above proves the lemma.
+\end{proof}
+
+In particular these arguments apply to $\OO_Z$, $K$, and
+$\Om_Z^1(\log \sum_{i\in J} D_i)$ for every subset $J$ of the
+indices, by \eqref{V}. All are locally free.
+\newpage
+
+\hd{06\quad THE CUBIC}{A minimum with equal component squares}
+If $BH^2$ tends to positive infinity then $H^3(Z,E(B))=0$
+eventually by Serre duality, embedding $E^*\otimes K$ into a sum
+of ample twists. Thus under \eqref{inject} we have
+$\chi(Z,E(B))\ge h^0(Z,E(B))$ for $BH^2$ large.
+
+On the cone $\mathcal C=\{a:Qa\le0\}$ each nonzero vector is
+strictly positive by page 3. For rational $a\ne0$ in this cone,
+apply the observation to $\OO_Z(mD(a))$ along divisible $m$, using
+the last part of Lemma 2. Riemann--Roch and continuity yield
+\begin{equation}\label{cub}\tag{2}
+                        D(a)^3\ge0\qquad(a\in\mathcal C).
+\end{equation}
+The cone has a rational interior point $p$, so the approximation
+here includes the boundary.
+
+Minimize the cubic on the nonempty compact slice $\sum_i a_i=1$
+of $\mathcal C$. Fix a minimizer $a$ and put
+\[
+ A=D(a),\quad f=A^3,\quad B_i=A|_{D_i},\quad
+ I=\{i:(Qa)_i=0\}.
+\]
+Call the indices in $I$ active. For each such index $B_i^2\le0$
+by Hodge index with $H|_{D_i}$.
+
+\claim{Stationarity}
+For \emph{every} $i$ we have $B_i^2=f$.
+
+\begin{proof}
+Write $u_i=B_i^2$. The first derivative along each feasible
+direction is nonnegative at a minimum. The multiplier rule for
+linear constraints gives
+\[
+                     u=f\underline{1}-Qv,\qquad v\ge0,\quad
+                     v_i=0\ \text{for }i\notin I .
+\]
+Indeed the gradient is $3u$, the constraint normals are the active
+rows of $Q$ and $\underline{1}$, and pairing with $a$ fixes the constant
+since $a^tu=f$. Equivalently, use the elementary duality of the
+polyhedral tangent cone. If $v\ne0$ then
+$v^t u=f\sum v_i-v^tQv>0$ by \eqref{neg} and \eqref{cub}.
+This contradicts $u_i\le0$ on $I$.
+\end{proof}
+
+Thus either $f>0$ with no active indices, or $f=0$ with
+$B_i^2=0$ for all $i$ and $B_i\equiv0$ on each active component.
+Here $\equiv$ denotes numerical equivalence.
+\newpage
+
+\hd{07\quad POSITIVE MINIMUM}{A class that cannot disappear after adding poles}
+Suppose $f>0$. We can replace $a$ temporarily by a nearby rational
+vector and rescale to obtain positive integers $e_i$ with
+\[
+        (Qe)_i<0,\qquad D(e)^2 D_i>0\qquad\text{for every }i .
+\]
+Then $-D(e)|_{D_i}$ is big on each $D_i$, by the surface
+Riemann--Roch formula and its positive degree against $H$.
+
+Take $E=\Om_Z^1(\log D)$ and let $\gamma$ be the image of $c_1(H)$
+in $H^1(Z,E)$. By page 5 it vanishes after adding an effective
+integral divisor $T=D(t)$ supported on the boundary. Choose such
+a $T$ of smallest total multiplicity. If $T\ne0$, take $i$ at which
+$\lambda=t_i/e_i$ is maximal. Then
+\[
+       -T|_{D_i}=\lambda(-D(e)|_{D_i})
+                   +\sum_{j\ne i}(\lambda e_j-t_j)D_j|_{D_i}
+\]
+is big. With $\partial_i=\sum_{j\ne i}D_j|_{D_i}$ the residue in the
+normal direction gives an exact sequence
+\[
+ 0\longrightarrow\Om^1_{D_i}(\log\partial_i)
+  \longrightarrow E|_{D_i}\longrightarrow\OO_{D_i}\longrightarrow0 .
+\]
+There is no nonzero homomorphism from $\OO_{D_i}(-T)$ to either
+outer term. For the left term this is logarithmic
+Bogomolov--Sommese vanishing \cite{bs} on the smooth log surface.
+For the right term use positive degree of a big divisor against
+an ample class. Consequently $H^0(D_i,E(T)|_{D_i})=0$ and the map
+on $H^1$ from twist $T-D_i$ to $T$ is injective. This contradicts
+minimality.
+
+Thus $\gamma=0$. The usual residue sequence
+\[
+  0\longrightarrow\Om_Z^1\longrightarrow\Om_Z^1(\log D)
+             \longrightarrow\bigoplus_i\OO_{D_i}\longrightarrow0
+\]
+shows $c_1(H)$ lies in the span of the $c_1(D_i)$. Indeed the
+connecting classes are given by logarithmic differentials of the
+local defining equations, up to a common normalization. Passing to
+real cohomology by Hodge decomposition puts $H$ in their real span.
+Then $H^3$ is a value of the negative definite form $Q$, impossible.
+This excludes $f>0$.
+\newpage
+
+\hd{08\quad ZERO MINIMUM}{Testing curves by blowing up the boundary}
+Return to $a,A,I$ from page 6. We now have $A^3=A^2D_i=0$ for
+all $i$.
+
+\claim{Lemma 3}
+$L_i=-B_i$ is nef on $D_i$ for each $i$.
+
+\begin{proof}
+Suppose there is an integral curve $C\subset D_i$ with $AC>0$.
+Every component containing $C$ is inactive. Blow up the ideal of
+$C$, writing $\pi:Y\to Z$, with exceptional divisor $F$ and
+strict transforms $D'_j$. The curve is a regular embedding since
+it is Cartier in a smooth divisor. In particular $F$ is the
+projectivization of a rank-two vector bundle over $C$, hence
+integral. All boundary components on $Y$ are Cartier, with
+\[
+        D'_j=\pi^*D_j-\nu_j F,\qquad
+        \nu_j=\begin{cases}1&C\subset D_j,\\0&\text{otherwise}.\end{cases}
+\]
+The formula also holds for singular $C$. Locally its ideal is
+$(x,h(y,z))$ in coordinates where $D_i=\{x=0\}$. The charts of the
+blowup have equations $xt=h(y,z)$ and $x=t h(y,z)$, respectively.
+Thus $Y$ is Gorenstein, normal, with at most isolated singularities.
+If another component contains $C$, the curve is itself a smooth
+component of a transverse intersection.
+
+Set $H'=\pi^*H$. For every real $U$ supported on this new boundary
+with strictly positive coefficients and
+\[
+               H' U D'_j<0\quad\text{for all }j,\qquad H' U F<0,
+\]
+we have $U^3\ge0$, as justified on page 9. Now take
+\[
+                   U=\pi^*(A+\epsilon^4P)+\epsilon F .
+\]
+Use $\pi_*F=0$ as a divisor cycle and $\pi_*F^2=-[C]$. The degrees
+in question are $(Qa)_j+\epsilon^4(Qp)_j+\nu_j\epsilon HC$ and
+$-\epsilon HC$. All are negative for small positive $\epsilon$.
+But
+\[
+                   U^3=-3\epsilon^2 AC+O(\epsilon^3)<0 .
+\]
+This contradiction proves the assertion.
+\end{proof}
+\newpage
+
+\hd{09\quad THE MODIFIED THREEFOLD}{Why the cubic test survives a singular center}
+Here are details for the assertion on page 8. Only the structure
+sheaf is needed on $Y$. Let $U$ satisfy the stated strict
+inequalities. By rational approximation and homogeneity we can
+assume it is integral.
+
+\sub{Extension on the blowup}
+For any vector bundle $G$ on $Y$, $\pi_*G$ is coherent and
+torsion free, hence embeds in a vector bundle $W$ on $Z$.
+Indeed use the double dual and a surjection onto the dual by a
+sum of negative ample twists. The embedding gives $G|_X\to W|_X$.
+A section of $G$ on $X$ therefore has algebraic image by Lemma 1
+and GAGA. The original section on $X$ is algebraic too. One way
+to see this is to use the algebraic injection of sheaves on $X$.
+The algebraic image section maps to zero in the analytic cokernel
+and hence in the algebraic cokernel by faithful flatness at closed
+points. It thus has a unique algebraic preimage. This argument
+uses GAGA for $G$ on $Y$ and proper direct image, or one may take
+$G$ algebraic at the outset.
+
+This section of $G$ is rational on $Y$ with poles supported in the
+boundary. A multiple of $U$ clears the poles, by normality.
+Consequently every class in $H^1(Y,\OO_Y(mU))$ dies upon adding
+sufficient multiples of $U$, exactly as on page 5. Here one uses
+$H^1(X,\OO_X)=0$ analytically to obtain the splitting.
+
+\sub{Injection and the leading coefficient}
+Use the ordering in Lemma 2 with the coefficients of $U$ as the
+step sizes in place of $p$. The matrix with entries
+$H'D'_j D'_k$ and the row and column for $F$ has nonnegative
+off-diagonal entries. The divisor $H'$ is nef, so a line bundle of
+strictly negative $H'$-degree on any integral boundary surface has
+no section. Thus $H^1(Y,\OO_Y(mU))=0$ for $m\ge1$.
+
+For any ample divisor $H_0$ on $Y$, $UH_0^2>0$, so
+$H^3(Y,\OO_Y(mU))=0$ for large $m$ by Gorenstein duality.
+The coefficient of $m^3$ in $\chi(Y,\OO_Y(mU))$ is $U^3/6$.
+For example, resolve the isolated singularities and use the
+projection formula. The higher direct images of the structure
+sheaf of the resolution contribute only constants. Nonnegativity
+of the Euler characteristic proves $U^3\ge0$.
+\newpage
+
+\hd{10\quad RIEMANN--ROCH}{The quadratic and linear coefficients}
+Set $c_2=c_2(T_Z)$, and write
+\[
+ c(A)=\frac{(K^2+c_2)A}{12},\qquad
+ e(A)=\frac{(K^2-3c_2)A}{4}=K^2A-9c(A),\qquad
+ g_i=K_{D_i}B_i .
+\]
+We claim that
+\begin{equation}\label{RR}\tag{3}
+ A^2K=0,\qquad c(A)\ge0,\qquad
+ e(A)\ge\frac12\sum_{g_i>0}g_i .
+\end{equation}
+
+\sub{Handling real coefficients and active components}
+Choose an integral effective $T$ supported on the active components
+such that $T H D_i<-c_E-1$ for all active $i$ and all bundles on
+page 5. This follows from the inverse property for $Q_{II}$.
+If $I$ is empty take $T=0$. By simultaneous approximation there
+are arbitrarily large integers $m$ with integral
+$W_m=mA+\Delta_m+T$ and boundary coefficients of $\Delta_m$
+tending to zero along the sequence. This follows by taking
+differences of a convergent subsequence of multiples of $a$
+modulo $\Z^s$, with differences of indices tending to infinity.
+The twists $E(W_m)$ then have nonnegative Euler characteristic by
+pages 5--6. Since $A^2D_i=0$ for every $i$ and $B_i\equiv0$ on $I$,
+\[
+ W_m^3=o(m),\quad W_m^2K=m^2A^2K+o(m),\quad
+ W_m^2D_i=o(m).
+\]
+In particular no approximation rate beyond convergence is required.
+
+\sub{Extracting the signs}
+For an integral twist $W$, Riemann--Roch on $Z$ gives
+\[
+\begin{aligned}
+ \chi(\OO_Z(W))&= W^3/6-KW^2/4+c(W)+\chi(\OO_Z),\\
+ \chi(K(W))&= W^3/6+KW^2/4+c(W)-\chi(\OO_Z),\\
+ \chi(\Om^1_Z(W))&= W^3/2-KW^2/4+e(W)+\chi(\Om_Z^1).
+\end{aligned}
+\]
+The first two signs give $A^2K=0$ and then $c(A)\ge0$.
+For logarithmic one-forms with poles on any subset $J$, add to
+the last line $\sum_{i\in J}\chi(\OO_{D_i}(W))$ by residues.
+At $W=W_m$ each added term is $-mg_i/2+o(m)$ by surface
+Riemann--Roch. Take $J=\{i:g_i>0\}$ to obtain \eqref{RR}.
+\newpage
+
+\hd{11\quad THE INTERSECTION MATRIX}{Orthogonality on a face of the cone}
+Put
+\[
+ M_{ij}=AD_iD_j,\quad d_i=M_{ii},\quad
+ m_{ij}=-M_{ij}\ (i\ne j),\quad k_i=AKD_i .
+\]
+Thus $g_i=k_i+d_i$ by adjunction and $Ma=0$. By Lemma 3 all
+$m_{ij}\ge0$. The matrix $M$ is positive semidefinite, since
+\[
+       v^tMv=\sum_{i<j}m_{ij}a_ia_j
+                       \left(\frac{v_i}{a_i}-\frac{v_j}{a_j}\right)^2.
+\]
+Every active row is zero. We need
+\begin{equation}\label{ker}\tag{4}
+                           k\perp\ker M.
+\end{equation}
+The active components require care because the minimum on page 6
+might lie on a proper face of $\mathcal C$.
+
+\sub{Making a direction tangent to the face}
+For $v\in\ker M$, add to $v$ a vector supported on $I$ so the
+result $w$ satisfies $(Qw)_i=0$ for $i\in I$. This is possible since
+$Q_{II}$ is invertible, and $w\in\ker M$ with $k^tw=k^tv$.
+Write $W=D(w)$. The following identity holds.
+\[
+                  0= w^tMw=AW^2=\sum_i a_i(W|_{D_i})^2 .
+\]
+On active components $W|_{D_i}$ is perpendicular to $H|_{D_i}$,
+so its square is nonpositive. On each other component it is
+perpendicular to the nonzero isotropic $B_i$, because $Mw=0$.
+Again its square is nonpositive by Hodge index. Since $a_i>0$,
+every square is zero. In particular $W^2D_i=0$ for every $i$,
+$W^3=0$, and $W|_{D_i}\equiv0$ on $I$.
+
+For small $t$ of either sign, $a+tw$ lies in $\mathcal C$ with
+the same active set. The divisor $A+tW$ still has zero cube and
+zero component squares. Apply the first conclusion of \eqref{RR}
+to it, using the same proof (normalization of the coefficient sum
+is immaterial). The coefficient of $t$ in $(A+tW)^2K=0$ gives
+$k^tw=0$, proving \eqref{ker}.
+\newpage
+
+\hd{12\quad THE SURFACE INPUT}{An integral unit for each positive adjunction term}
+For every $i$ with $g_i>0$ put $\rho_i=g_i/2>0$.
+We have
+\begin{equation}\label{integer}\tag{5}
+   d_i\in\rho_i\Z_{\ge0},\qquad m_{ij}\in\rho_i\Z_{\ge0}
+                            \quad(j\ne i).
+\end{equation}
+In particular $k_i=2\rho_i-d_i$ is also an integral multiple of
+$\rho_i$. The numbers $\rho_i$ themselves may be real.
+
+\claim{Surface fact}
+Let $L$ be a nef real divisor class on a smooth projective surface
+$S$ with $L^2=0$ and $K_SL<0$. Then
+\[
+                      L\equiv \frac{-K_SL}{2}\,F
+\]
+for an integral divisor class $F$ with $F^2=0$ and $K_SF=-2$.
+
+\begin{proof}
+The class of $L$ belongs to the closed cone of curves, by
+approximation by ample rational classes and the identification on
+a surface. The cone theorem \cite[Theorem 8.1]{mor} gives an
+irreducible curve $C$ with $K_SC<0$ and $LC=0$. Indeed write $L$
+as a sum of a class in the $K_S$-nonnegative part of the cone and
+nonnegative multiples of the negative extremal classes. At least
+one negative summand occurs, and every summand is perpendicular to
+$L$ by nefness and $L^2=0$.
+
+The Hodge index theorem gives $C^2\le0$. If $C^2<0$, adjunction
+forces $C$ to be a smooth rational $(-1)$-curve. Contract it to a
+smooth point. Since $LC=0$, $L$ descends numerically to a nef class
+with the same square and canonical degree. Repeat. Each such
+contraction reduces the Picard number, so eventually $C^2=0$.
+Now $K_SC=-2$ by adjunction and $L$ is proportional to $C$ by
+Hodge index. Pulling the integral class back through the contractions
+gives the stated $F$.
+\end{proof}
+
+Apply this to $L_i=-B_i$ on $D_i$ using Lemma 3 and
+$-K_{D_i}L_i=g_i$. Intersect with each integral $D_j|_{D_i}$
+and use the signs from page 11 to obtain \eqref{integer}.
+\newpage
+
+\hd{13\quad ELIMINATION}{Bounding the cost of solving a linear system}
+\claim{Lemma 4}
+There is a solution of $Mb=k$ with
+\begin{equation}\label{cost}\tag{6}
+              b^tMb=\sum_{\text{removed }i}\rho_i
+                     \ \le\ \sum_{g_i>0}\rho_i .
+\end{equation}
+If equality holds in the inequality then $\ker M$ is defined over
+$\mathbb Q$.
+
+\begin{proof}
+By \eqref{ker} a solution exists and its cost $b^tMb$ is independent
+of the choice. We successively eliminate indices. Use the current
+matrix and vector in $d_i,m_{ij},k_i,g_i=d_i+k_i$, keeping the
+original $\rho_i$ fixed. The invariants are positive semidefiniteness,
+nonpositive off-diagonals, a strictly positive null vector, and
+orthogonality of $k$ to the kernel. Each $g_i$ only decreases.
+On all surviving indices of initially positive $g_i$, the three
+quantities $d_i,m_{ij},k_i$ remain integral multiples of $\rho_i$.
+
+If $k\ne0$, orthogonality to the positive null vector gives some
+$k_i>0$. Then $d_i>0$, since a zero diagonal would give a zero row
+and $k_i=0$. Thus $g_i>0$ and
+$0<d_i<g_i\le2\rho_i$. The invariants force
+$d_i=k_i=\rho_i$. Eliminate $i$ by Schur complement. For remaining
+indices $j,\ell$ the new entries satisfy
+\[
+\begin{aligned}
+ d'_j&=d_j-m_{ij}^2/d_i, &
+ m'_{j\ell}&=m_{j\ell}+m_{ij}m_{i\ell}/d_i\quad(j\ne\ell),\\
+ k'_j&=k_j+m_{ij}, &
+ g'_j&=g_j+m_{ij}(1-m_{ij}/d_i)\le g_j .
+\end{aligned}
+\]
+Every $m_{ij}/d_i$ is a nonnegative integer, proving the last sign
+and preserving the divisibilities for the other rows. The new
+matrix is positive semidefinite with the old positive null vector
+restricted to the remaining entries. Solvability of the new system
+gives orthogonality. Completing the square in $x^tMx-2k^tx$ shows
+that the cost drops by $k_i^2/d_i=\rho_i$.
+
+Stop at $k=0$, of cost zero. This proves \eqref{cost}. Equality
+requires removal of all initially positive indices. The final
+matrix then has $d_j=g_j\le0$ and is zero. To recover the kernel,
+reverse each elimination with the homogeneous equation
+$x_i=\sum_{j\ne i}(m_{ij}/d_i)x_j$, using the entries at that step.
+All coefficients are integers. This proves rationality.
+\end{proof}
+\newpage
+
+\hd{14\quad THE EQUALITY CASE}{The linear term vanishes on an integral divisor}
+Take $b$ from Lemma 4. Change its active entries as needed so that
+$R=K-D(b)$ satisfies $R H D_i=0$ for $i\in I$. This uses
+invertibility of $Q_{II}$, and neither $Mb=k$ nor the cost changes,
+since those rows and columns of $M$ vanish.
+
+For $i\notin I$ we have $R|_{D_i}\cdot B_i=0$ by $Mb=k$.
+As on page 11, Hodge index gives $R^2D_i\le0$ for \emph{every} $i$.
+Consequently
+\[
+                 0\ge AR^2=AK^2-b^t M b .
+\]
+Combining this with \eqref{RR} and \eqref{cost} yields
+\[
+      K^2A\ \le\ b^tMb\ \le\ \frac12\sum_{g_i>0}g_i
+                  \ \le\ K^2A-9c(A)\ \le\ K^2A .
+\]
+Every bound is an equality. In particular $c(A)=0$ and $\ker M$
+is rational by Lemma 4.
+
+\sub{Choosing the integral class}
+Consider the real subspace
+\[
+ \mathcal W=\{w\in\ker M : (Qw)_i=0\ (i\in I),\quad c(D(w))=0\}.
+\]
+It is defined over the rationals because $Q$ is integral and
+$c$ is a rational linear functional on boundary coefficients.
+It contains $a$. Choose a rational $w$ sufficiently close to $a$ in
+$\mathcal W$ to have all entries positive and $(Qw)_i<0$ for
+$i\notin I$. Clear denominators and call the resulting divisor $U$.
+
+The argument of page 11 applied to $w$ gives $U^2D_i=0$ for all
+$i$, $U^3=0$ and $U|_{D_i}\equiv0$ for $i\in I$. Page 10 thus gives
+$U^2K=0$. We have found a nonzero effective integral divisor with
+\[
+     UHD_i\le0\quad\text{for all }i,\qquad
+     U^3=U^2K=c(U)=0 .
+\]
+In particular the formulas on page 10 and Serre duality give
+\begin{equation}\label{cancel}\tag{7}
+      \chi(\OO_Z(mU))+\chi(K(mU))=0\qquad (m\in\Z).
+\end{equation}
+It remains to get a strict positive lower bound, despite possible
+nonvanishing of $H^1(Z,K(mU))$ at the active components.
+\newpage
+
+\hd{15\quad THE CONSTANT TERM}{Duality on a thickened part of the boundary}
+Use the fixed effective integral divisor $T$ from page 10, supported
+on $I$. Write $h^j$ for the dimension of cohomology on $Z$ unless
+otherwise specified. For large $m$,
+\[
+\begin{gathered}
+ h^0(\OO_Z(mU))\ge1,\qquad h^1(\OO_Z(mU))=0,\qquad
+ h^1(K(mU+T))=0,\\
+ h^3(\OO_Z(mU))=h^3(K(mU))=h^3(\OO_Z(mU-T))=0 .
+\end{gathered}
+\]
+These follow from effectivity, Lemma 2, and Serre duality. The
+first vanishing uses the weak inequalities allowed for $\OO_Z$.
+If $I$ is empty, these facts already contradict \eqref{cancel}.
+
+Otherwise $T$ is a projective Gorenstein surface scheme, possibly
+nonreduced, with dualizing sheaf $\omega_T=K(T)|_T$. The sequences
+\[
+\begin{aligned}
+ 0&\to K(mU)\to K(mU+T)\to\omega_T(mU)\to0,\\
+ 0&\to\OO_Z(mU-T)\to\OO_Z(mU)\to\OO_T(mU)\to0
+\end{aligned}
+\]
+give the estimates
+\[
+\begin{aligned}
+ h^1(K(mU))&\le h^0(T,\omega_T(mU)),\\
+ h^2(\OO_Z(mU))&\ge h^2(T,\OO_T(mU))=h^0(T,\omega_T(-mU)).
+\end{aligned}
+\]
+The last equality is Serre duality on $T$. Discarding other
+nonnegative summands in \eqref{cancel}, we obtain
+\begin{equation}\label{impossible}\tag{8}
+    0\ \ge\ 1+h^0(T,\omega_T(-mU))-h^0(T,\omega_T(mU))
+                        \quad(m\gg0).
+\end{equation}
+Every integral curve of $T$ lies in an active $D_i$ and hence has
+degree zero against $U$. Thus $\OO_T(U)$ is numerically trivial.
+Page 16 shows that the two dimensions on the right agree for
+arbitrarily large positive $m$. This final contradiction rules out
+the negative definite case.
+
+\sub{Why use both twists?}
+Numerical triviality alone need not give a trivial line bundle on
+$T$. The two exact sequences above arrange for any excess of
+$H^1$ in one Euler characteristic to be covered by a dual $H^2$ term
+in the other, provided the two powers can be chosen together.
+\newpage
+
+\hd{16\quad A PICARD SCHEME LEMMA}{Simultaneous generic behavior of opposite powers}
+\claim{Lemma 5}
+Let $Y$ be a projective scheme over $\C$, $L$ a numerically trivial
+line bundle on $Y$, and $G$ a coherent sheaf on $Y$. For arbitrarily
+large positive integers $m$,
+\[
+                   h^0(Y,G\otimes L^m)=h^0(Y,G\otimes L^{-m}).
+\]
+
+\begin{proof}
+The class $\ell$ of $L$ belongs to the group $\Pic^\tau_{Y/\C}$
+of finite type, by the Picard scheme theorem and the numerical
+criterion for $\tau$-equivalence. These statements hold for
+projective schemes over $\C$ without a reducedness assumption
+\cite[Theorem 6.3 and Proposition 6.12]{kl}. The dimension function
+$u(N)=h^0(Y,G\otimes N)$ is upper semicontinuous in the Zariski
+topology. Indeed the assertion follows from proper semicontinuity
+on a faithfully flat, locally finitely presented cover on which a
+representative family exists. The parameter map is open and the
+value is independent of the representative. Equivalently, in
+characteristic zero one can use local families in the \'etale
+topology. The sheaf on the product obtained by pulling back $G$
+and tensoring by the family of line bundles is flat over the base.
+
+Take the reduced Zariski closure of $\langle\ell\rangle$. This is
+an algebraic group with finitely many components. Replace $\ell$
+by $\ell^r$ to work on its identity component, where $r$ is the
+order of its component in the finite component group. The powers
+of $\ell^r$ are dense there, since the original subgroup meets the
+open identity component in just these powers. This component is
+irreducible. The nonnegative powers with any finite initial segment
+removed are still dense. Indeed the closed sets
+\[
+                 Z_N=\overline{\{\ell^{rj}:j\ge N\}}
+\]
+stabilize by Noetherianity. As $\ell^r Z_N=Z_{N+1}$, the stable set
+is invariant also by the inverse and contains all integral powers.
+
+On the identity component $u$ is constant on some dense open
+set. Intersect it with its inverse and use density of each tail.
+The resulting arbitrarily large $m=rj$ prove the assertion.
+\end{proof}
+
+Applying Lemma 5 with $Y=T$, $G=\omega_T$ and $L=\OO_T(U)$
+contradicts \eqref{impossible}. This completes the boundary argument.
+\newpage
+
+\hd{17\quad CONCLUSION}{Which part of Steinness is used}
+We have excluded the hypothesis at the end of page 2. For some
+very ample $H$ the matrix $Q_H$ has a positive direction. A general
+$S\in|H|$ therefore gives a nonempty Stein divisor $S\cap X$ with
+Stein complement. Applying the consequence of Corollary 7 in
+\href{positive-case.pdf}{\emph{Growth of sections and the Dolbeault
+problem}}, page 21, proves the proposed theorem.
+
+\sub{A separate consequence of the calculation}
+The existence of this section only uses the following analytic and
+topological hypotheses on a connected smooth quasi-projective
+threefold.
+\[
+ H^1(X,\OO_X)=H^1(X,\Om_X^1)=H^1(X,K_X)=0,\qquad
+ H^4(X,\R)=H^5(X,\R)=0 .
+\]
+Here the exclusion of compact curves also follows from the middle
+degree-one vanishing. The proof gives the section for \emph{each}
+smooth projective compactification with simple normal crossings
+boundary, allowing the polarization to depend on it.
+
+The use of dimension three is substantial. In higher dimension,
+killing degree-one classes by adding poles does not by itself force
+nonnegativity of the Euler characteristic. Also the boundary
+components in the surface calculation on page 12 would then have
+higher dimension. For a complex manifold without a compactification,
+even the initial intersection matrix need not be available.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{gr} H. Grauert,
+\href{https://doi.org/10.1007/BF01441136}{\"Uber Modifikationen
+und exzeptionelle analytische Mengen},
+\emph{Math.\ Ann.} 146 (1962), 331--368.
+\bibitem{bs} P. Graf,
+\href{https://arxiv.org/abs/1210.0421}{Bogomolov--Sommese vanishing
+on log canonical pairs}. Only the classical smooth normal crossings
+case is needed here.
+\bibitem{mor} O. Debarre,
+\href{https://perso.imj-prg.fr/wp-content/uploads/debarre-pub/M2.pdf}{Introduction
+to Mori theory}, Theorem 8.1.
+\bibitem{kl} S. L. Kleiman,
+\href{https://indico.ictp.it/event/a0255/session/66/contribution/39/material/0/0.pdf}{The
+Picard scheme}, especially sections 4 and 6.
+\end{thebibliography}
+\endgroup
+\end{document}
+

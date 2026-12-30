@@ -1,0 +1,514 @@
+\chapter{Compactly supported currents on surfaces}\label{ch:intersection}
+
+\section{Intersection and density}\label{sec:intersection}
+Let $M$ be a complex surface.
+A positive $(1,1)$-current $T$ with $\ddc T=0$ is called pluriharmonic.
+For a closed real two-current $S$ of compact support write
+\[
+ Q(S)=\int_M [S]_c\smile[S]_c
+\]
+using compactly supported de Rham cohomology. Only smooth
+representatives are multiplied in this definition. We normalize the
+norm on $(2,0)$-forms by
+$\|\alpha\|_2^2=\int_M\alpha\wedge\bar\alpha$, independent of the
+Hermitian metric. This is the norm from a unitary coframe for
+$\omega=i\sum_j\theta_j\wedge\bar\theta_j$ with volume $\omega^2/2$.
+
+\begin{theorem}\label{thm:intersection}
+Let $T$ be a positive pluriharmonic $(1,1)$-current of compact support
+on $M$.
+\begin{enumerate}
+\item\label{itm:curve-part} Suppose that the compact irreducible curves contained in $\supp T$
+belong to a finite list $C_i$. Then
+\begin{equation}\label{eq:split-current}
+ T=T_0+\sum_i a_i[C_i],\qquad
+ a_i\ge0,\qquad T_0\ge0,\qquad \ddc T_0=0,
+\end{equation}
+where $\nu(T_0,x)=0$ almost everywhere for the trace measure of $T_0$.
+\item\label{itm:energy} Whenever $\nu(T,x)=0$ trace almost everywhere and
+$S=T+\alpha+\bar\alpha$ is closed, with $\alpha$ a compactly supported
+$(2,0)$-current, one has
+\begin{equation}\label{eq:intersection}
+         \alpha\in L^2,\qquad Q(S)\ge 2\|\alpha\|_2^2.
+\end{equation}
+\item\label{itm:closedness} On a connected complete K\"ahler surface of infinite volume,
+under the finiteness assumption in \textup{(\ref{itm:curve-part})}, $T$ is closed.
+\end{enumerate}
+\end{theorem}
+
+The energy and density methods of Forn\ae ss and Sibony \cite{fs}
+and of Dinh, Nguy\^en and Sibony \cite{dns} are important antecedents.
+For compact complex surfaces compare Chiose and Toma
+\cite[Proposition~2.2]{ct}. For compact K\"ahler manifolds the
+theorem of Dinh, Nguyen and Nguy\^en \cite[Theorem~1.2]{dnn}
+gives analyticity of the positive Lelong level sets and a decomposition
+in arbitrary bidimension. In Theorem~\ref{thm:intersection} compactness
+is imposed on the support. The ambient surface may be open and need
+not be K\"ahler in the first two assertions. Our conclusion about the
+residual density is only an almost everywhere assertion. We use the
+analyticity theorem of Dinh and Lawrence \cite{dl} after establishing
+pluriharmonicity of suitable restrictions.
+
+The argument has two stages. We first obtain a bounded error in
+\eqref{eq:intersection}, which suffices for square integrability.
+This makes a logarithmic potential estimate possible. We then remove
+the part of positive density and the error tends to zero.
+
+\begin{lemma}\label{lem:current-completion}
+There are a smooth real compactly supported $(1,1)$-form $F$ with
+$\ddc F=0$ and a compactly supported $(2,0)$-current $\alpha$ such that
+\begin{equation}\label{eq:completion}
+ S=T-F+\alpha+\bar\alpha,\qquad \dd S=0.
+\end{equation}
+If $M$ is connected and noncompact with $H^1(M,\OO_M)=0$, we may
+take $F=0$ and the resulting $\alpha$ is unique.
+\end{lemma}
+\begin{proof}
+The current $\partial T$ is $\bd$-closed. The Dolbeault resolutions
+by smooth forms and by currents give the same compactly supported
+cohomology. Thus $\partial T=\bd U+B$ with $U$ a compactly supported
+$(2,0)$-current and $B$ smooth of compact support. Then $S'=T-U-\bar U$
+has smooth derivative. By the corresponding de Rham statement there
+is a smooth real two-form $\Lambda$ of compact support with
+$\dd S'=\dd\Lambda$. Take $S=S'-\Lambda$ and $F=\Lambda^{1,1}$.
+Closedness gives $\ddc(T-F)=0$ by bidegrees.
+
+In the last case $\partial T$ annihilates every smooth $\bd$-closed
+$(0,1)$-form, since every such test form is $\bd f$ for a smooth $f$
+and $\partial\bd T=0$. By Theorem~\ref{thm:siu} the map
+$\bd:A^{0,1}\to A^{0,2}$ is onto. Factoring the functional through
+this map as in Lemma~\ref{lem:compact-primitive} gives
+$\bd\alpha=-\partial T$ with compact support. The difference between
+two solutions is a compactly supported holomorphic two-form and
+therefore zero.
+\end{proof}
+
+\section{Mass and smoothing}\label{sec:smoothing}
+
+In a coordinate ball let $\mu$ be the trace measure of $T$ with
+respect to the Euclidean Hermitian form. Uniformly for centers on a
+smaller ball and small radii,
+\begin{equation}\label{eq:trace}
+ \mu(B(x,r))\le C r^2,\qquad
+ \lim_{r\downarrow0}r^{-2}\mu(B(x,r))=c_0\nu(T,x)
+\end{equation}
+with a positive normalization constant $c_0$. Indeed the difference
+of the normalized masses at two radii is a positive constant times the
+integral of $T\wedge \ddc\log|z-x|^2$ on the intervening annulus by
+the Lelong--Jensen formula. The Lelong number is independent of the
+holomorphic coordinates \cite{dl}, \cite[Appendix~B]{dns}.
+On compact subsets, the trace measures from different Hermitian metrics
+are comparable. Positivity controls all coefficients by a multiple of
+the trace measure.
+
+\begin{lemma}\label{lem:fourier}
+Let $S$ be as in \eqref{eq:completion}. For any smooth cutoff
+$\chi$ supported in a chart and any scalar coefficient $U$ of
+$\chi T$ or $\chi\alpha$,
+\begin{equation}\label{eq:fourier}
+ \|\widehat U\|_{L^2(|\xi|\le R)}=O(R)\quad(R\ge1).
+\end{equation}
+If $\nu(T,x)=0$ trace almost everywhere, this is $o(R)$.
+\end{lemma}
+\begin{proof}
+For $T$ use a Gaussian weight majorizing the indicator of the frequency
+ball and Fourier inversion. The squared norm is bounded by
+\[
+ C R^4\iint e^{-cR^2|x-y|^2}\,\dd\mu(x)\,\dd\mu(y)
+\]
+on a fixed compact. Dyadic annuli and \eqref{eq:trace} give $O(R^2)$.
+If the density vanishes almost everywhere, the inner integral times
+$R^2$ tends to zero almost everywhere and stays bounded. Dominated
+convergence gives $o(R^2)$.
+
+Apply the Euclidean operator $\bd^*$ to
+$\bd\alpha=-\partial(T-F)$. On the coefficient of $\alpha$ this gives
+a scalar Laplacian up to a nonzero constant. The right side consists
+of second derivatives of measure coefficients and a smooth term.
+Localize $T-F$ with a larger cutoff before taking those derivatives
+and convolve with the fundamental solution. The result differs from
+$\alpha$ by a smooth term on the smaller ball. The Fourier multipliers
+of the second derivatives of the Newtonian potential are bounded.
+Multiplication by the original cutoff preserves both bounds by convolution
+with a rapidly decreasing function, using the bound on the ball of
+radius $R+|\eta|$ for a translate by $\eta$.
+\end{proof}
+
+\begin{lemma}\label{lem:smoothing}
+For $S$ as in \eqref{eq:completion} there are smooth real closed
+forms $S_\epsilon$ with supports in a fixed compact, representing
+$[S]_c$ and converging as currents to $S$, for which
+\begin{align}
+ S_\epsilon^{1,1}&=P_\epsilon+E_\epsilon-F_\epsilon,\qquad
+ P_\epsilon\ge0,\qquad F_\epsilon\longrightarrow F
+                      \quad\text{smoothly},\label{eq:split}\\
+ \|P_\epsilon\|_1&=O(1),\qquad
+ \|P_\epsilon\|_2=O(\epsilon^{-1}),\qquad
+ \|E_\epsilon\|_2=O(\epsilon).\label{eq:split-size}
+\end{align}
+Both $L^2$ estimates improve to little $o$ if the density of $T$
+vanishes trace almost everywhere. If $\alpha\in L^2$,
+$S_\epsilon^{2,0}\to\alpha$ strongly in $L^2$.
+\end{lemma}
+\begin{proof}
+\step{The vector fields}
+Choose a Hermitian metric near the supports and its Chern
+connection $\nabla$ on $T^{1,0}M$. On a relatively compact
+neighborhood of those supports choose a smooth coisometry
+\[
+ P_x:\C^N\longrightarrow T^{1,0}_x M,\qquad
+ P_xP_x^*=1,\qquad (\nabla P)P^*=0 .
+\]
+Here $P$ is independent of $\epsilon$. We include the construction,
+a form of the universal connection argument of Narasimhan and Ramanan
+\cite{nr}. In a unitary frame write $\nabla=\dd+A$ and express
+$A=\sum_l a_l B_l\,\dd x_{k(l)}$ with real bounded coefficients and
+constant skew-Hermitian matrices. Choose positive $c_l$ with
+$\sum_l 2c_l<1$. For $m$ sufficiently large take the vertical stack
+of blocks
+\[
+ J_{l,\pm}=
+ \sqrt{c_l\pm a_l/(2m)}\,\exp(\pm m x_{k(l)}B_l),
+ \qquad J_0=\sqrt{1-\textstyle\sum_l2c_l}\,1 .
+\]
+The stack $J$ is isometric and $J^*\dd J=A$. The derivatives of
+the scalar factors cancel by the constant sum of squares. Combine
+the local isometric embeddings in a direct sum with a finite smooth
+partition of sum of squares one. Again the partition derivatives
+cancel, so the resulting embedding induces $\nabla$. Its adjoint
+$P=J^*$ has the required property by differentiating $PJ=1$.
+In a holomorphic frame, in particular,
+\begin{equation}\label{eq:cancel}
+                   (\bd P)P^*=0 .
+\end{equation}
+Extend the fields by a cutoff equal to one near the compact of interest.
+
+\step{Averaging diffeomorphisms}
+Use the real tangent vector corresponding to $P_xv$ under the usual
+identification with the holomorphic tangent. For $\epsilon$ small take
+\[
+ F_{\epsilon,v}(x)=\exp_x(\epsilon P_xv),\qquad
+ S_\epsilon=\int_{\C^N} F_{\epsilon,v}^*S\,m(v)\,\dd v ,
+\]
+with a smooth, radial, compactly supported probability density $m$ and
+any smooth Riemannian exponential. These maps are diffeomorphisms for
+small $\epsilon$, being uniformly $C^1$ close to the identity and
+fixed off a compact. Their isotopies preserve the compactly supported
+class by the current homotopy formula. The supports stay in a fixed
+compact on which the coisometry is defined. The averaging gives smooth forms
+since the parameter map is submersive there. The operators tend to
+the identity on distributions.
+
+\step{The cancellation in coordinates}
+Write the differential in holomorphic coordinate frames as its linear
+and antilinear parts $L$ and $B$. Uniformly for bounded $v$,
+\[
+ L=1+O(\epsilon),\qquad B=\epsilon\,(\bd P_x)v+O(\epsilon^2),
+\]
+with expansions smooth in $x,v,\epsilon$. For fixed $x$ integrate first
+over $v=P_x^*u+w$ with $w\in\ker P_x$ and $u$ fixed. The image
+$y=\exp_x(\epsilon u)$ is fixed in this integration. The first-order
+term of $B$ then integrates to zero by radial symmetry and
+\eqref{eq:cancel}. No division by the marginal density is needed.
+
+Define $F_\epsilon$ to be the $(1,1)$ part of the same smoothing
+applied to $F$, so $F_\epsilon\to F$ smoothly.
+The contribution to type $(1,1)$ from $T$ using only $L$ on both
+arguments is positive, giving $P_\epsilon$ in \eqref{eq:split}.
+The remaining contribution of $T$ has two factors of $B$.
+The terms from $\alpha$ and $\bar\alpha$ have one factor of $B$
+or its conjugate times a linear part. Their first-order terms
+vanish by the preceding averaging. The same cancellation applies to
+the terms going from $T$ into type $(2,0)$. These computations can
+first be made for smooth inputs, and then for distributions by the
+smooth kernel formulas.
+
+After integration in $w$ the remaining kernels in local coordinates
+are of the form
+\[
+ \epsilon^{-4}k_\epsilon(x,(y-x)/\epsilon)
+\]
+with smooth uniformly bounded derivatives of every order and support
+in a fixed bounded set of the second argument. Indeed the change
+from $u$ to $(y-x)/\epsilon$ is smoothly invertible down to
+$\epsilon=0$ on the relevant compacts. For the error terms just
+identified there is an additional factor $\epsilon^2$, with the
+same derivative bounds by Taylor's formula.
+
+\step{Bounds on the smoothed forms}
+The preceding kernels without the extra factor map a distribution
+satisfying \eqref{eq:fourier} to a function of $L^2$ norm
+$O(\epsilon^{-1})$, respectively $o(\epsilon^{-1})$. To see this,
+localize the output smoothly inside a coordinate cube and expand
+$k_\epsilon(x,z)$ in a Fourier series in $x$ on a larger cube. For
+Fourier index $j$ the resulting convolution has multiplier bounded by
+\[
+ C_N(1+|j|)^{-N}(1+\epsilon|\xi|)^{-N}
+\]
+for every $N$, by the uniform derivative estimates. Multiplication by
+the corresponding exponential in $x$ preserves the norm. Plancherel
+on the ball of radius $\epsilon^{-1}$ and then dyadic annuli proves
+the bound, including little $o$ by summability. Summation in $j$ gives
+the claim. We may cut off the input on a slightly larger cube since
+the original kernels have small support about the diagonal.
+
+This proves the $L^2$ assertions of \eqref{eq:split-size}. The $L^1$
+bound for $P_\epsilon$ follows by integrating the absolute kernel in
+$x$ for each input point and using the finite trace mass. Once $\alpha$ is in $L^2$, its contribution
+by the pullbacks converges strongly in $L^2$, by density of smooth
+forms and uniform bounds on the diffeomorphisms. The contribution
+from $T$ to type $(2,0)$ tends to zero by the $\epsilon^2$ estimate.
+The smooth input $F$ contributes $o(1)$ in type $(2,0)$. This proves
+strong convergence.
+\end{proof}
+
+\begin{proposition}\label{prop:first-energy}
+In every completion \eqref{eq:completion} the form $\alpha$ is in
+$L^2$. If $F=0$ and $\nu(T,x)=0$ trace almost everywhere,
+\eqref{eq:intersection} holds.
+\end{proposition}
+\begin{proof}
+For a real two-form $A$ on a complex surface,
+\[
+ A\wedge A=(A^{1,1})^2+2A^{2,0}\wedge\overline{A^{2,0}}.
+\]
+By positivity $P_\epsilon^2\ge0$. In \eqref{eq:split}, the product
+of $P_\epsilon$ with $E_\epsilon$ has bounded integral by
+Cauchy--Schwarz, and the product with $F_\epsilon$ has bounded
+integral by the mass bound. Thus
+\[
+ \int_M (S_\epsilon^{1,1})^2\ge-C,\qquad
+ 2\|S_\epsilon^{2,0}\|_2^2\le Q(S)+C.
+\]
+Weak compactness and distributional convergence prove $\alpha\in L^2$.
+If $F=0$ take $F_\epsilon=0$. In the zero-density case the first
+integral is then bounded below by $-o(1)$, which proves the
+last assertion.
+\end{proof}
+
+\section{Restriction to the positive density set}\label{sec:weight}
+We now prove the density assertion without any cohomological
+assumption on $M$. In this section $S$ denotes a completion
+\eqref{eq:completion}, with $\alpha\in L^2$ by
+Proposition~\ref{prop:first-energy}.
+
+\subsection{A logarithmic potential}\label{subsec:a-logarithmic-potential}
+Work on a smaller coordinate ball in $\R^4=\C^2$. Because
+$\alpha\in L^2$, solve $\partial\beta=\alpha$ locally with
+$\beta$ of type $(1,0)$ in $W^{1,2}$. For example, cut off $\alpha$
+in a larger ball, then apply $\partial^*$ to the Newtonian inverse of
+the $\partial$-Laplacian. The cut-off input is of top holomorphic
+degree, and the first derivatives of the solution are bounded on
+$L^2$ by the Fourier multiplier formula. Hence the closed real
+$(1,1)$-current $S-\dd(\beta+\bar\beta)$ has a real local potential,
+by the local $\partial\bd$ lemma for distributions. Write
+\[
+ \ddc h=T-F-\bd\beta-\partial\bar\beta,\qquad
+ \Delta h=c_1\mu+f,\qquad f\in L^2,\quad c_1>0 .
+\]
+Here $\Delta$ is the sum of the real second derivatives.
+Let $h_\epsilon=h*\rho_\epsilon$ for a nonnegative smooth radial
+approximate identity supported in a ball of radius $\epsilon$.
+On compact subsets, with $\ell=\log(1/\epsilon)$, we have
+\begin{align}
+ |h_\epsilon|&\le C(1+\ell),&
+ h_\epsilon(x)/\ell&\longrightarrow-c_2\nu(T,x),\quad c_2>0,
+ \label{eq:logpot}\\
+ \|\dd h_\epsilon\|_2&=O(\sqrt{1+\ell}). \label{eq:loggrad}
+\end{align}
+
+\step{Estimates}
+Localizing the right side, $h$ is a smooth harmonic term plus the
+convolution of $c_1\mu+f$ with $-c_3|x|^{-2}$, $c_3>0$. The smoothed
+kernel is unchanged outside radius $\epsilon$ by harmonicity, and
+is bounded by $C\epsilon^{-2}$ inside. Its $L^2$ norm on bounded sets
+is $O(\sqrt{1+\ell})$, giving the corresponding bound for the $f$
+term in $h_\epsilon$. The innermost contribution of $\mu$ is $O(1)$.
+The annular contribution, apart from a bounded term and the negative
+constant factor, is
+\[
+ 2\int_\epsilon^{r_0} \frac{\mu(B(x,r))}{r^2}\,\frac{\dd r}{r}.
+\]
+Equation~\eqref{eq:trace} and logarithmic averaging prove \eqref{eq:logpot}. To obtain
+\eqref{eq:loggrad}, use \eqref{eq:fourier} on the localized measure. On
+each dyadic frequency annulus above unit frequency the gradient of
+the Newtonian inverse contributes a factor of order $|\xi|^{-1}$,
+so the squared norm per annulus is bounded. The smoothing gives rapid
+decay above $1/\epsilon$. The low frequencies are locally square
+integrable in four real dimensions. The $f$ term has the same bound.
+
+\begin{proposition}\label{prop:density}
+For the compactly supported current above, the current $\nu(T,\cdot)T$
+is again positive, compactly supported and $\ddc$-closed.
+\end{proposition}
+\begin{proof}
+Take a smooth nonnegative real test function $\phi$ supported inside
+the preceding coordinate ball. We show
+\begin{equation}\label{eq:weighted}
+ \int h_\epsilon T\wedge \ddc\phi
+ =\int\phi\, (T*\rho_\epsilon)\wedge T
+       +O_\phi(\sqrt{1+\ell}).
+\end{equation}
+First expand $\ddc(h_\epsilon T)$, using $\ddc T=0$. The cross terms have
+the form $\partial h_\epsilon\wedge\bd T$ and
+$\bd h_\epsilon\wedge\partial T$ up to scalar factors.
+Since $\bd T=\bd F-\partial\bar\alpha$ and
+$\partial T=\partial F-\bd\alpha$, integrate the terms with derivatives of
+$\alpha$ and $\bar\alpha$ by parts onto $\phi$.
+The derivatives of the pure first derivatives of $h_\epsilon$
+in these integrations are zero by $\partial^2=\bd^2=0$. The bound
+follows for these terms by \eqref{eq:loggrad} and $\alpha\in L^2$, with the same bound for
+the terms involving the smooth coefficients of $\dd F$.
+
+In the remaining term use $\ddc h_\epsilon=(T-F)*\rho_\epsilon-
+\bd\beta_\epsilon-\partial\bar\beta_\epsilon$ with
+$\beta_\epsilon=\beta*\rho_\epsilon$. The convolution of $F$ contributes $O(1)$. To estimate
+$\int\phi\,\bd\beta_\epsilon\wedge T$ integrate by parts again.
+The term containing $\bd T=\bd F-\partial\bar\alpha$ is bounded after
+a second integration by parts, since $\beta_\epsilon$ is bounded in
+$W^{1,2}$ on compact subsets. The other term is bounded by a constant
+times $\int_K|\beta_\epsilon|\,\dd\mu$ on a slightly larger compact.
+This is $O(\sqrt{1+\ell})$. Indeed
+\[
+ \int_K|\beta_\epsilon|\,\dd\mu
+ \le \big\langle (\chi\mu)*\rho_\epsilon,\ |\chi'\beta|\big\rangle
+ \le C\|(\chi\mu)*\rho_\epsilon\|_{H^{-1}}\|\chi'\beta\|_{H^1},
+\]
+with suitable nonnegative cutoffs equal to one on larger compacta.
+Here $H^1$ is the first Sobolev space, and its norm controls that
+of the modulus. The negative Sobolev norm has the same dyadic
+estimate as \eqref{eq:loggrad}. The conjugate term obeys the same bound.
+This proves \eqref{eq:weighted}.
+
+Divide by $\ell$ and let $\epsilon\downarrow0$. By \eqref{eq:logpot}
+and bounded convergence the left side tends to
+$-c_2\langle \nu(T,\cdot)T,\ddc\phi\rangle$. The main term on the right
+is nonnegative. Thus $\ddc(\nu(T,\cdot)T)\le0$ in every chart.
+This distribution is a compactly supported measure of total mass zero,
+by testing against a cutoff equal to one near $\supp T$. It is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intersection}\textup{(\ref{itm:curve-part})} and \textup{(\ref{itm:energy})}]
+Write $v=\nu(T,\cdot)$, a bounded Borel function on the support.
+Whenever $a$ is bounded nonnegative Borel and $aT$ is pluriharmonic,
+differentiation of measures gives
+\begin{equation}\label{eq:density}
+ \nu(aT,x)=a(x)v(x)\quad\text{for trace almost every }x
+ \text{ with respect to }T.
+\end{equation}
+Indeed the ratio of the new and old trace masses in shrinking balls
+tends to $a(x)$ almost everywhere for the original measure.
+
+If $aT,bT$ are such currents, apply Proposition~\ref{prop:density} to
+their sum and separately to the summands. By \eqref{eq:density} the
+three weights obtained are $v(a+b)^2$, $va^2$ and $vb^2$. Subtraction
+gives $\ddc(vabT)=0$. Starting with $a=b=1$ and then taking $b=1$ proves
+$\ddc(v^kT)=0$ for every integer $k\ge0$. Polynomial approximation on
+a compact interval containing the range of $v$ and bounded convergence
+give
+\[
+ T_\delta=\mathbf 1_{\{v\ge\delta\}}T,\qquad
+ \ddc T_\delta=0\qquad(\delta>0).
+\]
+One may use continuous functions decreasing to the indicator.
+By \eqref{eq:density} a nonzero $T_\delta$ has Lelong number at least
+$\delta$ on a set of full trace measure for $T_\delta$, hence on a
+dense subset of its support.
+
+By Dinh and Lawrence \cite[Theorem~4.1]{dl}, a positive
+plurisubharmonic current of bidimension $(1,1)$ whose Lelong number
+is bounded below by a positive constant on a dense subset of its
+support is integration over an analytic curve with weakly
+plurisubharmonic weight. Apply this to $T_\delta$. Its support is
+compact. The weight on the smooth part of each component is subharmonic
+and locally bounded above across the exceptional points in the
+normalization, so extends and is constant by the maximum principle.
+Thus $T_\delta$ is a sum of nonnegative multiples of $[C_i]$.
+As $\delta$ decreases to zero, these coefficients increase and are
+bounded by the mass bound, as is seen on a ball meeting just one curve
+at a smooth point. The limit gives the curve part in
+\eqref{eq:split-current}. The remaining current $T_0$ gives no mass to
+$\{v>0\}$ and its density is no larger than $v$. This proves \textup{(\ref{itm:curve-part})}.
+Part \textup{(\ref{itm:energy})} is Proposition~\ref{prop:first-energy}.
+\end{proof}
+
+\section{The reverse inequality on a complete surface}\label{sec:reverse}
+The last assertion of Theorem~\ref{thm:intersection} requires a
+comparison with reduced $L^2$ cohomology. All adjoints here use the
+complete K\"ahler metric.
+
+\begin{lemma}\label{lem:reverse}
+On a connected complete K\"ahler surface $Y$ of infinite volume, a real
+$L^2$ two-form $A$ closed in the sense of distributions satisfies
+\[
+ \int_Y A^2\ \le\ 2\|\Pi(A^{2,0})\|_2^2 ,
+\]
+where $\Pi$ is orthogonal projection onto the $L^2$ holomorphic
+two-forms.
+\end{lemma}
+\begin{proof}
+By the reduced $L^2$ Hodge decomposition, $A=H+e$ with $H$ harmonic
+and $e$ in the $L^2$ closure of exact forms of compact support.
+Completeness allows the compactly supported core \cite{gaffney,gro}.
+No closed-range assertion for $\dd$ is needed. Pairing $e$ against
+$A$ and against $H$ by integration of the wedge product gives zero by
+Stokes and passage to the limit. Hence $\int A^2=\int H^2$.
+
+The K\"ahler identities imply that the types of $H$ are harmonic and
+that the contraction of $H^{1,1}$ with the K\"ahler form is an $L^2$
+harmonic function. Such a function is constant, by testing the harmonic equation
+against $\chi_R^2 u$ for the function $u$ and compactly supported
+cutoffs tending to one with $|\dd\chi_R|\le C/R$. Indeed this gives
+$\|\chi_R\dd u\|_2\le 2C\|u\|_2/R$. Infinite volume makes it zero.
+Thus $H^{1,1}$ is primitive, hence anti-self-dual. The $(2,0)$ part
+is precisely $\Pi(A^{2,0})$ since $L^2$ harmonic forms of this type
+are exactly the $L^2$ holomorphic ones, by
+$\Delta_{\dd}=2\Delta_{\bd}$ and completeness. The pointwise star
+formulas give the inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intersection}\textup{(\ref{itm:closedness})}]
+By \textup{(\ref{itm:curve-part})} it suffices to treat $T_0$. Apply
+Lemma~\ref{lem:current-completion} and Proposition~\ref{prop:first-energy}
+to write
+\[
+ S=T_0-F+\alpha+\bar\alpha,\qquad
+ \dd S=0,\qquad \alpha\in L^2,\qquad F\text{ smooth},\qquad \ddc F=0,
+\]
+with compact supports. We claim that a smooth, possibly noncompactly
+supported $L^2$ form $\eta$ of type $(2,0)$ solves
+$\bd\eta=-\partial F$.
+
+For a smooth compactly supported $(2,1)$-form $h$ let $h_0$ be its
+orthogonal projection onto $\ker\bd$ in $L^2$. Then $h_0$ belongs
+to the domain of $\bd^*$ and $\bd^*h_0=\bd^*h$ since $h-h_0$ is
+orthogonal to the range of $\bd$. The complete K\"ahler identities
+give $\|\partial^*h_0\|_2\le\|\bd^*h\|_2$ by equality of the closed
+quadratic forms of the two Laplacians. Since $\bd\partial F=0$,
+\[
+ |(\partial F,h)|=|(F,\partial^*h_0)|
+                        \le\|F\|_2\,\|\bd^*h\|_2 .
+\]
+Hilbert space duality gives $\eta$, smooth by applying the local
+elliptic operator $\bd^*\bd$ in degree $(2,0)$.
+
+Smooth $S$ by Lemma~\ref{lem:smoothing} and set
+$A_\epsilon=S_\epsilon+F+\eta+\bar\eta$. These forms are closed
+and in $L^2$. Their $(2,0)$ parts tend strongly to $\alpha+\eta$.
+Their $(1,1)$ parts are $P_\epsilon+E_\epsilon+(F-F_\epsilon)$.
+Since $F-F_\epsilon$ tends uniformly to zero on a fixed compact,
+$\|P_\epsilon\|_1$ is bounded and
+$\|P_\epsilon\|_2\|E_\epsilon\|_2=o(1)$, we obtain
+\[
+ \liminf_{\epsilon\to0}\int_M(A_\epsilon^{1,1})^2\ge0.
+\]
+Lemma~\ref{lem:reverse} gives
+\[
+ 2\|\alpha+\eta\|_2^2\le
+ \liminf_{\epsilon\to0}\int_M A_\epsilon^2
+ \le2\|\Pi(\alpha+\eta)\|_2^2 .
+\]
+Equality in the projection forces $\alpha+\eta$ to be holomorphic.
+Passing to the distributional limit in $\dd A_\epsilon=0$ now gives
+$\dd T_0=0$.
+\end{proof}

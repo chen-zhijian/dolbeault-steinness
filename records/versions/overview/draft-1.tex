@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Does Dolbeault vanishing imply Steinness?},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}Dolbeault vanishing and Steinness}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Research notes\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\begin{document}
+\hd{01\quad THE QUESTION}{Does Dolbeault vanishing imply Steinness?}
+Let $X$ be a connected complex manifold of dimension $n>0$. All cohomology of
+holomorphic sheaves here is analytic. Assume
+\begin{equation}\tag{V}\label{V}
+ H^q(X,\Om_X^p)=0\qquad (0\le p\le n,\ q>0).
+\end{equation}
+Cartan's theorem B proves this for Stein manifolds. The question is whether
+the converse holds. \textbf{I have no solution in arbitrary dimension.}
+This note gives reductions and special cases, including a proposed
+proof in dimension two in the companion manuscript.
+
+\sub{Principal conclusions}
+\begin{itemize}
+\setlength{\itemsep}{4pt}
+\item If $X$ admits a holomorphic map to $\C^m$ with all fibers of
+dimension at most \emph{one}, then $X$ is Stein. This follows on pages 2--3
+from Koszul complexes and known theorems. In particular a surface with
+one nonconstant holomorphic function is covered.
+\item The companion \href{surface-criterion.pdf}{\emph{Dolbeault vanishing
+on complex surfaces}} gives a working proof for arbitrary surfaces and a
+normal surface version. Combined with Proposition 4 below, this
+would allow fibers of dimension at most \emph{two}, including
+singular fibers. In particular it would settle the threefold case as
+soon as there is one nonconstant holomorphic function.
+\item If all global holomorphic functions are constant, this already
+holds on a relatively compact open set, and $H^1(X,\C)=0$ (page 5).
+Thus positive first Betti number suffices in the preceding threefold
+conclusion.
+\item In every dimension there are restrictions on compactly supported
+currents, and uniform bounds for analytic hypersurfaces with boundary
+in a fixed compact. With an exact K\"ahler form and a continuous
+plurisubharmonic exhaustion the answer is yes. See pages 6--8.
+\end{itemize}
+
+Pages 9--12 give a separate proof on surfaces with smooth
+plurisubharmonic exhaustions. It avoids both technical appendices of
+the proposed proof. Page 13 explains where that proof goes further and
+where the higher-dimensional obstacle occurs.
+
+\sub{Context}
+Berg \cite{berg} starts with a relatively compact open subspace of a Stein
+space. V\^aj\^aitu \cite{vaj} allows much more general maps, but requires
+Stein fibers. Neither assumption is given here. The analytic question
+appears in \cite{zhang} and is discussed in \cite{mo}.
+Algebraic Hodge cohomology is a different test, as illustrated on page 14.
+\newpage
+\hd{02\quad SMALL FIBERS}{What the Koszul complex gives}
+We use two results. Siu's theorem \cite{siu} gives $H^d(Y,\FF)=0$ for
+every coherent $\FF$ on a $d$-dimensional complex space with no compact
+$d$-dimensional irreducible component. Cohomology above $d$ vanishes in
+general. V\^aj\^aitu's Theorem 1 \cite{vaj} implies that a complex space
+of dimension $n$ with finite-dimensional $H^j(\OO)$ for $1\le j<n$
+is Stein if it admits a holomorphic map with Stein fibers to $\C^m$.
+His Proposition 1 also suffices if global functions isolate each point
+locally in a common level set.
+
+\claim{Lemma 1}
+Let $Y\subset X$ be the analytic subspace defined by finitely many
+global functions, and $E$ an acyclic holomorphic vector bundle on $X$.
+Assume $d=\dim Y>0$. Then
+\[
+ H^q(Y,E|_Y)=0\qquad(q>0,\ q\ge d-1).
+\]
+If $Y$ has no compact $d$-dimensional components, this also holds in
+degree $d-2$ for $d\ge3$. Restriction $H^0(X,E)\to H^0(Y,E|_Y)$
+is onto for $d\le1$, including $d=0$, and for $d=2$ under the last
+hypothesis.
+
+\begin{proof}
+Put the Koszul complex of the given functions, tensored with $E$, in
+degrees $-m,\ldots,0$, and denote it by $\KK^\bullet$. Its terms are acyclic,
+so its hypercohomology vanishes in positive total degrees. The other
+spectral sequence is
+\[
+ E_2^{a,b}=H^a(X,\HH^b(\KK^\bullet))
+ \ \Longrightarrow\ \mathbb H^{a+b}(X,\KK^\bullet),
+ \qquad d_r:(a,b)\longmapsto(a+r,b-r+1).
+\]
+The cohomology sheaves are coherent on $Y$ since multiplication by each
+defining function is null-homotopic. In row zero we have $E|_Y$.
+No differential enters this row. Nothing leaves $(d,0)$ or $(d-1,0)$
+because $r\ge2$. Targets out of $(d-2,0)$ vanish by dimension and
+Siu under the stated hypothesis. For the edge at $(0,0)$, possible targets have
+$a\ge2$, hence vanish for $d<2$, and for $d=2$ they vanish by Siu
+when there is no compact surface component. The degree-zero edge map is
+induced by the ordinary restriction of global sections.
+\end{proof}
+
+\claim{Lemma 2}
+Under \eqref{V}, $Y$ has no compact irreducible component of dimension
+$d>0$ equal to $\dim Y$.
+\begin{proof}
+Suppose $A$ were one, with its reduced structure. The surjection
+$\Om_X^d|_Y\to\Om_A^d$ onto K\"ahler differentials gives a surjection on
+$H^d$, by dimension. The source has zero top cohomology by Lemma 1.
+On the other hand, integration over $A$ detects a nonzero class. Take a
+smooth $(d,d)$-form of integral one supported in a coordinate ball in
+$A_{\reg}$. On a proper resolution its pullback, extended by zero, still
+integrates to one. The original compactly supported class maps to
+$H^d(A,\Om_A^d)$ and then to this class on the resolution by naturality
+of extension of supports and pullback. This contradicts vanishing.
+\end{proof}
+\newpage
+\hd{03\quad REDUCTIONS}{From a level set to a surface}
+\claim{Proposition 3}
+If $X$ satisfies \eqref{V} and there is a holomorphic map $X\to\C^m$
+with all fibers of dimension at most one, then $X$ is Stein.
+\begin{proof}
+Every fiber is Stein. Indeed, Lemma 2 excludes compact curve components,
+and one-dimensional complex spaces with no compact curve component are
+Stein by the open Riemann surface theorem and finite normalization.
+Nilpotents do not affect Steinness. Apply \cite[Theorem 1]{vaj}.
+\end{proof}
+
+For a surface a nonconstant $f$ supplies such a map. An even shorter
+argument excludes \emph{every} compact irreducible curve $A\subset X$.
+The surface is noncompact by $H^2(X,K_X)=0$ and integration. The
+kernel of $\Om_X^1\to\Om_A^1$ has vanishing $H^2$ by Siu, so that
+$H^1(A,\Om_A^1)=0$, contradicting the integral in Lemma 2.
+
+\claim{Proposition 4}
+Suppose $X$ satisfies \eqref{V}, is not Stein and admits a map to
+$\C^m$ with all fibers of dimension at most two. There is a connected
+normal surface $S$, possibly singular, with no compact curves, with
+$\OO(S)=\C$ and with
+\[
+ H^q(S,\Om_S^p)=H^q(S,\Om_S^{[p]})=0\qquad(q>0,\ p\ge0).
+\]
+Here $\Om_S^{[p]}$ is the double dual of the sheaf of K\"ahler differentials.
+\begin{proof}
+Some fiber $Y$ must fail to be Stein. It has dimension two by Proposition 3's
+fiber argument. By Lemma 2 it has no compact surface components. Lemma 1
+gives $H^1(Y,\Om_X^p|_Y)=0$ for every $p$. For any reduced closed
+subspace $B\subset Y$, the quotient onto $\Om_B^p$ induces a surjection on
+$H^1$ by Siu's theorem on $Y$ applied to the kernel. Thus
+$H^1(B,\Om_B^p)=0$. Taking $B$ a compact curve gives a contradiction.
+
+Some irreducible component $B$ of $Y_{\red}$ must fail to be Stein, by
+finite normalization and the finite surjection theorem for Stein spaces.
+It is a surface. Its normalization $\nu:S\to B$ is non-Stein with no
+compact curves. The maps
+$\Om_B^p\to\nu_*\Om_S^p$ and $\Om_B^p\to\nu_*\Om_S^{[p]}$
+are isomorphisms away from a set of dimension at most one. Their kernels
+have zero $H^2$ and their cokernels have zero $H^1$, since the supports
+are Stein. This gives the asserted vanishing by finiteness of $\nu$ and
+Siu's theorem. Any nonconstant function on $S$ would have Stein fibers,
+so \cite[Theorem 1]{vaj} forces $\OO(S)=\C$.
+\end{proof}
+The normal surface theorem in Appendix C of the companion would exclude
+this $S$. Its proof treats the exceptional curves on a resolution.
+\newpage
+\hd{04\quad REGULAR FIBERS}{A restriction argument and a rank gap}
+\claim{Proposition 5}
+Let $a$ be a regular value of $f=(f_1,\ldots,f_r):X\to\C^r$ and put
+$Y=f^{-1}(a)\ne\varnothing$. Under \eqref{V}, $Y$ satisfies the same
+vanishing, and $\OO(X)\to\OO(Y)$ is onto.
+
+\begin{proof}
+Along $Y$ the $r$ equations are part of a coordinate system and elsewhere
+one of them is invertible. Thus the Koszul complexes in Lemma 1 resolve
+$\Om_X^p|_Y$. Computing with acyclic terms gives
+\[
+ H^q(Y,\Om_X^p|_Y)=0\quad(q>0),\qquad
+ H^0(X,\Om_X^p)\twoheadrightarrow H^0(Y,\Om_X^p|_Y).
+\]
+The conormal sequence is
+\[
+ 0\longrightarrow \OO_Y^r
+ \xrightarrow{(\dd f_i)}\Om_X^1|_Y
+ \longrightarrow \Om_Y^1\longrightarrow 0.
+\]
+Induct on $p$, starting with $\OO_Y$. The kernel of
+$\Om_X^p|_Y\to\Om_Y^p$ has a finite filtration whose graded pieces are
+$\bigwedge^i\OO_Y^r\otimes\Om_Y^{p-i}$, $1\le i\le\min(p,r)$.
+By the induction hypothesis they are acyclic. The exact sequence gives the
+claim, including surjectivity for intrinsic holomorphic $p$-forms.
+\end{proof}
+
+\claim{Corollary 6}
+Let $r$ be the largest rank attained anywhere by a finite tuple of
+global holomorphic functions on $X$. Then $r\ne n-1$. If $r<n$,
+there exists a connected manifold $Y$ of dimension $n-r$ satisfying
+\eqref{V} with only constant holomorphic functions. The proposed
+surface theorem would also exclude $r=n-2$.
+\begin{proof}
+For $r=0$ take $Y=X$. Otherwise choose $r$ functions independent at some
+point. The image of that tuple contains an open set, so by Sard's theorem
+there is a regular value in the image. On each connected component of
+its fiber every global function on $X$ is constant, since a nonzero
+tangential derivative would increase the rank. Proposition 5 extends
+every function on any such component, first using zero on the other
+components. This gives the assertion about $Y$. In dimension one a
+connected manifold satisfying \eqref{V} is noncompact by integration
+and therefore Stein. This excludes $n-r=1$.
+\end{proof}
+
+\sub{What full generic rank leaves open}
+A tuple of full rank at one point may have higher-dimensional exceptional
+fibers. The argument does not control their dimension. If global functions
+isolate every point locally, \cite[Proposition 1]{vaj} applies. Knowing
+this only at a general point needs a separate argument.
+\newpage
+\hd{05\quad CONSTANT FUNCTIONS}{A compact set and a period obstruction}
+\claim{Lemma 7}
+Let $X$ be a connected complex manifold with $H^1(X,\OO_X)=0$.
+For each compact $B\subset X$ there is a compact $L\supset B$ such
+that all functions holomorphic near $L$ can be uniformly approximated on
+$B$ by elements of $\OO(X)$.
+\begin{proof}
+The map $\bd:C^\infty(X)\to Z^{0,1}_{\bd}(X)$ onto the smooth closed
+forms is a continuous surjection between Fr\'echet spaces. By the open
+mapping theorem, the image of $\{u:\sup_B|u|<1\}$ contains a neighborhood
+of zero. Such a neighborhood can be specified by finitely many seminorms
+on a compact $L$ enlarged to contain $B$. If $g$ is holomorphic near
+$L$, choose a smooth compactly supported extension $G$ agreeing with $g$
+on a neighborhood of $L$, by a cutoff. Every scalar multiple of
+$\bd G$ satisfies those seminorm bounds, since they all vanish on it.
+Solving for a large multiple and dividing back gives $\bd u=\bd G$ with
+$\sup_B|u|$ arbitrarily small. Use the holomorphic function $G-u$.
+\end{proof}
+
+\claim{Theorem 8}
+If also $\OO(X)=\C$, there exists a relatively compact connected open
+$U$ of finite topological type with $\OO(U)=\C$, and
+\[
+ H^1(X,\C)=0.
+\]
+\begin{proof}
+Use Lemma 7 with a closed coordinate ball $B$ of positive radius. Take
+a relatively compact connected smooth domain $U$ containing $L$.
+Such a domain can be obtained from a regular sublevel of a proper smooth
+exhaustion by first joining finitely many covering balls by paths.
+It has finitely generated homology. Each function on $U$ is constant on
+$B$ and thus constant on $U$.
+
+Suppose $H_1(X,\C)\ne0$, and choose a loop $\gamma$ of nonzero class.
+Enlarge $U$ as above to contain $\gamma$. Holomorphic functions on
+the enlarged domain are still constant. The image of $H_1(U,\Z)$
+in $H_1(X,\Z)$ is finitely generated, and the image of $\gamma$ has
+infinite order. Choose an integer-valued homomorphism of that subgroup
+nonzero on $\gamma$. Extend it to a $\C$-valued homomorphism on
+$H_1(X,\Z)$, using divisibility of the additive group $\C$.
+
+This period homomorphism is realized by a global closed holomorphic
+one-form $\alpha$. Indeed, use the exact sequence
+$0\to\C_X\to\OO_X\xrightarrow{\dd}\Om^1_{X,\mathrm{cl}}\to0$
+and $H^1(X,\OO_X)=0$. Since all periods on $U$ are integers,
+\[
+ z\longmapsto \exp\!\left(2\pi i\int_{z_0}^{z}\alpha\right)
+\]
+is holomorphic on $U$ and nonconstant by its logarithmic derivative.
+This is impossible. The universal coefficient theorem finishes the proof.
+\end{proof}
+\newpage
+\hd{06\quad CURRENTS}{Compact support gives a stronger obstruction}
+Let $n\ge2$. The bidegrees in this section are \emph{degrees}, not
+bidimensions. A current of bidegree $(p,q)$ acts on forms of bidegree
+$(n-p,n-q)$. All currents used as functionals on unrestricted smooth
+forms have compact support.
+
+\claim{Lemma 9}
+Assume \eqref{V}. Every compactly supported $\bd$-closed current $T$
+of bidegree $(1,1)$ is $\bd u$ for a compactly supported current $u$
+of bidegree $(1,0)$.
+\begin{proof}
+The map $\bd:A^{n-1,n-1}(X)\to A^{n-1,n}(X)$ on smooth forms is a
+continuous surjection of Fr\'echet spaces by \eqref{V}. Its kernel
+is the image of $\bd$ from the preceding degree, again by \eqref{V}
+and $n\ge2$. Hence $T$ vanishes on the kernel. By the open mapping
+theorem the functional $\bd h\mapsto T(h)$ is continuous. This gives
+$u$, with the sign chosen according to current duality.
+\end{proof}
+
+\claim{Theorem 10}
+Every compactly supported real $\dd$-closed $(1,1)$-current on $X$
+is $i\partial\bd$ of a compactly supported real distribution. In
+particular, there is no nonzero compactly supported positive closed
+$(1,1)$-current.
+\begin{proof}
+Write $T=\bd u$ by Lemma 9. Since $\partial T=0$, the compactly
+supported $(2,0)$-current $\partial u$ is holomorphic, hence zero.
+Here $X$ is noncompact, since otherwise $H^n(X,K_X)$ would be nonzero.
+By reality, $\dd u=T=\dd\bar u$.
+
+The compactly supported real one-current $i(u-\bar u)$ is therefore
+closed. The holomorphic de Rham computation gives
+$H^{2n-1}(X,\C)=0$ because $2n-1>n$. By the universal coefficient
+theorem and Poincar\'e duality, $H^1_c(X,\R)=0$, with no finiteness
+assumption. De Rham theory for compactly supported currents yields
+a real compactly supported distribution $h$ with
+\[
+ \dd h=i(u-\bar u),\qquad \partial h=iu,\qquad
+ i\partial\bd h=T .
+\]
+If $T$ is positive, $h$ has a plurisubharmonic representative. It
+vanishes outside a compact set and attains its maximum, hence is constant
+by the maximum principle. This proves the last assertion.
+\end{proof}
+
+In particular there are no compact hypersurfaces. In dimension two this
+includes all compact complex curves. Page 9 also applies the theorem to a current supported on a real
+hypersurface, without needing a K\"ahler metric.
+\newpage
+\hd{07\quad HYPERSURFACES}{A continuity principle in every dimension}
+\claim{Proposition 11}
+Assume \eqref{V} with $n\ge2$. Given a compact $B\subset X$ there
+exists a compact $L\supset B$ such that every closed analytic
+hypersurface of $X\setminus B$ with compact closure in $X$ is contained in $L$.
+\begin{proof}
+Choose a cutoff $\chi$ zero near $B$ and equal to one outside a fixed
+larger compact $B'$. For the hypersurface $A$ let $T=\chi[A]$ extended
+by zero and $R=\bd T$. Then $R$ has order zero and support in $B'$.
+It annihilates every $\bd$-closed smooth $(n-1,n-2)$-form.
+
+The map $\bd:A^{n-1,n-2}\to Z^{n-1,n-1}_{\bd}$ is onto. As in Lemma 7
+the image of $\{g:\|g\|_{C^0(B')}<1\}$ contains a neighborhood controlled
+by a $C^k$ seminorm on a fixed compact $L_0$, independent of $A$.
+Consequently the functional $\bd g\mapsto R(g)$ is bounded by a
+multiple (depending on $R$) of that seminorm. Hahn--Banach gives a
+current $P$ supported in $L_0$ with $\bd P=R$. By Lemma 9,
+$T-P=\bd u$ with $u$ compactly supported.
+
+Enlarge $B'\cup L_0$ to a compact $L$ with no relatively compact
+complement components, by filling a compact smooth domain's bounded
+holes. On each component of $X\setminus L$, the complement of $A$
+is connected. There $u$ is holomorphic and zero near infinity.
+At a smooth point of $A$ choose $z_1$ defining it. Locally $u$ differs
+from a nonzero constant times $\dd z_1/z_1$ by a holomorphic form,
+by the residue formula. This is incompatible with vanishing off $A$.
+\end{proof}
+
+\sub{Implications for holomorphic maps}
+For $n=2$ take a continuous map of a closed disk, holomorphic in its
+interior and taking the boundary to $B$. A nonconstant such map is proper
+over $X\setminus B$. Its image there is a closed analytic curve by proper
+mapping and its closure in $X$ is compact. Consequently all the disks in
+question lie in $L$. No bounds on area or on homotopies are needed.
+
+For $n>2$ the same proof applies to holomorphic maps of relatively compact
+domains of complex dimension $n-1$, continuous up to the boundary, of
+generic rank $n-1$ on each component, and with boundary in $B$. Indeed
+over $X\setminus B$ the proper image is a hypersurface if nonempty.
+In contrast, a single analytic disk in a threefold has codimension two.
+For a curve there, the analogous primitive $u$ of the integration current
+has type $(2,1)$. Away from the curve it is $\bd$-closed, which gives
+no identity theorem for its coefficients.
+\newpage
+\hd{08\quad POSITIVITY}{A sufficient condition in any dimension}
+\claim{Proposition 12}
+Assume \eqref{V}. If $X$ has a de Rham exact K\"ahler form $\omega$,
+every compact subset has a neighborhood admitting a smooth strictly
+plurisubharmonic function. If in addition $X$ has a continuous
+plurisubharmonic exhaustion, it is Stein. This applies in particular
+to K\"ahler manifolds with such an exhaustion and $b_2=0$.
+\begin{proof}
+The case $n=1$ follows from the open Riemann surface theorem. Suppose
+$n\ge2$. Write $D=i\partial\bd$. If there were no function with
+$Dh>0$ on a given compact $K$, separate the subspace of restrictions
+of $Dh$, $h\in C^\infty(X,\R)$, from the open positive cone of continuous
+real $(1,1)$-forms on $K$. Hahn--Banach gives a positive nonzero current
+$T$ of bidegree $(n-1,n-1)$ supported on $K$, with $DT=0$.
+
+There is a compactly supported current $\alpha$ of type $(n,n-2)$ with
+$\bd\alpha=-\partial T$. Indeed $\partial T$ annihilates every smooth
+$\bd$-closed $(0,1)$-form, since such a form is $\bd f$ by $H^1(X,\OO)=0$.
+The map $\bd:A^{0,1}\to Z^{0,2}_{\bd}$ is a continuous surjection of
+Fr\'echet spaces by $H^2(X,\OO)=0$. The open mapping theorem gives a
+continuous functional on the latter space by factorization. Extend it by
+Hahn--Banach to $A^{0,2}$, with sign as needed.
+
+Then $S=T+\alpha+\bar\alpha$ is real and closed. By types, compact
+support, and exactness,
+\[
+ 0<\langle T,\omega\rangle=\langle S,\omega\rangle=0,
+\]
+a contradiction. Given a continuous plurisubharmonic exhaustion $\rho$,
+take the relatively compact domain $\{\rho<c\}$ for large $c$ (or its
+components). Add a smooth strictly plurisubharmonic function near the
+closure to $-\log(c-\rho)$. This gives a continuous strictly
+plurisubharmonic exhaustion there, hence a Stein open set by Richberg
+approximation and the Levi problem. Lemma 7 gives holomorphic separation
+on $X$ and \cite[Proposition 1]{vaj} gives Steinness.
+\end{proof}
+
+The completion $S$ also shows exactly which obstruction remains in the
+K\"ahler case. Its compact cohomology class must pair positively with
+every K\"ahler class. Vanishing of $H^1(X,\Om^1_X)$ gives a smooth
+$\bd$-primitive for $\omega$. It does not supply the real de Rham
+primitive used in this argument.
+\newpage
+\hd{09\quad PLURISUBHARMONIC BOUNDARIES}{A separate proof for weakly complete surfaces}
+\claim{Theorem 13}
+Let $X$ be a complex surface satisfying \eqref{V}. Suppose every compact
+subset of $X$ is contained in a relatively compact domain with smooth
+boundary admitting a smooth plurisubharmonic defining function on a collar
+of the boundary. Then $X$ is Stein.
+
+In particular the answer is affirmative on surfaces having a smooth
+plurisubharmonic exhaustion, by taking regular sublevels. Using the
+regularization theorem stated in Chen--Xiao \cite[Theorem 1.3]{cx},
+the conclusion extends to surfaces with an arbitrary plurisubharmonic
+exhaustion. Only this last extension uses that preprint.
+
+\sub{Step 1. The real hypersurface}
+Write $M=\partial D$ for the boundary of one such domain, with
+$D=\{\rho<0\}$ in a collar, $\dd\rho\ne0$ there. Set
+\[
+ \theta=\dd^c\rho|_{TM},\quad
+ \dd^c=i(\bd-\partial),\quad H=\ker\theta=TM\cap JTM .
+\]
+The complex tangent $H$ has real rank two. Let $W\subset M$ be the
+closed set where its Levi form vanishes. Semipositivity on the ambient
+complex tangent space implies that at $x\in W$ the complex tangent
+line of $M$ lies in the radical of $i\partial\bd\rho$. Consequently
+\begin{equation}\label{flat}
+  (\dd\theta)_x=0\quad\text{on all of }T_xM,\qquad x\in W .
+\end{equation}
+Indeed a skew form on a three-space vanishes if its kernel contains
+a two-plane. This is where plurisubharmonicity on a collar matters.
+
+No connected component $M_0$ lies entirely in $W$. Otherwise
+$\theta|_{M_0}$ would be closed, and integration of $\theta\wedge\eta$
+over $M_0$ would define a nonzero compactly supported positive closed
+$(1,1)$-current, with the sign fixed by orientation. Locally it is
+$\delta(\rho)\dd\rho\wedge\dd^c\rho$ up to sign. This contradicts Theorem 10.
+
+\sub{The remaining issue}
+It suffices to find a smooth real $h$ near $M$ whose Levi form is
+strictly positive on $H$ along $W$. We first show that failure would
+give a nonempty closed set $S\subset W$ invariant under the flows of
+all local sections of $H$. We then exclude such a set using \eqref{flat}.
+The argument uses only smooth real vector fields and compactness
+on $M$. For related results on foliated subsets of levels of
+plurisubharmonic exhaustions, see \cite[Lemma 3.4]{bm}.
+\newpage
+\hd{10\quad PROOF OF THEOREM 13}{From a failed perturbation to complex curves}
+\sub{Step 2. A supporting measure}
+Use a fixed Hermitian metric. For real $h\in C^\infty(M)$ extend it
+smoothly by a fixed collar projection and let $Lh$ be the trace of its
+Levi form on $H$. On $W$ the choice of extension does not matter, since
+the difference is a multiple of $\rho$ and the tangential Levi form of
+$\rho$ vanishes there.
+
+If $W$ is empty there is nothing to perturb. If no $Lh$ is strictly
+positive on $W$, separate the real linear subspace of restrictions
+$Lh|_W$ from the open positive cone in $C(W,\R)$. Hahn--Banach and
+the representation theorem give a nonzero positive measure $\mu$
+supported on $W$, with
+\[
+ \int Lh\,\dd\mu=0\qquad(h\in C^\infty(M,\R)).
+\]
+Put $S=\supp\mu$. If a smooth real $\psi$ has a local maximum on $S$
+at $x$, then $\dd\psi_x|_{H_x}=0$. Otherwise subtract a small positive
+multiple of squared coordinate distance to $x$, and subtract the
+maximum value. Now $\psi(x)=0$ is a strict maximum on $S$ locally,
+with the same differential. In a sufficiently small ball
+\[
+ L(e^{a\psi})=e^{a\psi}\big(aL\psi+a^2|\partial_H\psi|^2\big)
+\]
+in a consistent normalization, with $|\partial_H\psi|$ bounded away
+from zero. Multiply by a nonnegative cutoff supported in the ball and
+equal to one on a smaller ball. On the part of $S$ meeting the transition
+region, $\psi\le-\delta$ for some $\delta>0$. The error in the integral
+is $O((1+a^2)e^{-a\delta})$, whereas the smaller ball contains a set of
+positive $\mu$-measure with $\psi>-\delta/2$. For large $a$ this
+contradicts the integral identity.
+
+\sub{Step 3. Invariance and plaques}
+For a smooth horizontal field $V$, the flow preserves $S$ locally.
+In real coordinates take a point $z$ close to $S$ and a nearest point
+$y$ of $S$ in the chart. Applying the maximum assertion to
+$-\lvert z-\cdot\rvert^2$ gives $(z-y)\cdot V(y)=0$. Along the flow from
+$z$, the upper right derivative of squared distance to $S$ is at most
+$2(z-y)\cdot(V(z)-V(y))\le C|z-y|^2$. Work inside a smaller chart so
+nearest points are interior. Gronwall's inequality in both time
+directions proves invariance.
+
+For $V$ horizontal, $\mathcal L_V\theta=\iota_V\dd\theta$ vanishes on $S$.
+Thus the flow also preserves $H$ along $S$. Flow successively along two
+local fields spanning $H$, starting on a transverse arc. The inverse
+function theorem gives a smooth product chart in which $S$ is a union
+of whole plaques with a closed set of transverse parameters. These
+plaques are tangent to $H$, hence are complex curves.
+\newpage
+\hd{11\quad PROOF OF THEOREM 13}{Why a transverse gap is impossible}
+\sub{Step 4. A quantitative estimate}
+Suppose $S$ meets a connected component of $M$. It is a proper subset
+there by Step 1. Choose a smooth transverse vector field $N$ with
+$\theta(N)=1$, and denote its flow by $F_s$. At a relative boundary
+point of $S$ a product chart as in Step 3 can start on an $N$-orbit.
+Choosing an endpoint of a complementary interval gives a point $x\in S$
+and $b>0$ with $F_s x\notin S$ for $0<s<b$, after reversing both
+$\theta$ and $N$ if necessary.
+
+Let $\gamma$ be a piecewise smooth unit-speed path in the leaf from
+$x$. For $y\in S$ and a horizontal unit vector $v$, Taylor's formula
+and compactness give, uniformly for small $s$,
+\[
+ |(F_s^*\theta)_y(v)|\le C s^2 .
+\]
+The constant and linear terms vanish by horizontality and
+$\mathcal L_N\theta=\iota_N\dd\theta$ on $M$, using \eqref{flat}.
+The path $F_{s(t)}\gamma(t)$ is horizontal precisely when
+\[
+ s'=-(F_s^*\theta)_{\gamma(t)}(\dot\gamma(t)).
+\]
+Such a path cannot enter or leave $S$, by Step 3 applied to
+time-dependent horizontal fields. Hence every point $y$ reached in length
+$\ell$ has a transverse gap
+\[
+ F_s y\notin S\qquad\left(0<s<\frac{1}{b^{-1}+C\ell}\right).
+\]
+Indeed shrink $b$ to the Taylor range and solve the scalar equation
+backwards from any such $s$. Since $|(1/s)'|\le C$, it stays positive
+and below $b$ all the way back to $x$.
+
+\sub{Step 5. Packing in finite volume}
+The leaf through $x$ with its induced metric is complete. Finitely many
+smaller product boxes cover $S$ inside larger ones, with uniform metric
+bounds. A Cauchy tail in the leaf stays on one plaque of a larger box
+since leaving the box costs a uniform positive length. The same boxes
+give a uniform positive lower bound on the areas of small intrinsic
+balls of a fixed radius $r$.
+
+A compact leaf would be a compact complex curve. Otherwise take a
+unit-speed minimizing ray from $x$ by Hopf--Rinow. Intrinsic $r$-balls at
+times $3rj$, $j\ge1$, are disjoint and each admits a gap of length
+$c/(1+j)$ by Step 4, for a fixed small $c>0$. Flow each ball for this
+positive time interval. These maps are jointly injective, since a
+collision at unequal times would put a point of $S$ in a gap. Their
+volume Jacobians are bounded below by transversality and compactness.
+The swept volumes therefore have divergent sum in the compact
+three-manifold $M$. This contradiction proves that $h$ exists.
+\newpage
+\hd{12\quad PROOF AND CONSEQUENCES}{Stein neighborhoods and local estimates}
+\sub{Step 6. Finishing the surface theorem}
+Use the collar extension of $h$ from Step 2. For $\epsilon>0$ sufficiently
+small the nearby boundary $\{\rho+\epsilon h=0\}$ is smooth and strongly
+pseudoconvex. Near $W$, the Levi form of $h$ stays strictly positive on
+the nearby complex tangent lines and $\rho$ is plurisubharmonic.
+Away from a neighborhood of $W$, strict tangential positivity of $\rho$
+persists by compactness. The perturbation can be cut off in the collar
+away from the new zero set. Thus each compact contained in $D$ stays
+inside a relatively compact strongly pseudoconvex domain for sufficiently
+small $\epsilon$.
+
+By Grauert's theorem such a domain is a modification of a Stein space
+and it is Stein here since there are no compact complex curves.
+By Lemma 7 any two points of $X$ can now be separated by a global
+function. Indeed take $B$ to contain the two points, choose a Stein
+neighborhood of the resulting $L$, and approximate a separating
+function. Proposition 3 applied to a nonconstant function proves
+Theorem 13. \hfill$\square$
+
+\sub{A useful area inequality}
+In fact \eqref{V} has an additional implication for a K\"ahler $X$ of
+any dimension. For a K\"ahler form $\omega$ choose a smooth $(1,0)$-form
+$\beta$ with $\bd\beta=\omega$. For any holomorphic map $f$ from a compact
+bordered Riemann surface $\Sigma$, smooth up to the boundary, with
+boundary image in $K\Subset X$, Stokes gives
+\[
+ \int_\Sigma f^*\omega=\int_{\partial\Sigma}f^*\beta
+ \ \le C_K\,\operatorname{length}_\omega(f|_{\partial\Sigma}).
+\]
+The missing term $\partial\beta$ has type $(2,0)$ and restricts to zero
+on the source. The constant depends only on the values of $\beta$ on $K$.
+
+In particular every entire curve $f:\C\to X$ with relatively compact
+image is constant. To see this write $A(r)$ for the area of its radius
+$r$ disk with multiplicities and $\ell(r)$ for boundary length.
+Cauchy--Schwarz in polar coordinates and conformality give
+$\ell(r)^2\le2\pi r A'(r)$. If $A(r_0)>0$ then
+\[
+ \frac1{A(r_0)}\ \ge\
+ \int_{r_0}^{R}\frac{A'(r)}{A(r)^2}\,\dd r
+ \ \ge\ \frac1{2\pi C_K^2}\log\frac R{r_0}.
+\]
+This is impossible as $R\to\infty$.
+
+This observation still leaves open the behavior of disks whose
+boundaries remain in a compact set with unbounded lengths. Proposition 11
+supplies a different kind of control in dimension two.
+\newpage
+\hd{13\quad THE LONGER ARGUMENT}{What would remove the exhaustion requirement}
+Here is the structure of the proposed proof in the
+\href{surface-criterion.pdf}{companion manuscript}. All references to
+appendices on this page refer to that manuscript.
+
+\sub{From disks to a complete metric}
+By Proposition 11 any family of disks with boundaries in a fixed compact
+has relatively compact union on a surface. Appendix A adapts a construction
+with analytic disks to arbitrary target manifolds. For $G\Subset X$
+connected it gives a locally Stein Riemann domain $p:Y\to X$ with a
+section over $G$, and $p(Y)$ lies in that compact union's closure.
+Local Steinness supplies plurisubharmonic functions measuring the radii
+of the sheets in coordinate balls.
+
+A first use of the intersection inequality below and separation of cones
+gives a K\"ahler metric near $\overline{p(Y)}$. Its pullback can be made
+complete with the aid of the radius functions. The resulting volume
+must be infinite, by pushing forward the integration current of $Y$.
+
+\sub{Two inequalities in opposite directions}
+Suppose $T$ is a compactly supported positive $(1,1)$-current with
+$i\partial\bd T=0$. Complete it to a closed $S=T+\alpha+\bar\alpha$
+as in Proposition 12. Appendix B uses smoothing, density estimates
+and the absence of compact curves to obtain $\alpha\in L^2$ and
+\[
+ Q(S):=\int_X [S]_c^2\ \ge\ 2\|\alpha\|_2^2 .
+\]
+Choose $G$ to contain the supports. On $Y$ the $L^2$ Hodge decomposition
+bounds $Q(S)$ above by twice the squared norm of the orthogonal projection
+of $\alpha$ onto holomorphic two-forms. Equality forces $\alpha$ to be
+holomorphic, hence zero by compact support. Theorem 10 then gives $T=0$.
+
+Separation of cones now provides strictly plurisubharmonic functions
+near arbitrary compacta. The complete domain and $L^2$ estimates give
+separation on $G$. Lemma 7 and Proposition 3 finish the argument.
+Appendix C treats resolutions of normal surfaces and uses the negative
+intersection form of the exceptional curves.
+
+\sub{What is missing}
+For $n>2$ the disk bound on page 7 is unavailable. Also a current of
+bidimension $(1,1)$ is no longer of middle degree. The two intersection
+inequalities do not extend formally. In particular I cannot rule out
+a threefold satisfying \eqref{V} with only constant holomorphic functions.
+\newpage
+\hd{14\quad CONTEXT}{Two tests for proposed counterexamples}
+\sub{Algebraic versus analytic vanishing}
+Mohan Kumar's classification \cite[Theorem 1.1]{kumar} concerns algebraic
+sheaf cohomology on smooth algebraic surfaces. In particular, take an
+elliptic curve $E$ and a nonsplit extension of $\OO_E$ by $\OO_E$.
+The complement of the distinguished section in its projectivization
+is an affine-line torsor with additive transition functions. Algebraically
+this is a nonaffine example. Analytically it is Stein.
+
+Indeed write $E=\C/(\Z+\tau\Z)$ with $\Im\tau>0$. An additive torsor
+of nonzero class is modeled by translations on $\C^2$ generated by
+$(1,0)$ and $(\tau,1)$. To see that this model is nonsplit, an entire
+section upstairs would give $g(z+1)=g(z)$ and $g(z+\tau)=g(z)+1$.
+Its derivative would be elliptic and entire, hence constant, which is
+impossible. Since $H^1(E,\OO_E)$ is one dimensional, rescaling the fiber
+gives every nonzero class. The two generators are complex linearly
+independent, so a complex linear change of coordinates identifies the
+quotient with $(\C^*)^2$. See also \cite[\S5.2]{kp}.
+
+\sub{Compact cycles}
+On any K\"ahler $X$ satisfying \eqref{V}, there are no positive-dimensional
+compact analytic subvarieties. For one of dimension $k$, integrate the
+$k$-th power of a K\"ahler form over a resolution. Its integral is strictly
+positive, but the form is $\bd$-exact by \eqref{V}, which gives zero by
+Stokes. This reasoning needs a suitable global closed form. The surface
+argument on page 3 avoids that requirement.
+
+\sub{References and scope}
+\begingroup\small
+\renewcommand{\refname}{\vspace{-2.4em}}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{berg} G. Berg, \href{https://real-j.mtak.hu/5462/1/StudScientMath_20.pdf\#page=199}{Steinness and the vanishing of cohomology},
+Studia Sci. Math. Hungar. \textbf{20} (1985), 193--195.
+\bibitem{siu} Y.-T. Siu, \href{https://people.math.harvard.edu/~siu/siu_reprints/siu_n_dimensional_sheaf_cohomology_tams1969.pdf}{Analytic sheaf cohomology groups of dimension $n$ of $n$-dimensional complex spaces},
+Trans. Amer. Math. Soc. \textbf{143} (1969), 77--94.
+\bibitem{vaj} V. V\^aj\^aitu, \href{https://cmjpapers.math.cas.cz/full/60/3/cmj60_3_5.pdf}{A cohomological Steinness criterion for holomorphically spreadable complex spaces}, Czechoslovak Math. J. \textbf{60} (2010), 655--667.
+\bibitem{zhang} J. Zhang, \href{https://arxiv.org/abs/math/0312239}{Threefolds with vanishing Hodge cohomology}, introduction. See the
+\href{https://imsarchives.nus.edu.sg/oldwww/Programs/011walgeb/files/jing_ab.pdf}{2011 lecture abstract} for the explicit question.
+See also T. Peternell, \href{https://doi.org/10.1007/978-3-322-86856-5_35}{Hodge-Kohomologie und Steinsche Mannigfaltigkeiten} (1991).
+\bibitem{kumar} N. Mohan Kumar, \href{https://arxiv.org/abs/alg-geom/9206003}{Affine like surfaces}, Theorem 1.1.
+\bibitem{kp} S. Kosarew and T. Peternell, \href{https://www.numdam.org/item/CM_1990__74_3_299_0/}{Formal cohomology, analytic cohomology and non-algebraic manifolds}, Compositio Math. \textbf{74} (1990).
+\bibitem{bm} F. Bianchi and S. Mongodi, \href{https://arxiv.org/abs/2102.05328}{On minimal kernels and Levi currents on weakly complete complex manifolds}, Lemma 3.4.
+\bibitem{cx} Z. Chen and B. Xiao, \href{https://arxiv.org/abs/2612.09791}{Regularity of plurisubharmonic exhaustions and related problems}, preprint (2026), Theorem 1.3.
+\bibitem{mo} \href{https://mathoverflow.net/questions/198886/vanishing-of-dolbeault-cohomologies-and-steinness}{Vanishing of Dolbeault cohomologies and Steinness}, MathOverflow (2015).
+See D. Chakrabarti's clarification of the intended ambient hypothesis.
+\end{thebibliography}
+\endgroup
+\end{document}

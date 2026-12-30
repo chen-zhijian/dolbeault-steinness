@@ -1,0 +1,1257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=28mm,bottom=27mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{17374F}
+\definecolor{teal}{HTML}{006963}
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Growth of sections and the Dolbeault problem},pdfauthor={Research notes}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\small\sffamily\color{teal}Complex analysis\hfill
+\color{ink}Growth of sections}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{ink}Working proof\hfill\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.055}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\hd}[2]{\par\noindent{\color{teal}\sffamily\bfseries\small #1}\par
+{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\sub}[1]{\par\medskip{\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\claim}[1]{\par{\bfseries\color{teal}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\begin{document}
+
+\hd{01\quad MAIN RESULTS}{Growth of sections and the Dolbeault problem}
+Let $X$ be a connected complex manifold of positive dimension $n$. The
+question asks whether
+\begin{equation}\label{V}\tag{V}
+ H^q(X,\Om_X^p)=0\qquad(p\ge0,\ q>0)
+\end{equation}
+forces Steinness. This paper gives proposed affirmative answers in two
+settings. Both use only the following part of \eqref{V}.
+\begin{equation}\label{weak}\tag{H}
+ H^q(X,\OO_X)=0\quad(q>0),\qquad H^1(X,\Om_X^1)=0 .
+\end{equation}
+
+\claim{Theorem 1}
+Assume \eqref{weak}. Suppose $X$ admits a plurisubharmonic exhaustion
+and every compact subset has a K\"ahler neighborhood. Then $X$ is Stein.
+
+In particular this applies to a K\"ahler manifold with a continuous
+plurisubharmonic exhaustion. The proof for that case occupies
+pages 2--8. Pages 9--13 treat a possibly discontinuous exhaustion.
+A plurisubharmonic function is abbreviated psh. An exhaustion here has
+relatively compact strict sublevel sets. No derivatives are presumed.
+
+\claim{Theorem 2}
+Suppose $f:X\to\mathbb P^1$ is holomorphic, and the inverse images of
+two affine coordinate charts covering the line are Stein. Then
+$H^1(X,\OO_X)=H^1(X,\Om_X^1)=0$ implies that $X$ is Stein.
+
+This includes holomorphic fiber bundles over the line if they
+trivialize with Stein fiber on these two charts. The proof on
+pages 14--19 uses a psh function constructed on a closed analytic
+subspace. It does not assume a psh exhaustion of $X$.
+
+\sub{The mechanism}
+On a $d$-dimensional component where global functions are constant,
+a space of sections with controlled growth must have dimension at
+most $O(m^{d-1})$. This uses division by a single fixed section and
+an open mapping argument. A local psh comparison, together with
+$L^2$ estimates, gives dimension at least $c m^d$. The upper
+bound works on nonreduced spaces, which matters even though $X$
+is smooth.
+
+Pages 21--28 extend the argument to Stein divisors and to certain
+complex submanifolds of projective space. See Theorem 6 and Corollary 7.
+
+These are working proofs for checking. Neither theorem gives
+the geometric hypotheses from \eqref{V} in general. The
+\href{dolbeault-and-steinness.pdf}{overview} discusses other cases.
+\newpage
+
+\hd{02\quad AN UPPER BOUND}{Choosing a compact before choosing the bundle}
+Let $Y$ be a complex space of pure dimension $d\ge1$. Let $A$ be an
+irreducible component of $Y_{\red}$. Assume
+\begin{equation}\label{cc}
+             H^1(Y,\OO_Y)=0,\qquad \OO(Y)|_A=\C.
+\end{equation}
+Fix a small closed coordinate ball $B\subset A_{\reg}$ with interior
+relative to $A$, contained in a Stein chart of $Y$. We will use the
+usual Fr\'echet topologies of sections of coherent analytic sheaves.
+They are given locally by quotients of spaces of tuples of holomorphic
+functions in local presentations and globally by restriction to such
+open sets. In particular sheaf morphisms and restrictions are continuous.
+All Stein spaces in this argument may have nilpotents.
+
+\claim{Lemma 3}
+There is a finite list of relatively compact Stein open sets $U_i\subset Y$,
+one containing $B$, with the property below. On a neighborhood $W$ of
+$\bigcup_i\overline U_i$ let $\FF$ be coherent, with restriction to $A$
+a line bundle near $B$. Suppose $\sigma\in\Gamma(W,\FF)$ gives
+\[
+       0\to\OO_W\xrightarrow{\ \sigma\ }\FF\to Q\to0,
+       \qquad \dim\supp Q\le d-1 ,
+\]
+and $\sigma|_B$ is nonzero somewhere. There cannot exist, for
+arbitrarily large integers $m$, linear maps
+$P_m:\C^{N_m}\to\Gamma(W,\FF)$ with $N_m/m^{d-1}\to\infty$ and
+\begin{align}
+ \sup_B |P_m(a)|&\ge e^{-C m}\|a\|_\infty, \label{lower}\\
+ p(P_m(a))&\le e^{C_p m}\|a\|_\infty
+          \quad\text{for each continuous seminorm }p . \label{upper}
+\end{align}
+Use any fixed continuous metric for the restriction to $B$.
+The constants, including $C_p$ for a fixed $p$, are independent of $m$.
+
+\sub{First step of the proof}
+Take a countable cover by relatively compact Stein opens including
+$U_0$ containing $B$. All nonempty finite intersections are Stein via
+the closed diagonal. Let $\delta$ be the first \v Cech differential.
+By \eqref{cc}, the map $\delta:C^0\to Z^1$ onto the closed subspace of
+cocycles is open. Consequently there is a finite collection of
+seminorms on pairwise intersections controlling the error of
+approximation on $B$ by one constant, as made precise next.
+\newpage
+
+\hd{03\quad DIVISION}{How to measure the error on a divisor}
+For any $0$-cochain $(h_i)$, by openness and scaling,
+\begin{equation}\label{diff}
+ \inf_{c\in\C}\sup_B|h_0-c|
+ \le C_0\,\max_{i,j}p_{ij}(h_i-h_j).
+\end{equation}
+In fact solve for the same differences with a small zeroth entry on $B$
+and subtract to obtain a global function. The right hand side uses
+only finitely many pairs. Keep precisely their charts and $U_0$ for
+Lemma 3. Arbitrary entries on these charts can be used in \eqref{diff}
+by extending the cochain by zero on the others.
+
+Now fix $W,\FF,\sigma$ as in that lemma. For $s\in\Gamma(W,\FF)$
+denote its image in $Q$ by $\bar s$. We claim that, for suitable
+continuous seminorms $q_i$ on $\Gamma(U_i,Q)$,
+\begin{equation}\label{quot}
+    \inf_{c\in\C}\sup_B|s-c\sigma|
+         \ \le\ C_1\max_i q_i(\bar s|_{U_i}).
+\end{equation}
+On an overlap, division by $\sigma$ is continuous on its image. Indeed,
+multiplication is an injection of Fr\'echet spaces with image the closed
+kernel of the quotient map. Hence, writing
+$s|_{U_i}=\sigma h_i+r_i$, we have
+\[
+ p_{ij}(h_i-h_j)\le p'_{ij}(r_j-r_i)
+\]
+for suitable seminorms on the overlaps. In particular the right side
+is bounded by a finite sum of chart seminorms of the $r_i$.
+Include $\sup_B|r_0|$ in the latter. The surjections
+$\Gamma(U_i,\FF)\to\Gamma(U_i,Q)$ (Cartan B) are open. Thus
+one may choose lifts $r_i$ of $\bar s$ with the required seminorms
+bounded by a constant times $q_i(\bar s)$ plus arbitrarily small
+errors. The $h_i$ then exist by exactness. Apply \eqref{diff} and let
+the errors decrease to zero. This proves \eqref{quot}.
+
+\sub{A single scalar condition}
+Pick $x_0\in B$ with $\sigma(x_0)\ne0$. When $s(x_0)=0$, the left side
+of \eqref{quot} controls $\sup_B|s|$ up to a constant, by first estimating
+$|c|$ at $x_0$. This condition costs at most one linear equation on $a$.
+The remaining task is to make the right side exponentially small with
+only $O(m^{d-1})$ more equations.
+\newpage
+
+\hd{04\quad COUNTING}{Jets on a space of smaller dimension}
+\textit{Conclusion of the proof of Lemma 3.}
+Near every point of the support, give $\supp Q$ its analytic structure
+defined by the annihilator of $Q$. By local finite projection we can
+work on an open piece $T$ finite over a polydisk $D\subset\C^k$,
+$k\le d-1$. Use a small representative and shrink $D$ as necessary.
+The finite direct image of $Q$ is coherent, generated there by a fixed
+finite list of sections. Thus there is a continuous open surjection
+\[
+               \OO(D)^l\longrightarrow\Gamma(T,Q)
+\]
+by Cartan B. The topological identification under finite projection
+also follows from continuity of the map given by the generators and
+the Fr\'echet open mapping theorem.
+
+Smaller concentric polydisks $D'\Subset D$ and the corresponding
+inverse images $T'$ cover the support locally in each $U_i$. By the
+local definition of the topology, finitely many such pieces and
+seminorms on $\Gamma(T',Q)$ suffice to bound the $q_i$. Each of these
+seminorms on the image of a tuple is bounded by a constant times the
+supremum of the tuple on $D'$. Insert $D'\Subset D''\Subset D$.
+
+For each standard basis vector $e_j$, lift the image of $P_m(e_j)$
+on $T$ to a tuple bounded by $e^{C_2 m}$ on $D''$. This is possible
+by openness and \eqref{upper}. These choices for the basis are made
+separately and then extended linearly. We may first restrict to
+$N_m\le m^{d}+1$ by using only the first coordinates. The resulting
+factor $N_m$ in the bound for unit vectors is absorbed in the
+exponent. All constants are uniform over the finitely many pieces.
+
+Require all Taylor coefficients of these tuples of degrees below
+$J=\lceil D_0 m\rceil$ at the centers to vanish. For $k=0$ require
+the tuples to be zero. The cost is $O_{D_0}(m^{d-1})$ equations, and
+Cauchy's estimate bounds the resulting tuples on $D'$ by
+$C_3 e^{C_4m}\tau^J$ for fixed $0<\tau<1$. Choose $D_0$ large
+enough to beat the exponent in \eqref{lower}. For large $m$ there is
+a unit vector satisfying all equations, including the one on page 3.
+Now \eqref{quot} contradicts \eqref{lower}. \hfill$\square$
+
+The order of choices is important. The charts were fixed using
+only $Y,A,B$ before any metric or line bundle was selected.
+\newpage
+
+\hd{05\quad REDUCTION}{Finding the component and a positive bundle}
+Assume \eqref{weak} and suppose $X$ is not Stein. Choose a finite tuple
+$F$ of global holomorphic functions of $X$ separating every pair
+separated by any global function. For completeness, on $X\times X$
+use successively functions $g(x)-g(y)$ that are not identically zero
+on any component of the preceding zero set where some such difference
+does not vanish identically. This is possible by Baire since the
+components are countable. Each surviving component where a pair
+is still separated drops in dimension. After $2n+1$ steps there
+are none. By \cite[Theorem 1]{vaj} some level of $F$ has a
+positive-dimensional component, since discrete fibers are Stein.
+Subtract a constant and choose a component $A$ of maximum dimension
+$d\ge1$ in $F^{-1}(0)$. Take it reduced.
+
+Choose $n-d$ linear combinations of the entries of $F$ cutting out
+a pure $d$-dimensional complete intersection $Y$ containing $A$ as
+a component. Indeed before the last cut every component has dimension
+$>d$, so one can avoid identical vanishing on each. At each step the
+space is Cohen--Macaulay, hence the chosen equation is a nonzerodivisor.
+Allow the empty sequence if $d=n$. The Koszul resolution and
+\eqref{weak} give
+\[
+              H^1(Y,\OO_Y)=0,\qquad
+              \OO(X)\twoheadrightarrow\OO(Y).
+\]
+Thus \eqref{cc} holds. We never assume $Y$ reduced along $A$.
+
+\sub{K\"ahler neighborhoods and rational periods}
+Under the K\"ahler hypothesis of Theorem 1 every compact $K$ has a
+neighborhood with a positive holomorphic line bundle. In fact there is
+a global smooth real closed $(1,1)$-form positive near $K$ and with
+rational periods after division by $2\pi$ on a smooth relatively
+compact neighborhood of $K$ of finite topological type.
+
+To see this, use openness of $\bd$ from smooth $(0,1)$-forms onto
+closed $(0,2)$-forms by \eqref{weak}. To correct a closed real two-form
+$\eta$ by $\eta-\dd(b+\bar b)$ with $\bd b=\eta^{0,2}$ and $b$ small
+in $C^1(K)$, it suffices to have $\eta^{0,2}$ sufficiently small
+in a fixed finite order on a fixed larger compact. Use the seminorm
+estimate from openness with arbitrary positive slack, so the required
+error on $K$ can be chosen after fixing that larger compact.
+\newpage
+
+\hd{06\quad MONGE--AMP\`ERE MASS}{Why some local comparison must fail}
+Place the larger compact inside a smooth relatively compact open set
+$G$ of finite topological type. The kernel of
+$H_2(G,\R)\to H_2(X,\R)$ is already killed in a larger relatively
+compact open set, by taking bounding chains for a finite basis. Take a
+K\"ahler form on a neighborhood of its closure. Thus its class on $G$
+is the restriction of a real class on $X$, by the universal coefficient
+theorem. Represent it by a global closed form agreeing with the K\"ahler
+form near the larger compact, using a cutoff of a de Rham primitive
+of their difference on $G$. The image in $H^2(G,\R)$ is a rational
+subspace, the annihilator of the above kernel. Small real linear
+combinations of fixed global closed forms therefore make the periods
+on $G$ rational multiples of $2\pi$ while keeping all errors as small
+as desired. Perform the correction on page 5. Multiplying by a common
+denominator on $G$ gives the curvature of a Hermitian holomorphic
+line bundle there. Indeed take a unitary connection with the prescribed
+curvature divided by $i$ and use its integrable $(0,1)$-part.
+
+No nonzero compactly supported positive closed current of pure type
+and positive bidimension $p$ exists on $X$. The global form $\omega$
+just constructed for the support is $\bd\gamma$ by \eqref{weak},
+so the strictly positive pairing with
+$\omega^p=\bd(\gamma\wedge\omega^{p-1})$ would be zero.
+
+\claim{Lemma 4}
+On a proper resolution $\pi:\widetilde A\to A$ which is an isomorphism
+over $A_{\reg}$ let $u$ be a locally bounded psh exhaustion, bounded
+below. Put $D=i\partial\bd$ and $v=\chi(u)$ with $\chi'>0,\chi''>0$
+smooth and $\chi$ unbounded above. Then $(Dv)^d$ has positive mass
+on the inverse image of $A_{\reg}$.
+\begin{proof}
+Let $j$ be largest with $(Dv)^j\ne0$, allowing $j=0$. Use the
+Bedford--Taylor products, which put no trace mass on proper analytic
+subsets. If $j<d$, then for every smooth cutoff $a$ in the real
+variable,
+\[
+                      a(v)(Dv)^j \quad\text{is closed}.
+\]
+Indeed approximate $u$ locally by decreasing smooth psh functions,
+writing $v_l=\chi(u_l)$. On smaller charts
+$i\partial v_l\wedge\bd v_l\le C Dv_l$, since the values stay in a
+bounded interval.
+\newpage
+
+\hd{07\quad A CONTINUOUS EXHAUSTION}{Strict positivity at one point of the component}
+\textit{Conclusion of Lemma 4.}
+Cauchy--Schwarz for positive forms bounds the derivative of
+$a(v_l)(Dv_l)^j$ against any fixed test form by a constant times the
+square root of the product of the local masses of $(Dv_l)^j$ and
+$(Dv_l)^{j+1}$. The latter mass tends to zero on compacta. The
+weighted products converge by the decreasing convergence theorem of
+Bedford--Taylor, using polynomial approximation of $a$ on the relevant
+interval. After translating the interval to positive values, powers
+of $v_l$ are again decreasing psh functions.
+Choose $a\ge0$ of compact support equal to one on a sufficiently large
+interval. The resulting current has compact support by exhaustion and
+pushes forward to a nonzero positive closed current on $X$, contrary
+to page 6.
+\end{proof}
+
+For Theorem 1 take $u$ to be the pullback of the maximum of zero and
+the specified exhaustion $\rho$, and put $v=e^u$. Use the same letters
+for the functions downstairs. On the smooth part of $A$, away from
+other components of $F^{-1}(0)$, there is a small coordinate ball $P$
+where $v|_A$ is not maximal. Indeed the measure from Lemma 4 ignores
+proper analytic subsets and maximality is equivalent to zero
+Monge--Amp\`ere measure \cite[Theorem 6.6]{bt}. Thus there is a psh
+function $w$ on $P$, a point $x\in P$ and $\delta>0$ such that
+\begin{equation}\label{bump}
+ w(x)>v(x)+4\delta,\qquad w\le v-4\delta
+                    \quad\text{off a compact subset of }P .
+\end{equation}
+Use the comparison definition of maximality, shifting the competitor
+down and taking its maximum with $v-5\delta$. Work inside a slightly
+smaller ball containing that compact set. Then $w$ is bounded.
+
+First let $\rho$ be continuous. Convolve $w$ on the smaller ball and
+add a sufficiently small positive multiple of squared coordinate norm
+to retain both strict gaps with $2\delta$ in place of $4\delta$. Use
+ambient coordinates $(z,t)$ with $A=\{t=0\}$, on a product over this
+ball. Add a small $|t|^2$ term to the smoothed competitor. On the
+tangential boundary it lies below $v$ for small normal radius by
+continuity. On the normal boundary it lies below $v+C|F|^2$ for
+large $C$, since there are no other zeros. Take the maximum with
+$v+C|F|^2$ inside and use the latter outside. This gives a global
+continuous psh exhaustion $\Phi$ smooth and strictly psh near $x$.
+If $d=n$ omit the normal boundary.
+\newpage
+
+\hd{08\quad THE LOWER BOUND}{Interpolation in the tangential variables}
+Choose a closed ball $B$ about $x$ in $A$ small enough for Lemma 3.
+Fix the resulting finite chart list. Take a relatively compact
+sublevel $U$ of $\Phi$ containing all their closures, $B$, and a small
+ambient ball at $x$. Choose a positive bundle $L$ near $\overline U$
+by pages 5--6, with curvature $\omega>0$. The domain $U$ has a complete
+K\"ahler metric. For example, for a continuous psh exhaustion $h$ of
+$U$ (use $-\log(c-\Phi)$), smooth it within one with $Df\ge-2\omega$
+by Richberg's method using local potentials of $\omega$. Shift so
+$f\ge2$. Then $3\omega+D(f-\log f)$ dominates
+$\omega+i\partial\log f\wedge\bd\log f$, hence is complete.
+
+For a large \emph{fixed} $l$ put $E=K_X\otimes L^l$. A section $\sigma$
+of $E$ on $U$ can be chosen nonvanishing at $x$ and at finitely many
+points meeting all local components of $Y$ near the chart closures.
+Use finitely many small representatives with finitely many branches
+covering these closures, and one point per branch. Such interpolation
+follows by cutting off local sections and solving for the errors with
+logarithmic poles of coefficient $n$ on $\log|\zeta|^2$ at the points.
+Large $l\omega$ absorbs the bounded negative curvature on the cutoff
+annuli. Thus $\sigma$ is a nonzerodivisor on $Y$ near the required
+compact by the Cohen--Macaulay property.
+
+Now use the same procedure at $x$ with weights
+\[
+ m C\Phi+(m+n)\eta(\zeta)\log|\zeta|^2,\qquad \zeta=(z,t),
+\]
+where $\eta$ is a cutoff equal to one near zero and supported in the
+strict region. Choose $C$ large independently of $m\ge1$. Prescribe
+each monomial $z^\alpha$ of degree at most $m$ in a frame, by cutting
+it off and solving for the error. The complete K\"ahler $L^2$ estimate
+\cite[Ch.~VIII]{dem} gives corrections of weighted norm at most
+$e^{C' m}$, since the data live on a fixed annulus. Smooth the log by
+$\log(|\zeta|^2+\epsilon)$ and the continuous weight within one with
+curvature loss $<l\omega/2$ by Richberg, then pass to a weak limit.
+The pole forces the corrections to vanish to order $m+1$. Local
+unweighted bounds on compacta are exponential, as are the sup norms
+by the mean value estimate. Taking linear combinations, Cauchy's
+estimate on $B$ gives \eqref{lower} from the prescribed tangential
+jets. Restriction to $Y$ gives \eqref{upper} by continuity. Since
+$N_m=\binom{m+d}{d}$, Lemma 3 proves the continuous case.
+\newpage
+
+\hd{09\quad DISCONTINUOUS EXHAUSTIONS}{Two local estimates for plurisubharmonic functions}
+Keep the setup of pages 5--7, with $v=\exp(\max(\rho,0))$ a locally
+bounded psh exhaustion. We will again work on a relatively compact
+sublevel $U=\{v<c\}$ containing prescribed compact sets.
+
+\sub{Completeness}
+On a coordinate ball the intersection with $U$ is pseudoconvex.
+Indeed every closed disk in the coordinate ball with boundary in $U$
+is contained in $U$, by the submean maximum principle. Equivalently,
+one can test on Hartogs figures. Oka's lemma gives plurisubharmonicity
+of minus the log distance to the local boundary. Use finitely many
+nested coordinate balls $W_i\Subset U_i'\Subset V_i$ with the $W_i$
+covering $\overline U$, taking the distances in $U\cap V_i$.
+On overlaps of the intermediate balls the functions differ by bounded
+amounts, by comparability of distances. Add smooth functions zero
+on $W_i$ and sufficiently negative near the intermediate boundaries.
+The maximum on $U$ then gives a continuous exhaustion with
+$D$ bounded below by $-C\omega$, for $\omega$ K\"ahler near
+$\overline U$. Apply the smoothing and completeness argument of page 8
+with enlarged constants.
+
+\claim{Regularization estimate}
+On $U$ we have smooth functions $v_m$, for integers $m\ge1$, with
+\begin{align}
+ D v_m &\ge -(C/m)\omega,\qquad v-C/m\le v_m\le C,\label{reg1}\\
+ |\dd v_m|_\omega &\le e^{C m},\qquad
+ \limsup_{m\to\infty,\ y\to x}v_m(y)\le v(x)
+                     \quad(x\in U).\label{reg2}
+\end{align}
+Here $v$ is defined on a neighborhood of $\overline U$. For clarity,
+on each larger coordinate ball take
+\[
+ K_{i,m}(y)=\sup\{|h(y)|^2:\ h\in\OO(V_i),\
+                    \int_{V_i}|h|^2e^{-2mv}\le1\}.
+\]
+The volume in this formula is Euclidean. By point extension
+\cite{ot}, $K_{i,m}(y)\ge c_0e^{2m v(y)}$ on smaller balls. The
+submean estimate on small fixed balls gives the corresponding limsup
+bound for $(2m)^{-1}\log K_{i,m}$ by upper semicontinuity.
+These are the local Bergman approximants of Demailly.
+\newpage
+
+\hd{10\quad WEIGHTS}{Local comparison and the transverse integral}
+On overlaps of intermediate balls the kernels are comparable by
+constants independent of $m$. Indeed cut off an arbitrary unit
+function in the first ball by a bump around the evaluation point
+$y$ supported in the overlap, with fixed small radius. Solve for
+the error on the second ball with weight
+\[
+                    2mv+n\log|\zeta-y|^2+|\zeta|^2 .
+\]
+The classical H\"ormander estimate gives a correction vanishing at $y$
+with bounded $L^2(e^{-2mv})$ norm, since the error lives on a fixed
+annulus. Coordinate changes are uniformly controlled. Interchange the
+two balls. Thus the logs differ by $O(1)$. Use the patching on page 9
+on the \emph{unscaled} logs, with a regularized maximum of fixed
+width before dividing by $2m$. This proves \eqref{reg1} and the
+limsup assertion. The kernels are smooth sums of squares in an
+orthonormal basis. On the smaller balls evaluation and its first
+derivatives have operator norms at most $e^{C m}$ by Cauchy's
+inequality and boundedness of $v$. This gives the gradient estimate,
+using the lower bound and the convex regularized maximum.
+
+\sub{Concentration at a multiple level}
+If $d<n$, near a general smooth point of $A$ take product coordinates
+$(z,t)$ with $A=\{t=0\}$ the underlying zero set of $F$. For some
+$\lambda>0$ and any fixed $M>\lambda$, use
+\begin{equation}\label{kappa}
+         k_r=\frac{r^{2(M-\lambda)}}{(|F|^2+r^2)^M},
+         \qquad 0<r<1/2 .
+\end{equation}
+On suitable products $P\times T$ about such points one has
+\begin{equation}\label{ku}
+ \int_{P\times T} b(z) k_r\,\dd V
+       \le C(1+|\log r|)^n\int_P b(z)\,\dd V_z
+\end{equation}
+for every nonnegative measurable $b$. On a smaller product about
+a point of this open set, holomorphic $g$ satisfies
+\begin{equation}\label{kl}
+  \int_{B}|g(z,0)|^2\,\dd V_z
+         \ \le\ C\int_{B\times T'} |g|^2 k_r\,\dd V
+\end{equation}
+for all sufficiently small $r$, with $B$ a small ball and $T'$ any
+fixed sufficiently small normal ball. The exceptional points excluded
+can be taken in a proper analytic subset locally.
+\newpage
+
+\hd{11\quad A RESOLUTION ESTIMATE}{Why the same exponent works on both sides}
+Principalize the ideal of $F$ by a log resolution $\mu$, an isomorphism
+off the zero set. Use a relatively compact local representative.
+Discard from the base $A$ the proper images of nondominating
+divisors and their intersections, and the critical values of the maps
+to $A$ from all dominating intersections, including the individual
+divisors. The images to be discarded are locally finite and analytic
+by properness, and proper subsets by generic smoothness. Thus near
+each point of the inverse image of a remaining base point, coordinates
+can be chosen to include the pullbacks of $z$ and the local equations
+$y_i$ of the divisors passing through that point. This uses
+submersivity along their intersection. In these coordinates
+\[
+      |F\circ\mu|\asymp\prod_i |y_i|^{a_i},\qquad
+      |\operatorname{Jac}\mu|^2\asymp\prod_i |y_i|^{2b_i},
+      \qquad a_i>0,\quad b_i\ge0 .
+\]
+Use finitely many smaller charts and shrink the base product by
+properness. Take $\lambda=\min_i(b_i+1)/a_i$ over the divisors there.
+For $\epsilon=1/|\log r|<\lambda$ one has
+\[
+          k_r\le r^{-2\epsilon}|F|^{-2(\lambda-\epsilon)}.
+\]
+After the change of variables each integral in a divisor coordinate
+is $O(1/\epsilon)$, since the exponent on $|y_i|$ is at least
+$-2+2a_i\epsilon$. The remaining integrations give \eqref{ku}.
+Enlarge the constant for $r$ away from zero.
+
+For \eqref{kl} use a chart meeting just one divisor attaining the
+minimum, over the point in question. Such a chart exists after the
+discard above, since the intersections in that divisor are proper
+in the fibers wherever they meet them. In a product over $B$ use a
+fixed small polydisk of the remaining parameters, and in the
+divisor coordinate integrate over
+\[
+                 r^{1/a_i}<|y_i|<2r^{1/a_i}.
+\]
+The image lies in $B\times T'$ for small $r$. The kernel has size
+comparable to $r^{-2\lambda}$. The Jacobian factor and area give
+$r^{2(b_i+1)/a_i}$, exactly canceling this power. The angular
+average of $|g\circ\mu|^2$ is at least $|g(z,0)|^2$ by submean.
+This proves \eqref{kl}. When $d=n$ we use $k_r=1$ throughout
+and omit the normal variables.
+\newpage
+
+\hd{12\quad THE TEST SECTIONS}{A comparison on the component alone}
+Choose $P,x,w,\delta$ as on page 7 inside the good region of
+pages 10--11. This is possible by the zero trace mass property.
+Center $z$ at $x$. Use a product cutoff $\eta$ supported in
+$P\times T$, equal to one near $(0,0)$, whose tangential derivative
+is supported where $w(z)\le v(z,0)-4\delta$. Take $B$ and $T'$
+as in \eqref{kl} inside the region where $\eta=1$, so small that
+\[
+        \sup_{B\times T'} v_m\le w(0)-2\delta
+                    \qquad(m\text{ large})
+\]
+by \eqref{bump} and \eqref{reg2}. Now fix the finite list of Lemma 3,
+a sublevel $U$ as on page 9 containing their closures and the compact
+coordinate region, and a positive line bundle $L$ near $\overline U$
+with curvature $\omega$. The regularization constants are taken on
+this $U$. With $l$ large and fixed use $E=K_X\otimes L^l$, and a
+section $\sigma$ as on page 8. Increase $l$ before choosing $\sigma$
+so that the metrics on $L^l$ obtained by the factors
+\begin{equation}\label{metric}
+                 e^{-2mv_m} k_r,\qquad r=e^{-D_0m}
+\end{equation}
+have curvature at least $\omega$ by \eqref{reg1}. Indeed
+$-\log k_r$ is psh. Take a frame over the coordinate region, shrinking
+only the bundle chart if needed by using triviality on a coordinate
+product.
+
+By point extension on $P$ choose $f_m(0)=1$ holomorphic there with
+\[
+            \int_P|f_m|^2e^{-2mw}\le C e^{-2m w(0)} .
+\]
+Let $p(z)$ run over polynomials of degree $\le k=\lfloor a m\rfloor$
+with maximum coefficient modulus one. On our bounded coordinate
+region $|p|\le C e^{C_1 k}$. In the frame set $h=\eta p f_m$.
+We claim that for $D_0$ large and $a>0$ small,
+\begin{equation}\label{error}
+          \|\bd h\|_{m}\le C e^{-m(w(0)+\delta)}
+\end{equation}
+in the weighted norm \eqref{metric} on top forms with one
+antiholomorphic index, using $\omega$ for that index. Both constants
+$D_0,a$ will be fixed independently of $m$.
+\newpage
+
+\hd{13\quad ESTIMATES}{Completing the discontinuous case}
+Choose $H$ so large that for $|t|\le e^{-Hm}$ the gradient estimate
+gives $v_m(z,t)\ge v(z,0)-\delta$. Here $\bd h$ is supported where
+$v_m(z,t)\ge w(z)+3\delta$. Thus \eqref{ku} and point extension give
+the norm bound
+\[
+      C(1+D_0m)^{n/2}e^{C_1 k}e^{-m(w(0)+3\delta)} .
+\]
+On the remainder, the local \L ojasiewicz inequality
+$|F|\ge c'|t|^N$ gives
+$k_r\le C\exp\{[2MNH-2(M-\lambda)D_0]m\}$. Since $v_m,w$ are
+uniformly bounded, first fixing $H$, then $D_0$ large, and finally
+$a$ small proves \eqref{error}.
+
+Solve $\bd b=\bd h$ by the complete K\"ahler estimate with
+$\|b\|_m\le C e^{-m(w(0)+\delta)}$, taking the linear minimal solution.
+On $B\times T'$ this correction is holomorphic, so \eqref{kl} gives
+\[
+       \|b(\cdot,0)\|_{L^2(B)}\le C e^{-3m\delta}.
+\]
+The section $s=h-b$ is holomorphic with unweighted $L^2$ norm on
+compacta at most $e^{C' m}$, since \eqref{metric} is bounded below
+there by $e^{-C''m}$. This gives \eqref{upper} for $s|_Y$.
+
+To check \eqref{lower}, the mean of $\log|p|$ on $B$ is at least
+$-C_2(k+1)$. Indeed Cauchy's estimate gives a point in $B$ with
+$\log|p|\ge-C_3(k+1)$ from the largest coefficient. Take a ball of
+twice the radius centered there containing $B$. Use submean there
+and the upper bound $C_4(k+1)$ on the larger ball to bound the integral
+of the negative part on $B$. Also $\log|f_m|$ has mean at least zero
+on $B$. Jensen's inequality now gives
+\[
+          \|p f_m\|_{L^2(B)}\ge\Vol(B)^{1/2}e^{-C_2(k+1)}.
+\]
+Shrink $a$ further so $C_2a<\delta$. The correction is negligible.
+The maps from the coefficients to $s|_Y$ are linear with
+$N_m=\binom{k+d}{d}$. Lemma 3 gives the contradiction proving
+Theorem 1. \hfill$\square$
+\newpage
+
+\hd{14\quad THE PROJECTIVE LINE}{Reducing to an irreducible space}
+Assume the hypotheses of Theorem 2. Write $L=f^*\OO(1)$ and choose
+sections $s,t$ giving $f=[s:t]$ so the stated charts are $X_s,X_t$,
+where the indicated section is nonzero. Normalize by the smooth
+metric $|s|^2+|t|^2=1$ and denote its semipositive curvature by
+$\theta$. If $f$ is constant the assertion is immediate.
+
+Every coherent sheaf on $X$ has zero cohomology in degrees $\ge2$,
+by the two Stein charts and their Stein intersection. In particular
+\eqref{weak} holds, and every closed analytic subspace $A$ has
+$H^q(A,\OO_A)=0$ for $q>0$ by the ideal sequence. If $X$ is
+non-Stein, take a reduced non-Stein closed analytic subspace of least
+dimension. Some irreducible component $A$ is non-Stein, by the finite
+surjection theorem applied to the disjoint union of components. We have
+\[
+             d=\dim A>0,\qquad \OO(A)=\C .
+\]
+Indeed a nonconstant function on $A$ would have Stein fibers by
+minimality, forcing Steinness by \cite[Theorem 1]{vaj}. The map $f|_A$
+is nonconstant since each fiber is Stein. Both $A_s,A_t$ are Stein.
+
+\sub{The ambient metric}
+Use \href{further-criteria.pdf}{Proposition D of the companion},
+pages 8--10. It gives a smooth metric on $L$ with positive curvature
+$\omega$ a complete K\"ahler metric. Only the two given affine
+preimages are needed in that proof. Each pencil divisor lies in at
+least one of them. For an escaping sequence whose images converge
+in the projective line, one of the two charts contains the limiting
+point. These are the two uses of the chart hypothesis. For reference,
+the construction embeds $X$ by a square summable family of sections of
+$L$ into Hilbert projective space, forcing properness by also including
+the coefficients of identities $u^2=sa+tb$ for the chosen sections
+$u$ and iterating. The identities use $H^1(X,\OO_X)=0$.
+
+The compact positive closed current obstruction on page 6 now follows
+immediately from $\omega=\bd\gamma$. It will be used on a resolution
+of $A$ although the metric and the primitive live on $X$.
+\newpage
+
+\hd{15\quad A GRAPH SEQUENCE}{The importance of a continuous choice of lifts}
+On $A$ take either pair $(a,b)=(s,t)$ or $(t,s)$. The graph of $a/b$
+on $A_b$ is cut out by $a-zb$ in $A\times\C$. Omitting pullback symbols,
+the sequence
+\[
+ 0\to\OO_{A\times\C}\xrightarrow{\,a-zb\,}L
+                      \to L|_{\rm graph}\to0
+\]
+is exact. Also $H^1(A\times\C,\OO)=0$. To see this, take a countable
+Stein cover of $A$, cross it with $\C$, and expand a \v Cech cocycle
+in powers of $z$. In each seminorm the coefficients tend to zero
+faster than any geometric sequence by Cauchy estimates. For the
+increasing defining seminorms $p_l$ of the space of $0$-cochains
+on $A$, openness of the coboundary gives solutions for the $j$-th
+coefficient with $p_l$ less than $e^{-lj}$ when $j$ is sufficiently
+large depending on $l$. Using increasing thresholds tending to infinity
+and the largest applicable $l$ produces a series converging on
+compacta. Use arbitrary solutions for the finite initial part.
+Here $A$ is reduced, so ordinary compact convergence of functions
+can be used.
+
+For $h\in\OO(A_b)$ we can therefore lift $bh$ to a section $H$ of
+$L$ on $A\times\C$. The ambiguity is exactly
+\[
+                       (a-zb)g(z),\qquad g\in\OO(\C)
+\]
+since every global function on $A$ is constant. Fix two points of $A$
+with distinct images and trivializations there. The two linear
+polynomials $a_i-zb_i$ so obtained generate the unit ideal. Choose
+polynomials $q_i$ with $\sum_i q_i(z)(a_i-zb_i)=1$. Subtract from
+$H$ the section
+\[
+            (a-zb)\sum_{i=1}^2 q_i(z)H(x_i,z).
+\]
+The normalized lift is unique, depends linearly on $h$, and is
+continuous as a map of Fr\'echet spaces, by open mapping on the
+closed normalized subspace. In particular for the lifts $H_m$ of
+$bh^m$ one has
+\begin{equation}\label{lift}
+      \sup_K|H_m|\le C_K^m\qquad(K\Subset A\times\C).
+\end{equation}
+The same lift works for all compact sets in \eqref{lift}. Openness
+alone for the unnormalized surjection would only control a chosen
+finite list of seminorms at a time.
+\newpage
+
+\hd{16\quad A PLURISUBHARMONIC EXHAUSTION}{Taking powers in a fixed line bundle}
+On each Stein space $A_b$ choose holomorphic functions detecting escape.
+One can use a finite proper embedding when embedding dimensions are
+bounded, as here since $A\subset X$. Use lifts $H_{j,m}$ as on page 15
+for powers of all their coordinate functions on both charts. On
+$\widetilde A$ pull back the smooth functions on the regular locus given by
+\[
+ u_m(y)=\frac1{2m}\log\!\left(
+ 1+\sum_j\int_{|z|\le2}|H_{j,m}(y,z)|^2\,\dd V_z\right),
+\]
+where the formula with pulled back sections defines them also at
+exceptional points. Use the normalized pencil metric. Then
+$D u_m\ge-\theta/(2m)$ since $1=|s|^2+|t|^2$ and the corresponding
+logarithm in a local frame is psh. All $u_m$ are nonnegative and
+locally uniformly bounded by \eqref{lift}. Thus
+\[
+                     u=(\limsup_m u_m)^*
+\]
+is locally bounded and psh, by taking upper regularized suprema
+of tails after adding local potentials with coefficients tending to
+zero. The regularization changes the limsup only on a set of measure
+zero, by the upper envelope theorem.
+
+Where $|a/b|\le1$, the integral for $h^m$ is bounded below by
+$c|b|^2 |h|^{2m}$ by the submean inequality at $z=a/b$.
+Hence $u\ge\log|h|$ on this region for every corresponding coordinate.
+The two regions cover $A$ and $|b|$ is bounded below on each
+associated region. Properness of the chart embeddings and of the
+resolution shows that $u$ is an exhaustion.
+
+Set $\chi(t)=\log(1+e^t)$ and $v=\chi(u)$. Lemma 4 applies, so there
+is a ball $P\Subset A_{\reg}$ with a comparison \eqref{bump}.
+We need an $L^2$ estimate on $Z=A_{\reg}$ with the weight $2mv$.
+Here the integer $m$ in the weight will be fixed while smooth
+approximations are taken. The next two pages give details to avoid
+assuming that the induced metric on $Z$ is complete, or that $u$
+can be replaced by a smooth psh exhaustion.
+\newpage
+
+\hd{17\quad THE SMOOTH ESTIMATE}{Cutting off near the singular locus}
+Use $\omega$ on $Z$ by restriction and put $J=L^2$ with the product
+metric of curvature $\omega+\theta$. Let $c$ be a compactly supported
+smooth $\bd$-closed $J$-valued $(d,1)$-form on $Z$. We explain the
+estimate for solving $\bd b=c$ for $J$-valued top forms. First take
+any smooth metric on $J$ with curvature at least $\omega$.
+Write $\|c\|_\omega$ for the $L^2$ norm formed with this metric
+and $\omega$. For top forms with no antiholomorphic index the norm
+is independent of the auxiliary K\"ahler metric.
+
+\sub{Auxiliary metrics}
+Use the quasi-complete K\"ahler construction in \cite{wang}.
+In $X$ take increasing relatively compact opens $G_j$ exhausting $X$
+and cutoffs tending to one on compacta, supported in $G_j$, with
+gradients bounded by $C/j$ in $\omega$, by completeness. For the
+closed analytic set $A_{\rm sing}$ take a function $\psi<-1$ smooth
+off this set, with logarithmic poles there and $D\psi\ge-C_j\omega$
+on $G_j$. Such functions are obtained by taking the log of a sum of
+squared local ideal generators with partition of unity coefficients.
+Locally this sum is the squared norm of one generating tuple for a
+smooth positive matrix metric, since all active tuples are expressed
+in a fixed tuple with positive coefficient there. Subtract a smooth
+majorant to ensure the upper bound.
+
+On $Z_j=G_j\cap Z$ put, with $\tau=\log(-\psi)$,
+\[
+ \omega_j=(1+1/j)\omega+\epsilon_j D(-\tau)
+       \ \ge\ \omega+\epsilon_j i\partial\tau\wedge\bd\tau
+\]
+for sufficiently small $\epsilon_j\downarrow0$. Indeed
+$D(-\tau)=D\psi/(-\psi)+i\partial\tau\wedge\bd\tau$.
+These metrics converge to $\omega$ locally smoothly. Multiply the
+original cutoffs by $\kappa(\sqrt{\epsilon_j}\,\tau/j)$ with a smooth
+$\kappa$ equal to one near zero and zero for arguments above one.
+The resulting $0\le\xi_j\le1$ have compact support in $Z_j$, equal
+one eventually on compact sets, and
+$|\dd\xi_j|_{\omega_j}\le C'/j$. If the singular locus is empty only
+the original cutoffs are needed.
+\newpage
+
+\hd{18\quad DUALITY}{Passing to the locally bounded weight}
+For a compactly supported smooth test form $\alpha$ of the same type
+as $c$, project it in the metric $\omega_j$ on $Z_j$ to the kernel
+of the maximal $\bd$, writing $\alpha'_j$ for the projection. Then
+$\bd^*_j\alpha'_j=\bd^*_j\alpha$ in the Hilbert adjoint domain,
+since the difference annihilates the image from the preceding degree.
+Apply the compact support Bochner--Kodaira inequality to $\xi_j\alpha'_j$
+by interior graph norm approximation. For
+$B_j=[i\Theta_J,\Lambda_{\omega_j}]$ this gives
+\[
+ \|B_j^{1/2}\xi_j\alpha'_j\|_j
+       \le\|\bd^*_j\alpha\|_j+(C''/j)\|\alpha\|_j.
+\]
+Indeed $\bd\alpha'_j=0$, and both commutators with the cutoff are
+bounded by its gradient. Pair $c$ with $\alpha'_j$ using Cauchy--Schwarz
+with $B_j$ and its inverse. This pairing equals $(c,\alpha)_j$ and
+$\xi_j=1$ on the support of $c$ for large $j$. The inverse norm of
+$c$ tends to the one for $\omega$, which is bounded by $\|c\|_\omega$
+by the curvature hypothesis. Taking limits gives
+\[
+        |(c,\alpha)_\omega|
+             \le\|c\|_\omega\,\|\bd^*_\omega\alpha\|_\omega.
+\]
+Duality supplies $b$ of norm at most $\|c\|_\omega$.
+
+\sub{The metric factor $e^{-2mv}$}
+Choose finite maxima of $u_j$ for $\nu\le j\le N_\nu$ tending almost
+everywhere to $u$ as $\nu\to\infty$. Indeed approximate the supremum
+of each tail in $L^1$ on an increasing compact exhaustion with
+summable errors. Replace the maxima by smooth convex regularized maxima
+within $1/\nu$. Composing with $\chi$ yields $v_\nu'$ tending almost
+everywhere to $v$, locally bounded uniformly, with
+$D v_\nu'\ge-\theta/(2\nu)$ because $0<\chi'<1$. Thus the extra
+factor $e^{-2m v_\nu'}$ retains curvature at least $\omega$ for
+$\nu\ge m$. The estimates pass to $e^{-2mv}$ by weak compactness on
+compacta. More explicitly the unweighted solutions are locally bounded
+in $L^2$, and the factors $e^{-m v_\nu'}$ times the solutions converge
+weakly locally along the same subsequence to $e^{-mv}b$, by dominated
+convergence on test functions. Exhaust $Z$ and use lower semicontinuity.
+Take the linear minimal solution for this final weight.
+\newpage
+
+\hd{19\quad CONCLUSION FOR THE PENCIL}{Extending top forms to a resolution}
+Use the ball $P$, competitor $w$ and point $x$ from page 16 and
+center coordinates at $x$. Take a cutoff $\eta$ in $P$ equal to one
+on the comparison compact and with derivative supported where
+$w\le v-4\delta$. Take a small closed ball $B$ about $x$ inside the
+region where $\eta=1$ and $v\le w(x)-2\delta$. Use a frame of
+$K_Z\otimes J$ on $P$, shrinking the original coordinate region
+if needed before taking the comparison.
+
+For each $m$ again take $f_m(x)=1$ holomorphic on $P$ with
+\[
+           \int_P |f_m|^2 e^{-2mw}\le C e^{-2mw(x)} .
+\]
+For a polynomial $p$ of degree $k\le am$ with largest coefficient of
+modulus one, use $h=\eta p f_m$ in the frame. The norm of $\bd h$
+with weight $e^{-2mv}$ is at most
+$C'e^{C_1 k}e^{-m(w(x)+4\delta)}$. By pages 17--18 correct to
+$s=h-b$ holomorphic with the same bound on the weighted norm of $b$.
+For $a>0$ sufficiently small,
+$\|b\|_{L^2(B)}\le C_2 e^{-3m\delta}$. The Jensen argument on
+page 13 gives \eqref{lower}, decreasing $a$ further if necessary.
+
+For every compact in $\widetilde A$ the pullbacks of the sections
+$s$ off the exceptional locus have unweighted $L^2$ norms at most
+$e^{C_K m}$ there. This uses local boundedness of $v$ upstairs and
+change of variables for top forms. Such forms extend holomorphically
+across the exceptional set by $L^2$ removability. The mean value
+estimate on slightly larger compact sets gives exponential compact
+supremum bounds upstairs. Consequently \eqref{upper} holds for
+\[
+              \FF=\pi_*(K_{\widetilde A}\otimes\pi^*J)
+\]
+on $A$. Indeed this sheaf is coherent by proper mapping, and the
+identification of sections with sections upstairs is topological.
+In the direction to the resolution continuity follows from pulling
+back local generators and coefficients, and the inverse is continuous
+by open mapping.
+
+This sheaf is torsion free of rank one. Any nonzero section obtained
+above supplies $\sigma$ for Lemma 3, with $Y=A$. Then
+$N_m=\binom{\lfloor am\rfloor+d}{d}$ contradicts the lemma.
+This proves Theorem 2. \hfill$\square$
+\newpage
+
+\hd{20\quad APPLICATIONS}{Maps to curves with Stein fibers}
+\claim{Corollary 5}
+Under \eqref{weak}, if $X$ admits a holomorphic map to a Riemann
+surface with Stein fibers, then $X$ is Stein. In particular \eqref{V}
+suffices on any holomorphic fiber bundle over a Riemann surface
+with Stein fiber.
+
+\begin{proof}
+An open Riemann surface embeds in affine space, so apply
+\cite[Theorem 1]{vaj}. A compact Riemann surface has a nonconstant
+finite map to $\mathbb P^1$. Composing preserves the Stein fiber
+property, by finite disjoint union and invariance under reduction.
+It suffices to consider a nonconstant $f:X\to\mathbb P^1$.
+
+For a pencil divisor $D$ the sequence
+$0\to\OO_X\to L\to L|_D\to0$ gives acyclicity of $L$ by
+\eqref{weak} and Steinness of $D$. The empty divisor is allowed.
+Apply the graph sequence on page 15 now on $X\times\C$. Acyclicity
+of both bundles persists on crossing with $\C$, by the same series
+argument in all positive degrees. Since $b$ trivializes $L$ on
+the graph, we get $H^q(X_b,\OO)=0$ for $q>0$. The chart map to
+$\C$ has Stein fibers, so \cite[Theorem 1]{vaj} gives Steinness of
+$X_b$. Theorem 2 finishes.
+\end{proof}
+
+\sub{What is still needed}
+Theorem 1 leaves two questions in the absence of geometric hypotheses.
+Does \eqref{V} rule out all compact positive closed currents of
+bidimension one? Does it supply the psh comparisons and domains for
+the $L^2$ step? The complete intersection in the proof controls the
+upper bound, but gives neither of these assertions by itself.
+
+\sub{Selected references}
+\begingroup\small
+\renewcommand{\refname}{\vspace{-2.4em}}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{ot} Z. B{\l}ocki, \href{https://gamma.im.uj.edu.pl/~blocki/publ/ln/hln.pdf}{Some applications of the Ohsawa--Takegoshi extension theorem}, Theorems 1.1 and 4.1.
+\bibitem{bt} F. Bracci and S. Trapani, \href{https://www.mat.uniroma2.it/~fbracci/download/pluripotential.pdf}{Notes on pluripotential theory}, Theorem 6.6 on the Bedford--Taylor maximality criterion.
+\bibitem{dem} J.-P. Demailly, \href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}{Complex analytic and differential geometry}, Chs.~I, III (in particular Theorem 3.7), VII--VIII.
+\bibitem{vaj} V. V\^aj\^aitu, \href{https://cmjpapers.math.cas.cz/full/60/3/cmj60_3_5.pdf}{A cohomological Steinness criterion for holomorphically spreadable complex spaces}, Czechoslovak Math. J. \textbf{60} (2010), 655--667.
+\bibitem{wang} X. Wang, \href{https://xuwa.folk.ntnu.no/res/singular.pdf}{Demailly approximation and H\"ormander theory with singular weights}, Definition 1.1 and Proposition 2.1.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\hd{21\quad AN EXTENSION}{A Stein divisor without a normal bundle condition}
+The argument for a pencil has a useful extension. In this part a
+divisor means an effective Cartier divisor. We use holomorphic
+K\"ahler differentials on singular spaces.
+
+\claim{Theorem 6}
+Let $A$ be a reduced irreducible complex space of positive dimension
+with bounded local embedding dimensions. Suppose
+\[
+   H^q(A,\OO_A)=0\quad(q>0),\qquad H^1(A,\Om^1_A)=0,
+\]
+and every proper closed analytic subset of $A$ is Stein. If $A$ has
+a nonempty divisor, then $A$ is Stein.
+
+\claim{Corollary 7}
+Suppose $X$ is a complex manifold with
+$H^1(X,\OO)=H^1(X,\Om^1)=0$ and
+\begin{equation}\label{cd}\tag{C}
+       H^q(X,\FF)=0\qquad(q\ge2,\ \FF\text{ coherent}).
+\end{equation}
+If $X$ is not Stein, it has a reduced irreducible non-Stein closed
+analytic subspace $A$ of positive dimension with \emph{no} nonempty
+divisor, on which all global holomorphic functions are constant.
+Every proper closed analytic subset of $A$ is Stein.
+\begin{proof}
+Choose $A$ of least dimension as on page 14. By \eqref{cd}, the
+quotients from $\OO_X$ and $\Om_X^1$ onto $\OO_A$ and $\Om_A^1$
+give the vanishings in Theorem 6, which then proves the claim.
+\end{proof}
+
+\sub{Two consequences}
+Under the hypotheses on cohomology in Corollary 7, any holomorphic
+map $X\to\mathbb P^N$ with Stein fibers forces Steinness. On $A$ it
+would be nonconstant, and a hyperplane through one image point
+missing another cuts a nonempty divisor. In particular this applies
+to any complex submanifold of projective space satisfying those
+hypotheses, including smooth quasi-projective varieties with \eqref{cd}.
+
+Also, if $X$ has a Stein divisor $D$ with Stein complement, then
+$H^1(X,\OO)=H^1(X,\Om^1)=0$ suffices for Steinness. A Stein
+neighborhood of $D$ exists by Siu's theorem. Together with the
+complement this gives a cover by two Stein open sets and hence \eqref{cd}.
+The space $A$ would have to meet $D$ and not be contained in it.
+This gives the forbidden divisor $D|_A$.
+\newpage
+
+\hd{22\quad PREPARATION}{Generating sections and the graph in several variables}
+\textit{Proof of Theorem 6.}
+Suppose $A$ is not Stein. A nonconstant function would have Stein
+fibers, so $\OO(A)=\C$ by \cite[Theorem 1]{vaj}. Write $L=\OO_A(D)$
+and let $s_0$ be its canonical section. The divisor $D$ is Stein,
+also with its multiplicities. Using
+\[
+ 0\longrightarrow L^{k-1}\xrightarrow{s_0}L^k
+                    \longrightarrow L^k|_D\longrightarrow0
+\]
+gives acyclicity of $L^k$ for every $k\ge0$ and surjectivity of
+restriction onto $D$ for $k\ge1$. Thus $L$ is generated by finitely
+many sections $s_0,\ldots,s_r$. Indeed use Cartan A on $D$ and
+choose successive lifted sections avoiding identical vanishing on
+each of the countably many components of the previous zero set,
+by Baire. Take a linearly independent list. Then $r\ge1$.
+
+For $b$ any member of the list write $a_1,\ldots,a_r$ for the
+others. In $A\times\C^r$ the equations $a_i-z_i b=0$ define the
+graph over $A_b$. Along it they are part of a product coordinate
+system in the second variables, and elsewhere the Koszul complex
+is exact. Tensor the complex with $L^r$ and use the same acyclicity
+on the product as on page 15, by expansions in multi-indices. We get
+\[
+ H^{>0}(A_b,\OO)=0,\qquad
+ \Gamma(A\times\C^r,L^r)\longrightarrow\OO(A_b)
+                  \quad\text{onto}.
+\]
+Here the map restricts to the graph and divides by $b^r$. Its kernel
+is the image of the preceding term on global sections, a sum of
+$r$ copies of $\Gamma(A\times\C^r,L^{r-1})$.
+The fibers of $(a_i/b)$ are proper closed analytic subsets of $A$
+since the $s_i$ have no common zero and the map is nonconstant.
+Thus $A_b$ is Stein by \cite[Theorem 1]{vaj}.
+
+We need lifts of $h^m$ with the simultaneous bounds \eqref{lift} for
+$h\in\OO(A_b)$. In several variables the kernel no longer consists
+just of functions of the parameters. The next two pages prove the
+estimate by an elementary form of the Fr\'echet space property $(\Omega)$.
+\newpage
+
+\hd{23\quad FUNCTIONAL ANALYSIS}{Lifting sequences of at most exponential growth}
+Use an increasing defining sequence of seminorms on each Fr\'echet
+space and write $U_p$ for the unit ball of the $p$-th seminorm.
+A space has property $(\Omega)$ if for each $p$ there is $q\ge p$
+such that for all $r\ge q$ there are $C,\alpha>0$ with
+\begin{equation}\label{vogt}
+ U_q\subset\epsilon U_p+C\epsilon^{-\alpha}U_r
+                       \qquad(0<\epsilon<1).
+\end{equation}
+Rescaling the constants shows independence of the defining sequence.
+Finite products and Fr\'echet quotients preserve the property, the
+latter by open mapping.
+
+\claim{Extension property}
+In a short exact sequence $0\to E\to G\xrightarrow{P}H\to0$ of
+Fr\'echet spaces with continuous maps, $(\Omega)$ for $E,H$ implies
+it for $G$.
+\begin{proof}
+Use induced seminorms for the closed subspace and quotient. For $p$
+choose $q_1$ working for $E$ in \eqref{vogt}, then $q$ working for
+$H$ with $q_1$ in place of $p$. For $g\in U_q^G$ decompose $Pg$
+by the estimate for $H$, with $r\ge q$ and $\epsilon/4$. Lift both
+pieces, obtaining $g_1,g_2$ with
+\[
+ \|g_1\|_{q_1}\le\epsilon/2,\qquad
+ \|g_2\|_r\le C\epsilon^{-\alpha}.
+\]
+Then $g-g_1-g_2\in E$ has $q_1$-seminorm at most $C'\epsilon^{-\alpha}$.
+Use \eqref{vogt} for $E$ with parameter
+$\epsilon^{1+\alpha}/(2C')$ after rescaling. It yields an error
+of $p$-seminorm at most $\epsilon/2$ and a remainder with $r$-seminorm
+bounded by another fixed power of $1/\epsilon$. This proves the claim.
+\end{proof}
+
+\claim{Lifting property}
+Suppose only the kernel $E$ has $(\Omega)$. If $(h_m)$ in $H$ satisfies
+$\|h_m\|_i\le e^{C_i m}$ for every $i$ and $m\ge1$, it lifts to a
+sequence in $G$ with the same kind of bounds.
+
+\sub{Proof}
+For each $i$ take a choice $q_i$ for $p=i$ in \eqref{vogt} on $E$,
+increasing with $i$. Choose lifts $g_{1,m}$ with exponential bound
+in seminorm $q_1$ by open mapping.
+\newpage
+
+\hd{24\quad THE KERNEL}{From entire functions to powers on the chart}
+Given lifts $g_{i,m}$ with exponential bound in seminorm $q_i$,
+choose raw lifts $g'_{i+1,m}$ with such a bound for $q_{i+1}$. Their
+difference lies in $E$ with $q_i$-seminorm bounded by $e^{B_i m}$.
+Apply \eqref{vogt} in $E$ with $p=i$, $r=q_{i+1}$ and parameter
+$2^{-i}e^{-B_i m}$ after rescaling. Subtracting the large piece of
+$g'_{i+1,m}-g_{i,m}$ from the raw lift gives lifts $g_{i+1,m}$ with
+an exponential $q_{i+1}$ bound and
+\[
+                 \|g_{i+1,m}-g_{i,m}\|_i\le2^{-i}.
+\]
+For each $m$ the limit exists in $G$. It has the required exponential
+bounds in every fixed seminorm. \hfill$\square$
+
+\sub{Application to the graph}
+Entire functions on $\C^N$ have $(\Omega)$. In concentric polydisks of
+radii $R_p<R_q\le R_r$, truncate the power series of a function bounded
+by one on $R_q$. The tail on $R_p$ is bounded by $C\tau^k$ after degree
+$k$, where $R_p/R_q<\tau<1$. The partial sum on $R_r$ is bounded by
+$C_r^{k+1}$. Take $k$ of order $1+|\log\epsilon|$.
+
+Consequently $\OO(D\times\C^r)$ has the property by closed Stein
+embedding into finite-dimensional affine space and Cartan B. For
+a nonreduced Stein space of bounded local embedding dimension one
+can first properly embed the reduction by the Stein embedding theorem,
+lift the coordinates, and add finitely many functions separating
+tangent vectors. To obtain the latter, on the space of nonzero
+Zariski tangent vectors use the dimension drop argument of page 5
+with differentials and Stein jet interpolation. Its dimension is
+bounded by the sum of the dimension and the embedding dimension bound.
+The resulting proper injective map is locally an embedding by the
+tangent criterion.
+
+The sections of $L^k$ on $D\times\C^r$ are a quotient of a finite
+product of these function spaces by global generation and Cartan B.
+On $A\times\C^r$ start with $\OO(\C^r)$ for $k=0$ and use the
+extension property on the sequences of page 22. Thus all the spaces
+$\Gamma(A\times\C^r,L^k)$, $k\ge0$, have $(\Omega)$. The kernel in
+the graph problem is a quotient of a finite product of these. Apply
+the lifting property to $h^m$ to get \eqref{lift}.
+\newpage
+
+\hd{25\quad THE METRIC}{An embedding with no projective limit at infinity}
+Normalize $L$ by $\sum_{i=0}^r |s_i|^2=1$ and write $\theta$ for the
+curvature of $L^r$ in the induced metric. Choose a finite proper
+embedding on each Stein chart $A_b$. For its coordinates take
+graph lifts $H$ of page 22. Include in a family of sections of $L^r$
+the coefficients of the expansions of $H(y,\cdot)$ on the parameter
+polydisk of radius 2 in the orthonormal Bergman monomials.
+The sums of squares converge locally uniformly, by Cauchy estimates
+on larger parameter polydisks. Include also all degree $r$ monomials
+in the $s_i$.
+
+These sections separate points and Zariski tangent vectors
+projectively. The monomials recover the ratios $a_i/b$ near $b\ne0$.
+If these ratios agree at two points or have zero derivative on
+a tangent vector, use the evaluations of $H$ at those common
+parameters to recover the embedding coordinates or their derivatives.
+Equivalently, at fixed parameters the evaluation is a locally
+convergent series in the sections in the topology of holomorphic
+germs on smaller opens. For this observation the monomial coefficients
+can be used at any finite parameter, since $H$ is entire.
+On the region $|a_i/b|\le1$ for all $i$, evaluation is bounded by a
+fixed multiple of the Bergman norm, and $|b|$ is bounded below.
+Consequently the sum of pointwise squared norms tends to infinity at
+infinity by properness of the chart embeddings.
+
+For every section $u$ in this family there are sections $v_\alpha$
+of $L^r$ such that
+\begin{equation}\label{power}
+                       u^2=\sum_{|\alpha|=r}s^\alpha v_\alpha .
+\end{equation}
+Indeed multiplication by the list $s_i$ from tuples of sections
+of $L^{k-1}$ onto sections of $L^k$ is surjective for $k\ge r+1$,
+by the exact Koszul complex and acyclicity of all its terms. Apply
+this from $2r$ down to $r+1$. Add nonzero constant multiples of
+the new sections and repeat on them. Scale the added countable
+family to make the squares locally uniformly summable, for instance
+by bounding the $j$-th added section by $2^{-j}$ on the $j$-th
+compact of an exhaustion.
+
+For the resulting family $(u_i)$ put $R^2=\sum |u_i|^2$.
+Equation \eqref{power} gives $|u_i|^2\le C_i R$ for every fixed $i$.
+Thus every unit lift coordinate tends to zero along an escaping
+sequence. No such sequence can have a projectively convergent
+subsequence.
+\newpage
+
+\hd{26\quad THE REGULAR LOCUS}{Applying the estimates on a singular space}
+The map $j=[u_i]$ is therefore a proper topological embedding into
+Hilbert projective space. It is holomorphic on the regular locus and
+after pullback to a resolution, by local uniform square summability.
+Let $\omega$ be the resulting smooth Fubini--Study curvature on the
+resolution, a curvature of the pullback of $L^r$. It is positive on
+the regular locus $Z$ of $A$. On that locus above any compact of $A$
+it dominates, up to a positive constant on each smaller chart, the
+metric from local embeddings of $A$. Indeed some finite selection of
+the projective coordinate ratios is a local embedding at each point by
+the tangent assertion, and the projection to those ratios has bounded
+derivative locally in Hilbert projective space.
+
+The line bundle $L^r$ on $A$ has a holomorphic connection. In fact the
+logarithmic differentials of the transition functions form a cocycle
+in $\Om_A^1$ which splits by hypothesis. Pull back the local connection
+forms to the resolution. Subtracting them from the Chern connection
+forms shows that $\omega$ is $\bd$-exact there. In Lemma 4 a nonzero
+compact positive closed current meeting the regular locus of positive
+bidimension $p$ can now be paired with $\omega^p$ directly upstairs.
+The pairing is strictly positive and zero by Stokes. Thus the proof
+of Lemma 4 works without a smooth ambient $X$.
+
+The cutoff construction of page 17 will be used on $Z$ too. Its
+first step calls for cutoffs whose supports have compact closure
+in $A$ and whose gradients are uniformly small on $Z$. The possible
+presence of singularities prevents a direct appeal to completeness
+of $\omega$ on $Z$. Page 27 constructs the cutoffs by using path
+lengths on the closed image $j(A)$.
+
+\sub{The psh exhaustion}
+Use page 16 with $1=\sum_{|\alpha|=r}(r!/\alpha!)|s^\alpha|^2$,
+the finite embeddings and lifts of page 24, and the parameter
+polydisk of radius 2. Again $D u_m\ge-\theta/(2m)$ and $u$ is a
+locally bounded psh exhaustion upstairs. For each chart use the
+region where the denominator is maximal in modulus. The point
+evaluation lower bound is uniform there.
+\newpage
+
+\hd{27\quad CONCLUSION}{Cutoffs and consequences of the divisor test}
+\sub{A proper function with controlled gradient}
+The Fubini--Study distance restricted to $j(A)$ is complete by
+closedness and is locally compact. Take the associated length
+metric, using lengths of paths in this subset. Locally its topology
+is the usual one. To verify this, fix a point and take a proper
+resolution. Near every point of the compact exceptional fiber,
+small coordinate balls upstairs project by $j\circ\pi$ to sets
+where points can be joined to the fixed image by paths of arbitrarily
+small length, by smoothness upstairs. Finitely many such balls
+cover the fiber, and their union contains the inverse image of
+some neighborhood by properness. This also shows local rectifiable
+connectivity. The length metric is complete since any Cauchy sequence
+is Cauchy in the original metric and has the same limit. It is a
+locally compact complete length metric, hence proper by Hopf--Rinow.
+
+Distance to a fixed point in that metric is locally Lipschitz on
+$Z$ with gradient norm at most one for $\omega$. Its distance cutoffs
+therefore have $O(1/j)$ gradients and support in sets relatively
+compact in $A$. Use these for the initial cutoffs on page 17, taking
+$G_j$ slightly larger in $A$. The logarithmic pole construction works
+with local embeddings at singular points by the metric domination on
+page 26. The final cutoffs are Lipschitz with compact support in $Z$
+and may be used by interior approximation. This verifies every metric
+requirement of pages 17--18, now with $J=L^{2r}$ and initial curvature
+$\omega+\theta$. The proof on page 19 yields the contradiction to
+Lemma 3 and finishes Theorem 6. \hfill$\square$
+
+\sub{A reduction without a condition on analytic subsets}
+For $X$ under \eqref{V} and any Stein divisor $D$, the complement
+still satisfies \eqref{V}. Indeed the page 22 graph construction with
+the canonical section as denominator works on $X$. Use that construction
+tensored by $\Om_X^p$, whose nonnegative twists are acyclic by induction
+using $D$. Consequently, if a non-Stein $X$ satisfying \eqref{V}
+contains a nonempty Stein divisor, removing it leaves a non-Stein
+manifold satisfying \eqref{V}, now with nonconstant holomorphic functions
+given by the section ratios. Non-Steinness follows from page 21.
+
+\newpage
+
+\hd{28\quad CONSEQUENCES}{What a minimal smooth counterexample would look like}
+Assume $X$ satisfies \eqref{V}, is non-Stein, and every proper
+closed analytic subset of $X$ is Stein. These are extra assumptions
+on \emph{this} $X$. No inheritance of \eqref{V} by arbitrary closed
+subspaces is asserted. Theorem 6 shows there are no nonempty divisors.
+Thus every meromorphic function on $X$ is constant, since on a manifold
+a nonconstant meromorphic function has a nonempty polar divisor or is
+holomorphic. A nonconstant holomorphic function would have Stein
+fibers. For every holomorphic vector bundle $E$ we have
+\[
+                   \dim H^0(X,E)\le \rk E .
+\]
+Indeed any maximal generically independent list spans all sections
+over the meromorphic functions by taking minors. All global forms are
+therefore finite dimensional. In dimensions $0\le j\le n$,
+$b_j\le\binom{n}{j}$ by the holomorphic de Rham complex, and $b_j=0$
+for $j>n$. Also $b_1=0$ by page 5 of the
+\href{dolbeault-and-steinness.pdf}{overview}.
+
+\sub{An additional restriction in dimension three}
+If $n=3$ and $K_X$ is nontrivial then $H^0(K_X)=0$. Write
+$P=H^0(\Om^1_X)$ and $Q=H^0(\Om^2_X)$. A nonzero $\alpha\in P$
+would give a Koszul complex by exterior multiplication,
+\[
+            \OO_X\longrightarrow\Om_X^1
+                 \longrightarrow\Om_X^2\longrightarrow K_X .
+\]
+Its cohomology sheaves are coherent on the zero scheme of $\alpha$,
+hence acyclic by the hypothesis on proper subsets. The last
+hypercohomology group is both zero by \eqref{V} and $H^0(K_X|_{Z(\alpha)})$,
+so $Z(\alpha)$ is empty by Cartan A. Exactness gives
+$\dim Q=\dim P-1$. This contradicts injectivity of $\dd:P\to Q$
+from $b_1=0$ and $\OO(X)=\C$.
+
+Thus $P=0$, $b_3=0$ and $b_2=\dim Q\le2$. For the last inequality,
+three independent two-forms would trivialize $\Om^2_X$ since their
+determinant is generically nonzero and has no divisor. Hence
+$K_X^2$ is trivial and $\Om_X^1\simeq K_X^{\oplus3}$. On the
+connected double cover trivializing $K_X$, all positive cohomology
+of the structure sheaf still vanishes and functions are constant,
+by the direct image $\OO_X\oplus K_X$. All one-forms upstairs
+are anti-invariant and all two-forms invariant. Thus the three
+independent one-forms upstairs are closed, contrary to vanishing of
+the first Betti number there by the same overview argument.
+\end{document}

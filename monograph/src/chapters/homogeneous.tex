@@ -1,0 +1,529 @@
+\chapter{Homogeneous manifolds}\label{ch:homogeneous}
+
+\section{Reduction to a discrete quotient}\label{sec:homogeneous}
+We now use transitivity to give completeness of a frame on the
+fiber. A restriction argument for local systems will allow us to
+work with finitely generated groups even when the original discrete
+subgroup has no finite generating set.
+
+\begin{theorem}\label{thm:homogeneous}
+Suppose a connected complex Lie group acts transitively and
+holomorphically on a complex manifold $X$ satisfying \eqref{eq:vanishing}.
+If $\dim X-r(X)\le5$, then $X$ is Stein. In particular this holds if
+$\dim X\le5$.
+\end{theorem}
+
+Assume the hypothesis of Theorem~\ref{thm:homogeneous} and suppose $X$ fails to be
+Stein. By
+Lemma~\ref{lem:spanning} and Theorem~\ref{thm:vaj} we have $r<n$.
+Construct $Y$ as in \eqref{eq:vertical}. It too is homogeneous. In fact,
+the group preserves the equivalence relation given by equality of
+all global functions. The equivalence class through $y\in Y$ is
+contained in that regular fiber and contains $Y$.
+Its connected component at $y$ is $Y$. The subgroup preserving the
+class is closed, since membership is tested by $f(gy)=f(y)$
+for all global $f$, and it is complex analytic by the closed subgroup
+theorem or by testing one-parameter subgroups at complex times.
+It acts transitively on the class. Its identity component acts
+transitively on $Y$. For clarity, the orbits of the identity
+component have equal dimension there, and there are at most countably
+many of them. By Sard's theorem they cannot all be lower dimensional,
+so they are open and connectedness gives the assertion.
+
+By Section~\ref{sec:flat} and $1\le\dim Y\le5$, we have $\dim Y=3$ or $5$.
+Also $\fp$ is either $\sel$ or $\sel\ltimes\C^2$ with standard action.
+Indeed the only possible semisimple part is $\sel$. A two-dimensional
+radical must be a nontrivial module to allow perfectness. The standard
+module has no nonzero equivariant bracket from its exterior square.
+The case $\fp=\sel$ forces $\dim Y=3$. In both cases $\theta$ is a
+coframe.
+
+The infinitesimal generators of the transitive action on $Y$ are
+constant in this frame by $\OO(Y)=\C$. They span the resulting
+Lie algebra, so every constant field in this frame is complete.
+Equivalently, the Lie algebra of the acting group maps onto $\fp$
+with the sign convention for a right action. Integrating on its
+simply connected cover, the connected kernel acts trivially.
+The resulting simply connected group $G$ with Lie algebra $\fp$
+acts transitively on the right, with discrete stabilizer $\Gamma$.
+Thus
+\[
+                         Y=\Gamma\backslash G .
+\]
+Here one may use the simply connected quotient by the connected
+kernel of the integrated map to $G$. The kernel is connected by
+the homotopy sequence since $G$ is simply connected.
+
+This reduces Theorem~\ref{thm:homogeneous} to the following result. In it, there is no
+bound on the dimension of the radical.
+
+\begin{theorem}\label{thm:kleinian}
+Let $G$ be a simply connected complex Lie group with perfect Lie
+algebra $\fg$ and semisimple part $\sel$. For a discrete subgroup
+$\Gamma\subset G$, the manifold $Y=\Gamma\backslash G$ cannot
+satisfy both \eqref{eq:vanishing} and $\OO(Y)=\C$.
+\end{theorem}
+
+We use the usual cohomology of discrete groups over $\C$ with left
+modules, writing $H^j(\Gamma,V)$ for the cohomology of a classifying
+space with the corresponding local system. We use transfer,
+inflation and the five-term exact sequence as in \cite{brown}.
+The same letter for a representation and the corresponding local
+system on a space will cause no confusion.
+
+\section{Restriction for a family of connections}\label{sec:uniform-local}
+The next lemma works on manifolds which need not be homogeneous.
+
+\begin{lemma}\label{lem:uniform-local}
+Let connected $Y$ satisfy \eqref{eq:vanishing}, with $H^0(Y,\Om_Y^p)$ finite dimensional
+for every $p$. Let $B\Subset Y$ be a smooth domain of finite
+topological type with compact closure. There exists an open
+$L\Subset Y$ containing $\overline B$ such that for every flat
+holomorphic connection $\nabla$ on any trivial holomorphic bundle
+of finite rank, with local system $\mathcal V$ of parallel sections,
+\[
+ \im\big(H^j(L,\mathcal V)\to H^j(B,\mathcal V)\big)
+ =\im\big(H^j(Y,\mathcal V)\to H^j(B,\mathcal V)\big)
+ \quad\text{for all }j.
+\]
+The same $L$ works for all ranks and all connection matrices.
+\end{lemma}
+
+\begin{proof}
+Use smooth forms with $\nabla=\bd+D'$, $D'=\partial+A\wedge$ in
+the global trivialization. For any bidegree, any compact $K$ and
+integer $k$, there is a compact $K'$ and an integer $k'$ such that
+if $u$ is a global smooth scalar form, one can solve
+\[
+ \bd v=\bd u,\qquad
+ \|v\|_{C^k(K)}
+      \le C\|\bd u\|_{C^{k'}(K')}+\epsilon
+\]
+for every $\epsilon>0$. Use open mapping onto closed forms in the
+target bidegree, which is a surjection by \eqref{eq:vanishing}. Use zero if
+the target degree is above the dimension. Conventions on coordinate
+seminorms can be fixed on each compact. Apply componentwise for any
+finite rank. The compacta and derivative orders here do not depend
+on $A$ or on rank.
+
+We compute cohomology by the smooth de Rham resolution of
+the local system. Fix $j$, and let $u$ be a smooth $\nabla$-closed $j$-form on $L$.
+We explain the choice of $L$ by a finite sequence of estimates.
+Eliminate components in order of increasing holomorphic degree
+$p=0,1,\ldots,j-1$, skipping bidegrees outside the dimension.
+At each step there is a sequence of forms cohomologous to $u$ on
+$L$ with previously treated components tending to zero in specified
+seminorms. At the first step use $u$ itself.
+
+Let $b$ denote a member of the current sequence. Its component
+$c=b^{p,j-p}$ satisfies
+\[
+                     \bd c=-D'b^{p-1,j-p+1}.
+\]
+Multiply $c$ by a cutoff supported in $L$ which is one near $K'$.
+The preceding open mapping estimate gives a global form $v$ with the same
+$\bd$ as the cutoff extension, tending to zero in $C^k(K)$, provided
+the preceding component tends to zero in $C^{k'+1}(K')$.
+The constant bounding $D'$ in these seminorms may depend on the
+fixed connection. When $p=0$ or the preceding bidegree is absent the right side is zero.
+Take the error tolerance tending to zero along the sequence.
+The cutoff extension minus $v$ is globally $\bd$-closed. Since
+$j-p>0$, it is $\bd a$ by \eqref{eq:vanishing}. Replace $b$ by
+$b-\nabla a$ on $L$. This changes no earlier component, and near
+$K$ the component just treated is $v$.
+
+For $p=j\le\dim Y$, the same estimate instead gives a global
+holomorphic $j$-form $h$ with vector coefficients, approximating the
+last component in $C^1(\overline B)$. Then $D'h$ tends to zero
+uniformly there by $\nabla b=0$. The global holomorphic forms of
+this degree form a finite-dimensional space for each fixed rank.
+In it split off a complement of $\ker D'$. On this complement
+$\|D'h\|_{C^0(\overline B)}$ is a norm by the identity theorem
+(take $Y$ connected). Thus $h$ can be replaced, up to an error
+tending to zero on $\overline B$, by a global $\nabla$-closed
+holomorphic form. If $j>\dim Y$, all components were eliminated.
+
+To prescribe the estimates, start with $C^1(\overline B)$ for the
+last component and at least $C^0(\overline B)$ for the others.
+Work backwards, enlarging the preceding compact to contain a
+neighborhood of $K'$ and raising its order to at least $k'+1$ at
+each step. Choose $L$ around all the resulting compacta, for
+$0\le j\le2\dim Y$. The cutoff can always be taken one near both
+$K$ and $K'$. This proves the required uniformity.
+
+The errors tend to zero in cohomology on $B$ by integration against
+a finite set of smooth singular cycles with dual local coefficients.
+The image from $Y$ is a closed subspace since $H^j(B,\mathcal V)$
+is finite dimensional. This proves the lemma.
+\end{proof}
+
+\section{The semisimple projection}\label{sec:projection}
+Return to the hypotheses of Theorem~\ref{thm:kleinian}.
+Write $G=R\rtimes S$, where $S=\group$ and $R$ is simply connected
+and nilpotent. Indeed the radical of a perfect complex Lie algebra
+is nilpotent, by the inclusion of the bracket of the radical with
+the full algebra in the nilradical. This inclusion follows, for
+example, by triangularizing the radical in the adjoint representation.
+Its finitely many weights are fixed by the connected adjoint group,
+so they vanish on that bracket. We use the simply connected
+semidirect product integrating the Levi decomposition.
+
+Suppose $Y=\Gamma\backslash G$ satisfies \eqref{eq:vanishing} with only
+constant functions. Its invariant coframe comes from $g^{-1}\dd g$.
+Write
+\[
+ \Delta=\pr_S(\Gamma),\qquad N=\Gamma\cap R,\qquad
+               V_m=\Sym^{2m}\C^2\quad(m\ge0).
+\]
+For the coframe $g^{-1}\dd g$ the developing map to $\psl$ is
+projection followed by the central quotient. By Lemma~\ref{lem:dense} the projection to $\psl$ is Zariski dense, hence so is
+$\Delta$ in $S$. By Auslander's theorem \cite{auslander}, in the form of
+\cite[Theorem~4.3]{geng},
+the identity component of the closure of $\Gamma R$ is solvable.
+Consequently the Lie algebra of the closure of $\Delta$ is solvable.
+Its complex span is solvable and $\Ad(\Delta)$-invariant, hence an
+ideal of $\sel$ by Zariski density. It is zero. Thus $\Delta$ and
+its image modulo the finite center are discrete.
+
+\begin{lemma}\label{lem:twisted}
+Let $\mathcal V_m$ be the local system corresponding to the
+representation of $\Gamma$ on $V_m$ via projection to $S$. Then
+\[
+ H^j(Y,\mathcal V_m)=0\qquad\text{for all $j$ and all sufficiently large $m$}.
+\]
+\end{lemma}
+\begin{proof}
+The flat bundle is holomorphically trivial. On the universal cover
+use the change of frame given by the representation evaluated at
+$\pr_S(g)$, which transforms by left multiplication under $\Gamma$.
+The resulting flat connection in the trivialization is
+$\dd+\dd\rho_m(\pr_{\fs}(g^{-1}\dd g))$, where $\rho_m$ is the
+representation of $S$. Hence by \eqref{eq:vanishing} its cohomology is the
+cohomology of the Lie complex $\bigwedge^\bullet\fg^*\otimes V_m$.
+Indeed all scalar holomorphic forms are constant in the coframe.
+
+The $\sel$-action on cohomology is zero by the Lie cochain homotopy
+formula $\cL_\xi=\dd\iota_\xi+\iota_\xi\dd$. By complete reducibility
+only invariant cochains can contribute. For large $m$ there are none,
+since $V_m^*$ is absent from the fixed exterior algebra.
+\end{proof}
+
+\section{A cocycle detected on one loop}\label{sec:eichler}
+The following construction uses the polynomial module of Eichler
+cohomology and a relative Poincar\'e series. Its purpose is detection
+on a \emph{prescribed} cyclic subgroup for an unbounded set of
+weights. We give the details since the ordinary set may be very small.
+For the general setting see \cite{bers,maskit}.
+
+We need the following fact about a discrete subgroup $D$ of $\psl$.
+Its ordinary set $\mathcal U$ is the open subset of the Riemann
+sphere where it acts properly discontinuously.
+
+\begin{lemma}\label{lem:eichler}
+If $\mathcal U\ne\varnothing$ and $a\in D$ is loxodromic, for
+arbitrarily large $m$ some class of $H^1(D,V_m)$ restricts nontrivially
+to $\langle a\rangle$.
+\end{lemma}
+\begin{proof}
+Conjugate so $a(z)=\lambda z$ with $|\lambda|>1$. Realize $V_m$ as
+holomorphic sections of $(T\PP^1)^{\otimes m}$, polynomials of
+degree at most $2m$ in the affine frame, with the right pullback action
+\[
+                  P|g(z)=P(gz)\,g'(z)^{-m}.
+\]
+This represents $\Sym^{2m}\C^2$ since the standard representation
+is self-dual and the center acts trivially on the even powers.
+Use inverse elements to pass to left actions. On $\langle a\rangle$
+a coboundary has coefficient of $z^m$ equal to zero at $a$.
+
+The group is countable and each nonidentity element fixes at most
+two points. Choose a disc $U$ relatively compact in a larger disc in $\mathcal U$
+with disjoint translates of that larger disc, using a point with
+trivial stabilizer. They miss $0,\infty$. Choose a smooth compactly
+supported tensor $\mu$ of type $(T\PP^1)^{\otimes m}\otimes
+\overline{T^*\PP^1}$ on $U$ and extend by equivariance to
+all its translates and by zero elsewhere. In affine coordinates
+\[
+              \mu(gz)=g'(z)^m\,\overline{g'(z)}^{-1}\mu(z).
+\]
+For $m\ge1$ this tensor is bounded in a spherical metric. To see this,
+the spherical derivatives of $g$ on $\overline U$ are bounded uniformly
+in $g$. For any sequence of
+distinct M\"obius maps here, normalize their matrices to norm one and
+pass to a limit. It has rank one by discreteness. Its kernel point
+cannot be in the larger disc, since otherwise the images of that
+disc cover every compact set outside the limiting image point for
+large indices, by applying the inverse maps. Off the kernel the maps
+converge smoothly. This proves the derivative bound.
+
+The equation $\bd F=\mu$ on the sphere has a solution in $W^{1,p}$
+for every finite $p>1$, by elliptic regularity and
+$H^1(\PP^1,\OO(2m))=0$. Then $F|g-F$ is holomorphic and
+defines a group cocycle.
+
+For the annulus $A=\{r<|z|<|\lambda|r\}$, Cauchy--Green gives
+\[
+ [z^m](F|a-F)
+  =\frac1{2\pi i}\left(\int_{|z|=|\lambda|r}
+                 -\int_{|z|=r}\right)\frac{F(z)}{z^{m+1}}\,\dd z
+  =\frac1\pi\int_A\frac{\mu(z)}{z^{m+1}}\,\dd A(z).
+\]
+One can use almost every $r>0$ or smooth approximation in $W^{1,p}$
+with $p>2$. Change variables on the translates of $U$, grouping by
+left cosets of $\langle a\rangle$. The final integral without the
+factor $1/\pi$ becomes
+\[
+ \int_U\mu(z)P_{m+1}(z)\,\dd A(z),\qquad
+ P_k(z)=\sum_{\langle a\rangle\backslash D}
+                     \left(\frac{g'(z)}{g(z)}\right)^k .
+\]
+Indeed each orbit under multiplication by $\lambda$ meets the
+annulus once off its boundary circles, and the logarithmic derivative
+is unchanged by that multiplication.
+
+For convergence, put $c_g=g'/g$ on $U$. Integrate $|c_g|^2$ over
+the original larger disc. It is the area of the image in
+$\Cstar/\langle\lambda\rangle$ with the metric $|\dd z/z|^2$.
+The indicated images are embedded and disjoint for distinct cosets.
+Their total area is at most the area of this compact torus.
+The submean inequality thus gives
+\[
+                 \sum_{\langle a\rangle\backslash D}
+                            \sup_{\overline U}|c_g|^2 <\infty .
+\]
+This justifies both the changes of variables and locally uniform
+convergence for all $k\ge2$.
+
+At a fixed point of $U$ the nonzero numbers $c_g$ are square summable.
+Their power sums cannot be eventually zero. Otherwise
+$\sum_g c_g^2/(1-tc_g)$ would be a polynomial near zero by its Taylor
+series. The sum is meromorphic on the plane, normally convergent away
+from its poles, with a genuine pole at $1/c_g$ for each distinct value,
+since equal values add with positive integer multiplicity.
+This is a contradiction. Choose arbitrarily large $m$ with
+$P_{m+1}$ nonzero somewhere, then choose the original test tensor
+on $U$ so its integral against $P_{m+1}$ is nonzero. The coefficient
+test proves the lemma.
+\end{proof}
+
+\section{Finite presentation and the noncompact quotient}\label{sec:finite-pres}
+\subsection{A finitely generated group with full limit set}\label{subsec:a-finitely-generated-group-with-full-limit-set}
+Return to $\Delta$ in Section~\ref{sec:projection}. We first show that some finitely
+generated subgroup $\Delta_0\subset\Delta$ has the whole Riemann
+sphere as limit set, i.e.\ empty ordinary set modulo the center.
+
+Choose a loxodromic element $a$ of $\Delta$, which exists since the
+projected Kleinian group is nonelementary by Zariski density \cite{maskit}. Take a
+loop in $Y$ representing a lift to $\Gamma$, and a domain $B$
+as in Lemma~\ref{lem:uniform-local} containing it. Let $L$ be given by that lemma, enlarged
+to be connected of finite topological type. Take $\Delta_0$ to be
+the image of $\pi_1 L$ in $\Delta$. If its projection had nonempty
+ordinary set, Lemma~\ref{lem:eichler} would give, for arbitrarily large $m$, a
+class on that projection detected by $a$. Pull it back to $L$
+using the fundamental group map. This is ordinary cohomology with
+local coefficients, via a classifying map. The pullback is nonzero
+on the chosen loop since it maps a generator to the loxodromic element.
+By Lemma~\ref{lem:uniform-local} its restriction to $B$ would come from
+$Y$, in contradiction with Lemma~\ref{lem:twisted}. Thus $\Delta_0$ has full limit set.
+
+\subsection{Finite index from the limit set}\label{subsec:what-the-full-limit-set-gives}
+Every finitely generated overgroup of $\Delta_0$ inside $\Delta$
+contains it with finite index if $\Delta$ has infinite covolume,
+by Yang--Jiang \cite[Theorem~1.3]{yj}. Both subgroups have the same
+full limit set. Passage through the finite center does not affect
+finite index. If $\Delta$ has finite covolume, it is itself finitely
+generated \cite{ragbook} and we replace $\Delta_0$ by $\Delta$. In either case
+write $\Delta$ as an increasing union of finitely generated
+$\Delta_i$ starting at $\Delta_0$, each containing $\Delta_0$
+with finite index. This includes the possibility of a constant chain.
+The subgroup $\Delta_0$ is Zariski dense in $S$, since any proper
+algebraic subgroup of $\group$ is virtually solvable and a
+virtually solvable discrete subgroup is elementary.
+
+We will use a finitely generated overgroup of $\Delta_0$ to test
+cohomology in degrees one and two. We include the details to avoid
+any assumption about finite generation of $\Gamma$. If $\Delta$
+has compact quotient, we use
+Section~\ref{sec:compact-quotient}.
+
+\subsection{Testing degrees one and two}\label{subsec:testing-degrees-one-and-two}
+Suppose $\Delta\backslash S$ is noncompact. For each $i$ let
+$\Gamma_i$ be the inverse image of $\Delta_i$ in $\Gamma$.
+The subgroup $N$ is finitely generated nilpotent. In fact any discrete
+subgroup of a simply connected nilpotent group is cocompact in the
+connected real subgroup generated by its logarithms. To see this, for
+a nontrivial subgroup choose a nonidentity central element in it.
+The real line through its logarithm is central in the generated Lie
+algebra since the exponential is bijective and the adjoint action
+is unipotent. The intersection with the corresponding one-parameter
+group is a lattice. Projection modulo that line is therefore discrete
+(reduce lifts modulo the lattice). Induction on dimension proves
+cocompactness and finite generation.
+
+The groups $\Delta_i$ are finitely presented. By Selberg's lemma each has a
+torsion-free subgroup of finite index. This subgroup projects
+injectively to $\psl$. Its quotient of hyperbolic three-space is
+homeomorphic to the interior of a compact three-manifold by
+the tameness theorem of Agol and of Calegari--Gabai
+\cite{agol,calegari,canary}. It therefore admits a finite
+classifying space. Passing to a finite extension preserves finite
+presentability. Since a finitely generated nilpotent
+group is finitely presented, $\Gamma_0$ is finitely presented as
+an extension. Map a finite presentation complex $P_0$ for $\Gamma_0$
+to $Y$ realizing the inclusion in $\Gamma$, by loops and null
+homotopies of the relators. In degrees one and two the maps
+\[
+                 H^j(\Gamma_0,V_m)\longrightarrow H^j(P_0,V_m)
+\]
+are injective, since a classifying space is obtained by attaching
+cells of dimension at least three.
+
+Apply Lemma~\ref{lem:uniform-local} with $B$ containing the image of $P_0$ and enlarge
+$L$ to a connected relatively compact smooth domain of finite
+topological type. Choose $i$ so the image of $\pi_1L$ in $\Delta$
+lies in $\Delta_i$. For $j=1,2$ the composite
+\[
+ H^j(\Delta_i,V_m)\longrightarrow H^j(\Delta_0,V_m)
+ \longrightarrow H^j(\Gamma_0,V_m)\longrightarrow H^j(P_0,V_m)
+\]
+is zero for all sufficiently large $m$. Indeed pull back a class on $\Delta_i$ to $L$ by its
+fundamental group map. Its restriction to $B$ comes from $Y$ by
+Lemma~\ref{lem:uniform-local} and so vanishes by Lemma~\ref{lem:twisted}. Pullback from $B$ to $P_0$
+is the displayed composite by naturality.
+The first arrow is injective by finite-index transfer. The second
+is injective by inflation in degree one. In degree two its kernel
+comes from
+\[
+ H^1(N,V_m)^{\Delta_0}
+   =\big(\operatorname{Hom}(N,\C)\otimes V_m\big)^{\Delta_0}.
+\]
+This is zero for large $m$ since $V_m^*$ is irreducible on $\Delta_0$
+by Zariski density and its dimension tends to infinity.
+
+We have shown $H^1(\Delta_i,V_m)=H^2(\Delta_i,V_m)=0$ for all large
+$m$. This persists for all later indices by the same argument.
+Higher cohomology is zero for every $m$. Indeed a torsion-free
+finite-index subgroup has a noncompact hyperbolic three-manifold
+as classifying space. Its top cohomology with any finite-dimensional
+local coefficients vanishes by duality with locally finite homology
+in degree zero. Then use transfer. Also $H^0(\Delta_i,V_m)=0$
+for $m>0$ by Zariski density.
+
+Increase $i$ so that $H^1(\Delta_i,\C)=0$. This is possible because
+restriction maps these spaces injectively into the finite-dimensional
+$H^1(\Delta_0,\C)$. Their decreasing images stabilize, and a member
+of the stable image gives compatible additive characters, hence a
+character on $\Delta$. It must vanish since $\Gamma$ surjects onto
+$\Delta$ and $H^1(Y,\C)=0$. For this fixed $i$ we get
+\[
+ \chi(\Delta_i,V_m)=0\quad(m\gg1),\qquad
+ \chi(\Delta_i,V_0)=1+\dim H^2(\Delta_i,\C)>0.
+\]
+
+\subsection{Euler characteristics with varying coefficients}
+\label{sec:trace}
+A group with a finite-index subgroup admitting a finite classifying space
+has a finite resolution of the trivial complex module by finitely
+generated projectives over its complex group ring. Indeed induce
+the finite free resolution from that subgroup. The trivial module
+splits off the resulting permutation module by averaging. The
+property of having a finite resolution by finitely generated
+projectives passes to summands. One can see this by taking finite free
+covers of both summands and using Schanuel's lemma inductively on
+the kernels, starting with the projective case.
+
+Hence $\chi(\Delta_i,V_m)$ is a fixed finite linear combination
+of traces $\tr(g|V_m)$, $g\in\Delta_i$. Represent each projective
+by an idempotent matrix over the group ring and take the trace of
+the induced idempotent on cochains. For eigenvalues $a,a^{-1}$ of
+$g$, the trace is $\sum_{j=-m}^m a^{2j}$, valid also for Jordan blocks.
+It is $2m+1$ if $a^2=1$ and otherwise a sum of exponentials with
+nonzero bases. Thus the Euler sequence satisfies a linear recurrence
+with nonzero constant term. Eventual zero forces zero back to $m=0$,
+a contradiction.
+
+\section{A compact semisimple quotient}\label{sec:compact-quotient}
+Suppose now $\Delta\backslash S$ is compact. Set
+$E=R/[R,R]$, a complex vector space with its $S$-action. Let
+$W$ be the real linear span of the image of $N$ in $E$. It is
+$\Delta$-invariant by conjugation.
+
+In fact $W$ is $S$-invariant. This is a special case of Borel density.
+Directly, use the continuous equivariant map $S/\Delta\to
+\operatorname{Gr}_{\R}(\dim_{\R} W,E)$ sending $s\Delta$ to $sW$.
+For each fixed unipotent element of $S$, almost every point is
+recurrent under its iterates by the finite invariant measure on
+$S/\Delta$. In the real Pl\"ucker embedding, positive iterates of a
+unipotent converge projectively to a fixed point, by taking the leading
+coefficient of a vector polynomial. Hence recurrent images are fixed.
+Full support and continuity show that $W$ is fixed. Unipotents
+generate $S$.
+
+Perfectness gives $\fs E=E$, so $E$ has no trivial summand by complete
+reducibility. Neither does the real submodule $W$ for the underlying
+real semisimple algebra. Therefore $W=\fs W$ over $\R$ and
+$iW\subset W$ by applying $i\xi$ in place of $\xi$. Thus $Q=E/W$
+is a complex $S$-module without trivial summands.
+
+The $R$-components of elements of $\Gamma$, projected to $Q$, define
+a cocycle $z:\Delta\to Q$ since $N$ maps to zero. We have
+$H^1(\Delta,Q)=0$ by the closed hyperbolic vanishing theorem of
+Raghunathan \cite{ragh}, in the form proved by Menal-Ferrer and Porti
+\cite[Theorem~2.1 and Corollary~2.2]{mp} for
+\emph{nontrivial holomorphic} irreducible representations.
+These are the positive symmetric powers of the standard
+representation, and those are the only ones needed here. Apply it on a torsion-free finite-index subgroup
+projecting injectively to $\psl$, then use transfer.
+Write $z(d)=b-db$ for $b\in Q$. With $q:R\to Q$ the quotient,
+the holomorphic map
+\[
+               (v,s)\ \longmapsto\ s^{-1}\big(q(v)-b\big)
+\]
+on $R\rtimes S$ is invariant under left multiplication by $\Gamma$.
+Thus $Q=0$ by $\OO(Y)=\C$.
+
+The real Lie algebra generated by $\log N$ now surjects onto the
+abelianization of $\frad$, so equals $\frad$ as a real Lie algebra
+by nilpotence (induct down the lower central series). The argument with logarithms in Section~\ref{sec:finite-pres} gives
+compactness of $N\backslash R$. Thus $Y$ fibers over a compact base
+with compact fiber and is compact, contradicting \eqref{eq:vanishing} in
+top degree. This proves Theorem~\ref{thm:kleinian} and hence
+Theorem~\ref{thm:homogeneous}.
+
+\section{Semisimple groups of arbitrary rank}\label{sec:any-rank}
+For a semisimple group of larger rank, the projection of a discrete
+group to a simple factor need not be discrete. The Euler
+characteristic argument still gives a conclusion under a finiteness
+condition.
+\begin{proposition}\label{prop:semisimple}
+Suppose $Y=\Gamma\backslash G$ where $G$ is a nontrivial simply
+connected complex semisimple Lie group and $\Gamma$ has a finite-index
+subgroup admitting a finite classifying space. It cannot have both
+$\OO(Y)=\C$ and \eqref{eq:vanishing}. 
+\end{proposition}
+\begin{proof}
+The group $G$ is Stein, so Cartan--Leray
+would give $H^j(\Gamma,\OO(G))=0$ for $j>0$. Every irreducible
+holomorphic representation of $G$ occurs as a $\Gamma$-equivariant
+direct summand in $\OO(G)$ via matrix coefficients. To see the
+splitting, project to the corresponding isotypic component under
+right translations by a maximal compact group, by character
+integration. On restriction to that group this is the matrix
+coefficient space by the Peter--Weyl theorem, and restriction is
+injective by total reality. The projection commutes with left
+translations. Under left translations the component is a sum of
+copies of the desired representation, choosing duals appropriately.
+
+Thus for every finite-dimensional holomorphic representation $V$,
+$\chi(\Gamma,V)=\dim V^G$. Indeed invariant matrix coefficients
+on the quotient are constant, and such representations split into
+irreducibles. By Subsection~\ref{sec:trace} this Euler characteristic is a finite
+combination of point traces. Take $V=\operatorname{End}(\fg)^{\otimes m}$
+for $m\ge0$, with the conjugation action. For the traces
+on a maximal compact group $K$, this asserts that all moments of the
+continuous nonconstant real function $|\tr \Ad(k)|^2$ with respect
+to Haar probability are given by finitely many point masses, possibly
+at complex numbers. A real nonzero polynomial vanishing on those numbers and their
+conjugates, squared, has zero integral by this assertion and strictly
+positive integral by full support. This is impossible.
+\end{proof}

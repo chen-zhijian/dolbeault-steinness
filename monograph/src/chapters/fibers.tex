@@ -1,0 +1,371 @@
+\chapter{Small fibers and the first dimension gaps}\label{ch:fibers}
+
+\section{Nonreduced level spaces}\label{sec:small}
+\begin{proposition}\label{prop:singular-surface}
+Let $Z$ be a complex space of dimension at most two with no compact
+positive-dimensional irreducible component. Suppose in dimension two
+that $H^1(Z,\Om_Z^p)=0$ for $p=0,1,2$. Then $Z$ is Stein.
+\end{proposition}
+\begin{proof}
+The assertion in dimensions zero and one follows from
+Section~\ref{sec:coh-criteria}. In dimension two
+Lemma~\ref{lem:curve-exclusion} excludes every compact curve. For an
+irreducible surface component $B$ with its reduced structure, the
+surjection $\Om_Z^p\to\Om_B^p$ induces a surjection on $H^1$ by
+Theorem~\ref{thm:siu} on its kernel. Thus $H^1(B,\Om_B^p)=0$.
+
+Let $\nu:S\to B$ be the normalization. It is finite and $S$ has no
+compact curve. The kernel and cokernel of
+$\Om_B^p\to\nu_*\Om_S^p$ have support of dimension at most one.
+These supports, with their reduced structures, are Stein, since
+there is no compact curve. The coherent sheaves in question are
+acyclic, using their annihilator spaces and invariance of Steinness
+under reduction. The two exact sequences and finiteness give
+$H^1(S,\Om_S^p)=0$. By Theorem~\ref{thm:surface}, $S$ is Stein.
+The normalization of $Z_{\red}$ is the disjoint union of these
+normalizations and the Stein normalizations of the components of
+lower dimension. It is Stein. Finite descent and passage from the
+reduction to $Z$ give the assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:small-fibers}
+Suppose $X$ satisfies \eqref{eq:vanishing} and admits a holomorphic
+map $X\to\C^m$ all of whose fibers have dimension at most two. Then
+$X$ is Stein.
+\end{theorem}
+\begin{proof}
+Each fiber has no positive-dimensional compact component by
+Proposition~\ref{prop:no-compact}. By Corollary~\ref{cor:three-fiber}
+it satisfies the cohomology hypothesis of
+Proposition~\ref{prop:singular-surface}. Thus each fiber is Stein. Apply
+Theorem~\ref{thm:vaj}.
+\end{proof}
+
+\begin{corollary}\label{cor:dim-three}
+A threefold satisfying \eqref{eq:vanishing} is Stein if it has a
+nonconstant holomorphic function, in particular if $b_1(X)>0$.
+In arbitrary dimension $r(X)$ can be neither $n-1$ nor $n-2$.
+\end{corollary}
+\begin{proof}
+A nonconstant function has fibers of dimension at most two in dimension
+three. Use Theorem~\ref{thm:small-fibers} and
+Proposition~\ref{prop:periods}. The rank assertion follows from
+Corollary~\ref{cor:rank} and Theorem~\ref{thm:surface}.
+\end{proof}
+
+\begin{proposition}\label{prop:exceptional-fibers}
+Take the tuple $F$ of Lemma~\ref{lem:tuple} on a manifold satisfying
+\eqref{eq:vanishing}. If a nonempty fiber has a connected component
+of dimension at most two, the full fiber is a single reduced point.
+\end{proposition}
+\begin{proof}
+For such a component $B$, Lemma~\ref{lem:koszul} and
+Proposition~\ref{prop:no-compact} extend every function on $B$ to $X$
+with zero restriction to all other components. Lifting $1$ and using
+\eqref{eq:test-pairs} excludes any other component. By
+Corollary~\ref{cor:three-fiber} and
+Proposition~\ref{prop:singular-surface}, $B$ is Stein. Separation on
+$B$ and \eqref{eq:test-pairs} now force a single point $x$. Its
+Zariski tangent space is $\ker\dd F_x$. Every ambient global function
+has zero derivative on this space by \eqref{eq:test-jets}, and all
+functions on the point space extend. The local algebra is Artinian,
+so every element of it is such a function. Consequently the Zariski
+tangent space vanishes and Nakayama's lemma gives reducedness.
+\end{proof}
+
+\begin{corollary}\label{cor:convex}
+A holomorphically convex manifold satisfying \eqref{eq:vanishing}
+is Stein.
+\end{corollary}
+\begin{proof}
+The Remmert reduction is proper over a Stein space with connected
+fibers and direct image structure sheaf equal to that of the base
+\cite{gr}. Its fibers are precisely the sets of points indistinguishable
+by global functions. They are compact and, by Lemma~\ref{lem:tuple},
+are common level sets of finitely many global functions.
+Proposition~\ref{prop:no-compact} makes them zero-dimensional. The
+reduction is finite, which gives Steinness.
+\end{proof}
+
+\section{Hypersurfaces on which functions are constant}\label{sec:collapsed}
+\begin{proposition}\label{prop:collapsed}
+Assume $H^1(X,\OO_X)=0$. Let $D$ be a reduced irreducible hypersurface
+on which every global holomorphic function is constant. If
+$c_1(\OO_X(D))=0$ in real cohomology then $r(X)\le1$.
+\end{proposition}
+\begin{proof}
+Fix a small closed ball $B$ in $D_{\reg}$ with relative interior.
+By Lemma~\ref{lem:approx} there is a compact $L\supset B$ such
+that every function holomorphic near $L$ is constant on $B$.
+
+\step{A defining equation up to multiplicity}
+As in Corollary~\ref{cor:flat-divisor} the bundle $\OO_X(D)$ is
+induced by a character $\chi:H_1(X,\Z)\to\C^*$. Choose a relatively
+compact smooth connected domain $U$ containing $L$ such that all
+branches of $D$ near $L$ belong to the same irreducible component of
+$D\cap U$ as $B$. For this, cover $D\cap L$ by finitely many small
+neighborhoods with finitely many local branches. In each branch choose
+a regular point and join it to $B$ in the connected $D_{\reg}$.
+Enclose the neighborhoods, paths and $L$ in $U$.
+
+The image of $H_1(U,\Z)$ in $H_1(X,\Z)$ is finitely generated. For
+some $m>0$, $\chi^m$ has an additive logarithm on this subgroup,
+by killing its finite torsion. Extend the logarithm to the entire
+group by divisibility of $\C$. Exponentiating gives a character with
+zero Chern class, hence holomorphically trivial on $X$, agreeing with
+$\chi^m$ on $U$. Thus $\OO_X(mD)$ is trivial on $U$. Obtain a function
+$P$ there with divisor $mD$. In a smaller chart at a point of the
+relative interior of $B$ we may write $P=h^m$ for a transverse
+coordinate $h$.
+
+\step{Transverse coefficients}
+Write any $g\in\OO(X)$ as $\sum_i a_i(y)h^i$ in this chart.
+If $k$ is the first index with nonconstant coefficient it is positive.
+Form
+\[
+ R=\prod_{\zeta^m=1}
+     \left(g-\sum_{i<k} a_i(\zeta h)^i\right).
+\]
+By invariance under $h\mapsto\zeta h$, this is a polynomial in $P,g$
+with constant coefficients, defined throughout $U$. Its first nonzero
+transverse coefficient is $C a_k(y)^s$ with $C\ne0$, $s\ge1$.
+Each factor either has an earlier nonzero constant coefficient or
+starts with $a_kh^k$, and the factor for $\zeta=1$ does the latter.
+Let $b$ be the divisorial order obtained. By the choice of $U$,
+$R^m/P^b$ has no polar divisor near $L$ and is therefore holomorphic
+there. On the smaller ball its restriction is $(Ca_k^s)^m$, a
+contradiction. All coefficients are constant. Thus in the chart all
+global functions depend only on $h$, so each pairwise differential
+wedge vanishes identically on $X$.
+\end{proof}
+
+\begin{corollary}\label{cor:fourfold}
+If a fourfold satisfying \eqref{eq:vanishing} has $b_2(X)=0$ and
+$r(X)\ge2$, it is Stein.
+\end{corollary}
+\begin{proof}
+The tuple in Lemma~\ref{lem:tuple} has no hypersurface in a fiber by
+Proposition~\ref{prop:collapsed}. Apply Theorem~\ref{thm:small-fibers}.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\section{Why the middle column matters}\label{sec:kummer}
+Testing the structure sheaf and the canonical bundle alone does not
+suffice, even for a surface with a continuous plurisubharmonic
+exhaustion. We give a noncompact version of the Kummer construction.
+\begin{example}\label{ex:kummer}
+There is a smooth connected noncompact complex surface $S$ with
+trivial canonical bundle, with $\OO(S)=\C$, and with
+\[
+\begin{array}{c|ccc}
+ \dim H^q(S,\Om_S^p)&p=0&p=1&p=2\\ \hline
+ q=0&1&0&1\\
+ q=1&0&10&0\\
+ q=2&0&0&0
+\end{array}
+\]
+\end{example}
+\begin{proof}
+
+\step{The covering group}
+Put $\alpha=\sqrt2$ and quotient $\C^2$ by the translations generated by
+$(1,0),(0,1),(i,\alpha)$. Call the surface $Y$. These three generators
+are real linearly independent. After the first two identifications we
+have $W=(\C^*)^2$ with coordinates $u=e^{2\pi i z}$, $v=e^{2\pi i w}$.
+Then $Y$ is the quotient of $W$ by the infinite cyclic group generated by
+\[
+ T(u,v)=(e^{-2\pi}u,e^{2\pi i\alpha}v).
+\]
+By the Cartan--Leray sequence for the covering, since $W$ is Stein,
+the cohomology of $\OO_Y$ is the kernel and cokernel of
+$T^*-1$ on $\OO(W)$ in degrees zero and one, and zero above one.
+Indeed this is the two-term complex computing infinite cyclic group
+cohomology. On a Laurent monomial $u^m v^l$ the multiplier is
+\[
+ e^{-2\pi m+2\pi i l\alpha}-1.
+\]
+It vanishes only for $m=l=0$. For $m\ne0$ its modulus is bounded
+below by $1-e^{-2\pi}$. For $m=0$, $l\ne0$ it is bounded below
+by $c/|l|$, using the distance from $l\sqrt2$ to its nearest integer
+$k$ and $|2l^2-k^2|\ge1$.
+Dividing all nonconstant Laurent coefficients by their multipliers
+therefore preserves normal convergence on compact subannuli. This
+follows also from Cauchy estimates on slightly larger polyannuli.
+
+Consequently $\OO(Y)=\C$ and $H^1(Y,\OO_Y)=\C$, with the latter
+represented by the constant value one on the generator $T$ of a
+group one-cocycle. The cotangent bundle has frame $\dd z,\dd w$.
+
+\step{The involution}
+The involution $\iota$ induced by $(z,w)\mapsto(-z,-w)$ conjugates
+$T$ to $T^{-1}$ on $W$. It thus acts by $-1$ on $H^1(Y,\OO_Y)$,
+since the constant cocycle just described takes value $-1$ on
+$T^{-1}$. On the invariant frame of holomorphic differentials the
+action is also $-1$. In degree $q=1$ the signs on the three columns
+are therefore $-,+,-$, with dimensions $1,2,1$.
+
+The fixed points of $\iota$ are the half-periods modulo the translation
+group, so there are $2^3=8$. Blow them all up, obtaining $\widetilde Y$,
+and let $S$ be the quotient by the lifted involution. Near an exceptional
+curve, in blow-up coordinates $(a,b)$ with original coordinates $(a,ab)$,
+the action is $(a,b)\mapsto(-a,b)$. The quotient coordinates are
+$(a^2,b)$. The other chart is the same, so $S$ is smooth. The form
+$\dd z\wedge\dd w$ pulls back locally to $a\,\dd a\wedge\dd b$,
+and therefore descends to a nowhere vanishing two-form in the quotient
+coordinates.
+
+By the noncompact blow-up formula \cite[Theorem~1.2]{meng}, applied
+one point at a time, the changes in Dolbeault cohomology are precisely
+eight additional classes of type $(1,1)$. The formula is by pullback
+and the exceptional classes, so the original action on the old
+summand is unchanged and the eight new classes are fixed.
+
+Write $\pi:\widetilde Y\to S$ for the quotient. In the local coordinates
+above, invariant functions are even in $a$, and the coefficient of a
+term containing $\dd a$ must be odd. Hence in all degrees
+\[
+ \Om_S^p=(\pi_*\Om_{\widetilde Y}^p)^{\iota}.
+\]
+Finiteness of $\pi$ and the averaging projection give the same equality
+on cohomology. Taking invariants gives the displayed table, with
+$2+8=10$ in its middle. Noncompactness follows from that of $Y$
+and properness of the finite quotient. In fact $(\Im w)^2$ on $Y$
+is a proper plurisubharmonic function, invariant under $\iota$.
+It induces a continuous plurisubharmonic exhaustion of $S$.
+Indeed the sublevels of $|\Im w|$ have compact closure by reducing
+$(\Re z,\Im z,\Re w)$ modulo the projected translation lattice, and the
+plurisubharmonic function descends through the finite quotient by
+the disc characterization, lifting locally after a finite branched
+change of parameter.
+\end{proof}
+
+Eight of the ten middle classes arise on resolution. Two are already
+invariant before blowing up. In particular the example separates the
+two end columns from the full hypothesis of Theorem~\ref{thm:surface}.
+
+\section{Global forms on a threefold with only constant functions}
+\label{sec:three-forms}
+By Corollary~\ref{cor:dim-three}, the case $\OO(X)=\C$ is decisive
+in dimension three. In this case the two Koszul complexes associated
+to a one-form and a vector field restrict the possible dimensions of
+the spaces of global forms. Write $h_p=\dim H^0(X,\Om_X^p)$.
+
+\begin{proposition}\label{prop:three-forms}
+Let $X$ be a threefold satisfying \eqref{eq:vanishing} with
+$\OO(X)=\C$, $b_2(X)=0$ and no compact curves. Then
+$(h_1,h_2,h_3,b_3)$ is one of the rows of the following table.
+\[
+\begin{array}{cccc@{\qquad}l}
+ \toprule
+ h_1&h_2&h_3&b_3&\text{Additional conclusion}\\
+ \midrule
+ 0&0&0&0&\\
+ 0&0&1&1&\text{volume form}\\
+ 0&1&1&0&\text{vector field with one simple zero}\\
+ 1&1&1&1&\text{contact form}\\
+ 3&3&1&1&\text{holomorphic coframe}\\
+ \bottomrule
+\end{array}
+\]
+In the third row the field may be normalized to have trace one
+at its zero.
+\end{proposition}
+\begin{proof}
+By Corollary~\ref{cor:flat-divisor} there is no nonempty effective
+divisor, and $h_p\le\binom3p$. Any nonzero top form $\sigma$
+trivializes $K_X$. Propositions~\ref{prop:topology}
+and~\ref{prop:periods} imply that $\dd$ on global one-forms is
+injective and that
+\[
+ h_2=h_1+\delta,\qquad b_3=h_3-\delta,\qquad
+ \delta=\rk\bigl(\dd:H^0(X,\Om_X^2)\longrightarrow H^0(X,K_X)\bigr).
+\]
+
+Suppose $h_1>0$ and take any nonzero global one-form $\alpha$.
+Its zero scheme $Z$ has dimension at most one, hence is Stein
+by the absence of compact curves. Consider the complex
+\[
+ \OO_X\xrightarrow{\alpha\wedge}\Om_X^1
+ \xrightarrow{\alpha\wedge}\Om_X^2
+ \xrightarrow{\alpha\wedge}K_X
+\]
+in degrees zero to three. Its cohomology sheaves are coherent
+on $Z$, since contraction with coordinate fields gives homotopies
+for multiplication by the coefficients of $\alpha$. Its last
+hypercohomology group is therefore $H^0(Z,K_X|_Z)$. Computing
+instead by global sections bounds its dimension by $h_3\le1$.
+By Stein interpolation $Z$ is empty or a single reduced point.
+Indeed values at two distinct points may be prescribed independently,
+and at a point of a finite space the dimension is the local length.
+
+At an isolated zero the three coefficients form a regular sequence.
+The complex has no cohomology sheaves below degree three,
+including when $Z$ is empty. Taking Euler characteristics now gives
+\[
+ 0\le 1+\delta-h_3=1-h_1+h_2-h_3=-\operatorname{length}(Z)\le0.
+\]
+Hence $h_3=1$, $\delta=0$, and every such $\alpha$ is nowhere zero.
+The pairing of global one-forms with global two-forms by exterior
+product is perfect. Indeed $\alpha\wedge$ maps onto the top forms
+for every nonzero $\alpha$, and $h_1=h_2$. If $h_1=2$, the wedge
+of a basis would be nonzero, by meromorphic independence, and
+would pair to zero with both basis elements. If $h_1=1$, then
+$\dd\alpha$ spans the two-forms, so $\alpha\wedge\dd\alpha$ is
+nowhere zero. If $h_1=3$, the wedge of a basis trivializes $K_X$.
+
+If $h_1=0$, the dimension formulas give the first three rows.
+In the third, write $\dd\beta=\sigma$ and define $v$ by
+$\iota_v\sigma=\beta$. Its zero scheme is again Stein.
+In the complex of contraction by $v$ ending at $\OO_X$,
+the last hypercohomology group is both the functions on this scheme
+and $\C$, since $h_1=0$. Thus $v$ has just one zero and its
+coefficients there generate the maximal ideal. Its linearization
+is invertible and has trace one, by
+$\mathcal L_v\sigma=\dd\beta=\sigma$.
+\end{proof}
+
+The table gives necessary conditions only. The exclusion of compact
+curves holds, for example, in the K\"ahler case by
+Proposition~\ref{prop:topology}. When $b_2$ is positive, a related
+test applies if $K_X$ is trivial. In this test the hypothesis on
+the zero schemes is explicit.
+
+\begin{proposition}\label{prop:positive-second}
+Suppose $X$ is a threefold satisfying \eqref{eq:vanishing},
+$\OO(X)=\C$, $K_X\simeq\OO_X$ and $b_2(X)>0$. Assume the zero scheme
+of each nonzero holomorphic one-form or vector field on $X$ is Stein.
+Then $h_1=0$ and $h_2=h_3=b_2=b_3=1$. A nonzero holomorphic vector
+field has a single simple zero, with trace zero.
+\end{proposition}
+\begin{proof}
+Let $P$ and $U$ be the spaces of global holomorphic one-forms and
+vector fields, respectively. Contraction with a volume form $\sigma$
+identifies $U$ with the two-forms. For a nonzero member of either
+space, the last hypercohomology group of its Koszul complex, as in
+Proposition~\ref{prop:three-forms}, is the ring of functions on
+its zero scheme, identified as a vector space via $\sigma$ when
+necessary. It is also the cokernel of evaluation against that member
+from the other space to $\C$. Thus a member has no zeros precisely
+when it pairs nontrivially with some member of the other space.
+Otherwise it has a single simple zero.
+
+If both spaces are nonzero, a zero of a nonzero $v\in U$ forces
+every $\alpha\in P$ to vanish there. Indeed $\alpha(v)$ is then
+identically zero, so its differential vanishes and the linearization
+of $v$ is invertible. The same reasoning works with the roles reversed.
+For a common zero of two nonzero members, write $Bz$ and $Cz$ for
+the linear parts of the two columns of coefficients. The quadratic
+term $z^{\rm T}B^{\rm T}Cz$ vanishes identically. This would make an
+invertible matrix of odd order skew symmetric. Hence if both spaces
+are nonzero, evaluation at a point embeds each in a finite-dimensional
+space and their pairing is perfect. The injection $\dd:P\to U$
+would be onto, contradicting $b_2>0$.
+
+Thus $P=0$, since $b_2>0$ requires $U\ne0$. Any two fields $u,v$
+are pointwise dependent by $\iota_u\iota_v\sigma=0$. Off the unique
+zero of a fixed nonzero $v$, the ratio $u/v$ is holomorphic. It
+extends across the point by Hartogs' theorem and is constant.
+Thus $h_2=1$ and its generator must be closed since $b_2>0$.
+The de Rham complex gives the remaining equalities, and
+$\mathcal L_v\sigma=0$ gives trace zero.
+\end{proof}

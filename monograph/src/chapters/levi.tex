@@ -1,0 +1,323 @@
+\chapter{Interpolation under a tangential Levi bound}\label{ch:levi}
+
+\section{The criterion}\label{sec:levi-criterion}
+Let $X$ be a connected complex manifold of
+dimension $n>0$ admitting a smooth function $\varphi$ with
+$\omega=\ddc\varphi>0$. The metric can be incomplete and $\varphi$
+need not be proper. Suppose there is a smooth proper function
+$\rho:X\to[1,\infty)$ and a positive smooth function $f$ such that
+\begin{equation}\label{eq:lev}
+ \ddc\rho|_{\ker\partial\rho}\ge - f(\rho)\omega|_{\ker\partial\rho},
+                  \qquad \int_1^\infty \frac{\dd x}{f(x)}=\infty .
+\end{equation}
+At critical points the inequality applies to the entire tangent space.
+At regular points it is a bound on the Levi form tangent to a level.
+
+
+\begin{theorem}\label{thm:levi}
+Under \eqref{eq:lev}, assume that $H^1(X,K_X)$ is Hausdorff in the
+Dolbeault topology. Then the canonical bundle satisfies
+\eqref{eq:jet-lift} at every point and on every prescribed compact
+set. Consequently if $\dim H^q(X,\OO_X)<\infty$ for every $q>0$,
+then $X$ is Stein.
+\end{theorem}
+
+The last assertion follows from Proposition~\ref{prop:jets}. The
+hypothesis permits, for instance, $f(x)=C x\log(e+x)$ with $C>0$.
+No bound on the gradient of $\rho$ or the curvature of $K_X^{-1}$ is
+assumed. The proof estimates a dual minimum on large sublevels. A
+parameter in its weight absorbs the negative part of the curvature
+and the cost of cutting off a test form. We use only estimates on
+compactly supported tests for the possibly incomplete metric.
+
+\section{The weights and the sublevel metrics}\label{sec:levi-weights}
+First we obtain a smooth proper $w:X\to[1,\infty)$ and a smooth
+convex increasing function $F:[1,\infty)\to[1,\infty)$ such that
+\begin{equation}\label{eq:scalar-growth}
+       \ddc w\ge-F(w)\omega,\qquad F(x)\ge x,\qquad
+                  \int_1^\infty\frac{\dd x}{F(x)}=\infty .
+\end{equation}
+Replace $f$ by $g=2f$. At each point there is a bound
+\[
+ \ddc\rho+g(\rho)\omega+
+     h(\rho)i\partial\rho\wedge\bd\rho\ \ge 0
+\]
+for a sufficiently large nonnegative coefficient. Indeed the first
+two terms together are strictly positive on the kernel. The coefficient
+can give strict positivity on the whole tangent space by completing
+a square. By compactness over bounded closed intervals, we can take
+a single smooth nonnegative function $h$.
+
+Choose an increasing smooth $M_0$ on $[1,\infty)$ with
+$M_0\ge 1$ and $M_0\ge g'+gh$. Solve
+\[
+ \frac{u''}{u'}=\frac{M_0-g'}g,\qquad u(1)=1,\qquad
+ u'(1)\ge\max(1,1/g(1)).
+\]
+Then $u'\ge1$. Put $w=u(\rho)$ and $F(u(x))=u'(x)g(x)$.
+These give \eqref{eq:scalar-growth}, since $u''\ge h u'$,
+$F'(u(x))=M_0(x)$ and the reciprocal integrals agree for $F,g$.
+
+\subsection{The varying weight}\label{subsec:the-varying-weight}
+For $s\ge0$ let $\Phi_s(x)$ solve the scalar initial value problem
+$\partial_s\Phi_s=F(\Phi_s)$, $\Phi_0(x)=x$. It exists for arbitrarily
+large $s$ by \eqref{eq:scalar-growth}. It is increasing and convex in $x$. In fact
+\[
+ \Phi_s'(x)=\frac{F(\Phi_s(x))}{F(x)},\qquad
+ \Phi_s''(x)=\frac{\Phi_s'(x)}{F(x)}
+                    \big(F'(\Phi_s(x))-F'(x)\big)\ge0 .
+\]
+Consequently for $\eta_s=\Phi_s(w)$ we have
+\begin{equation}\label{eq:flow-weight}
+ \ddc\eta_s\ge - F(\eta_s)\omega,\qquad
+ \partial_s\eta_s=F(\eta_s)\ge F(w).
+\end{equation}
+
+We use arbitrarily large $R$ with $F(2R)\le4F(R)$.
+If this failed at all sufficiently large dyadic $R$, the reciprocal
+integral in \eqref{eq:scalar-growth} would be finite by summation over dyadic intervals.
+On $X_R=\{w<2R\}$ put
+\[
+       a_R=\frac R{F(2R)},\quad b_R=a_R(w/(2R))^2,\qquad
+                             \omega_R=2\omega+\ddc b_R .
+\]
+Then $0\le b_R\le1$, and
+\begin{equation}\label{eq:sublevel-metric}
+ \omega_R\ge\omega+\frac{a_R}{2R^2}
+                      i\partial w\wedge\bd w .
+\end{equation}
+Indeed the negative part coming from $\ddc w$ is at most
+$a_R F(2R)/R$ times $\omega$. On any fixed compact these metrics
+converge smoothly to $2\omega$ as $R$ increases.
+
+Choose a real cutoff $\xi_R=\xi(w/R)$ with $0\le\xi\le1$,
+$\xi=1$ on $[0,1]$ and $\xi=0$ on $[3/2,\infty)$.
+The crucial estimate is
+\begin{equation}\label{eq:gradient-cost}
+      |\dd\xi_R|^2_{\omega_R}\le C/a_R\le C' F(w)/R
+                      \quad(R\le w\le 2R).
+\end{equation}
+This uses \eqref{eq:sublevel-metric} and the choice of $R$.
+All applications of the K\"ahler identities will involve compactly
+supported tests on $X_R$. Neither the geometry of its boundary nor
+completeness is required.
+
+\section{Duality and a fixed compact support}\label{sec:levi-dual}
+Fix the point $x$, coordinates and a holomorphic frame of $K_X$. Use the
+norm of the maximum absolute Taylor coefficient through degree
+$m$ on this finite jet space. Enlarge the given compact $K$ to
+contain a closed coordinate ball about $x$. It suffices to show
+that for all large $m$ every functional $\ell$ of dual norm one
+on that space satisfies
+\begin{equation}\label{eq:dual-jet}
+ \sup_{\gamma\in H^0(X,K_X),\ \|\gamma\|_K\le1}
+                  |\ell(j_x^m\gamma)|\ge e^{-C(m+1)} .
+\end{equation}
+Use any fixed smooth metric for the supremum. The constant can
+depend on the compact. We justify the recovery of the jets from this inequality at the end
+of the proof.
+
+\begin{proof}[Proof of Theorem~\ref{thm:levi}]
+Suppose \eqref{eq:dual-jet} fails for arbitrarily large orders and constants.
+Choose a sequence $m\to\infty$ and norm-one $\ell_m$ with the supremum
+at most $e^{-A_m m}$, $A_m\to\infty$.
+
+Represent $\ell_m$ on local holomorphic sections by an ordinary smooth
+$(0,n)$-form $T_m$ supported in a small fixed ball at $x$.
+For a coefficient use integration in the frame against the conjugate
+monomial times a radial smooth bump divided by the integral of the
+squared monomial times that bump. This denominator is bounded below
+by $e^{-C(m+1)}$ by integrating where all coordinates in modulus and
+the bump are bounded below by a positive constant. Since the absolute
+coefficients of $\ell_m$ sum to one, on this fixed support
+\[
+                    \|T_m\|_{C^k}\le e^{C_k(m+1)}
+                         \quad(k\ge0).
+\]
+We specify the radius below, independently of $m$.
+
+By Hahn--Banach the functional on global forms extends from their
+restrictions to continuous sections on $K$ with norm at most
+$e^{-A_m m}$. It can be represented on the global forms by a
+smooth $(0,n)$-form $P_m$ on a fixed compact neighborhood of $K$,
+with $\|P_m\|_{C^k}\le C_k e^{-A_m m}$. Indeed decompose the extended
+functional by a finite partition of unity and local frames into
+measures of this order on compact chart pieces. At each point in
+one piece replace evaluation in the frame by integration against a
+small fixed radial bump translated to that point. Use supports
+inside the corresponding chart, then integrate these smooth kernels
+against the measures. This preserves evaluation on holomorphic forms.
+
+\step{A compact primitive}
+Put $Q_m=T_m-P_m$, annihilating all global holomorphic top forms.
+Then there exists a smooth compactly supported $(0,n-1)$-form $U$
+such that $\bd U=Q_m$. Indeed the map $\bd$ on smooth $(n,0)$-forms
+has closed image by the Hausdorff hypothesis. Factor the functional
+through this map by open mapping, then use Hahn--Banach to obtain
+a compactly supported distributional primitive by transposition.
+Compactly supported currents and smooth forms give the same
+Dolbeault cohomology by the fine resolutions with compact supports.
+
+This primitive $U$ can be chosen on one fixed compact $L$ with
+$\|U\|_{C^0}\le e^{C(m+1)}$. To justify this, let $Z$ be the
+Fr\'echet space of smooth $(0,n)$-forms supported in the fixed compact
+of the data and annihilating all global holomorphic top forms.
+For a compact exhaustion $L_j$ take the Fr\'echet space of smooth
+$(0,n-1)$-forms supported in $L_j$ whose image under $\bd$ is in
+$Z$. These images cover $Z$ by the preceding argument. One image
+is nonmeagre by Baire, hence its linear map is an open surjection
+by the open mapping theorem in its nonmeagre-image form. Indeed
+the closure of the image of every zero neighborhood contains a
+zero neighborhood by scaling and subtraction, and the usual
+convergent series proof applies by completeness. Use that fixed $L_j$
+and the bounds on a finite number of data seminorms.
+
+\step{A fixed gap}
+Take a cutoff in the coordinate ball equal to one near $x$.
+Multiply a monomial of degree at most $m$ in the frame by this cutoff,
+choosing the monomial so that the resulting top form $g_m$ satisfies
+\[
+       |\langle T_m,g_m\rangle|\ge\binom{m+n}{n}^{-1}.
+\]
+All $\bd g_m$ have support in one fixed compact annulus $J$,
+and the norms of $g_m$ and its first derivatives are at most
+$e^{C(m+1)}$. Use a smooth function $\psi$ on $X$ with
+\[
+ \ddc\psi\ge2\omega,\qquad
+                b:=\sup_{\bigcup_m\supp T_m}\psi
+                 \ <\ a-3,\qquad a:=\min_J\psi .
+\]
+For this, add a cutoff of $\log(|z|^2+\epsilon)$ centered at $x$
+to a large fixed multiple of $\varphi$. The negative Levi terms are
+uniformly bounded on a fixed annulus away from the center. First fix
+the large multiple, then fix small $\epsilon>0$, then take the ball
+for the $T_m$ so small that the gap holds and the first cutoff is
+identically one there.
+
+All supports and constants above can now be fixed, including those
+in the compact primitive estimate. Pairings with $P_m$ in the
+displayed lower bound are negligible.
+
+\step{Minimization on a sublevel}
+Take $t=\lambda m$ with $\lambda$ sufficiently large and fixed.
+For any fixed $S>0$ use $0\le s\le S$ and set
+\[
+                       \chi_s=t(\psi+b_R)+\eta_s .
+\]
+Take $R$ with $F(2R)\le4F(R)$ so large that all the fixed supports are in
+$\{w<R\}$ and $F(R)\ge t$. For $U$ of type $(0,n-1)$ put
+\[
+ I(s)=\min_{\bd U=Q_m\ \text{on }X_R}
+                 \int_{X_R}|U|_{\omega_R}^2e^{\chi_s}\,\dd V_{\omega_R}.
+\]
+The distributional constraint gives a closed affine subspace,
+nonempty by the compact primitive. Write $U_s$ for its unique element
+of least norm. For all sufficiently large $m$ we have
+\begin{align}
+ e^{ta-C m-C_S}&\le I(s)\le e^{tM+C m+C_S},
+                  \qquad M=\max_L\psi+1,\label{eq:minimum-bounds}\\
+ \|Q_m\|_{\chi_s}^2 &\le e^{t(b+1)+C m+C_S}
+                   +e^{-2 A_m m+C't+C_S} .\label{eq:data-bounds}
+\end{align}
+The weighted norm here has the indicated positive exponential.
+The upper bounds use the compact primitive estimate, $b_R\le1$, and uniform metric
+comparison on fixed compacts. For the lower bound test the constraint
+against $g_m$ and use Cauchy--Schwarz with the opposite exponential
+on $\bd g_m$. The polynomial loss in testing by $g_m$ is absorbed into $Cm$.
+The constants $C,C'$ can be taken independent of $\lambda,S,R,m$.
+In particular, first choosing $\lambda$ large, for each fixed $S$
+the square norm in \eqref{eq:data-bounds} is $o(I(s))$ uniformly in $s,R$.
+
+At fixed $m,R,S$ the norms for different $s$ are equivalent on
+$X_R$ and the weights have bounded ratios and derivatives. Thus
+\begin{equation}\label{eq:variation}
+ I'(s)=\int_{X_R}F(\eta_s)|U_s|_{\omega_R}^2 e^{\chi_s}
+                                                  \,\dd V_{\omega_R}.
+\end{equation}
+Indeed use the minimizer at either parameter as trial at the other.
+The minimizers converge in norm at each parameter, since the norm
+ratios tend uniformly to one and squared distance to the minimizer
+equals excess squared norm in that parameter's space.
+
+\step{Curvature and cutoff costs}
+For the weight $e^{-\chi_s}$ let $h_s$ be the $(n,1)$-form dual
+to $U_s$ under wedge integration. More explicitly, using the inner
+product linear in the first entry, define it by
+\[
+        \int_{X_R} v\wedge U_s=(v,h_s)_{-\chi_s}
+        \quad\text{for test forms }v\text{ of type }(n,1).
+\]
+Its squared pointwise norm including that weight is $|U_s|_{\omega_R}^2 e^{\chi_s}$.
+The weighted conjugate Hodge star defining this duality is
+an antilinear isometry. Thus for variations $\bd u$ of $U_s$,
+orthogonality of $U_s$ to $\bd u$ says
+$\int h_s\wedge\bd u=0$. Hence $\bd h_s=0$. Testing the constraint against compactly supported
+$(n,0)$-forms gives
+\[
+               \|\bd^*_{-\chi_s}h_s\|_{-\chi_s}^2
+                                     =\|Q_m\|_{\chi_s}^2 .
+\]
+Here the adjoint denotes the formal weighted adjoint in the interior.
+These equations are distributional, and $h_s$ is smooth in the
+interior by elliptic regularity. In dimension one the closedness
+equation is automatic.
+
+We have $\ddc\chi_s\ge(t-F(\eta_s))\omega_R$ by \eqref{eq:flow-weight},
+$\ddc\psi\ge2\omega$ and $\omega_R\ge\omega$.
+Apply the compact support Bochner--Kodaira--Nakano inequality
+\cite[Ch.~VII]{dem} to $\xi_R h_s$ in degree $(n,1)$.
+With all integrals on $X_R$ taken in the metric $\omega_R$, it gives
+\[
+ \int(t-F(\eta_s))|\xi_R h_s|^2e^{-\chi_s}
+ \ \le\ 2\|Q_m\|_{\chi_s}^2+
+              C\int|\dd\xi_R|^2|h_s|^2 e^{-\chi_s}.
+\]
+Indeed $\bd h_s=0$, and the two commutators with $\xi_R$
+are algebraic operators bounded by a constant times its gradient.
+In this bidegree the curvature operator is bounded below by the least
+curvature eigenvalue, also for a negative bound.
+
+The last integral is at most $C'I'(s)/R$ by \eqref{eq:gradient-cost} and
+\eqref{eq:variation}. The loss from $\xi_R^2$ in the positive term on the
+left is at most $t I'(s)/F(R)\le I'(s)$, since the cutoff is one
+for $w\le R$. The negative term costs at most $I'(s)$. We conclude
+\begin{equation}\label{eq:variation-energy}
+                  t I(s)\le 2\|Q_m\|_{\chi_s}^2+C_0 I'(s),
+\end{equation}
+where $C_0$ is independent of $S,t,R$ and $m$.
+This argument requires no boundary condition on the minimizer.
+
+For $\lambda$ chosen as above, fix $S>0$. For sufficiently large
+$m$ inequalities \eqref{eq:minimum-bounds}--\eqref{eq:variation-energy} yield
+\[
+ \frac{tS}{2C_0}\ \le\ \log I(S)-\log I(0)\
+                 \le\ t(M-a)+2C m+2 C_S .
+\]
+Take $S$ so large that $S/(2C_0)>M-a+2C/\lambda$.
+This contradicts the displayed inequality on the proposed sequence
+of orders. Thus \eqref{eq:dual-jet} holds for sufficiently large $m$
+with some fixed constant.
+
+\step{Prescribing jets}
+By separation in the finite-dimensional jet space the closure of
+the image of the section unit ball contains the jet ball of radius
+$e^{-C(m+1)}$. In particular the jet map is surjective, since its
+range is a linear subspace. The image of the open section ball
+is convex and open by surjectivity (lift a basis). It contains
+the interior of the closure. Hence each coordinate jet vector of
+norm one can be lifted with norm at most $2e^{C(m+1)}$ on $K$.
+Lift that basis and take linear combinations. The factor
+$\binom{m+n}{n}$ is harmless. Surjectivity in a larger order gives
+it in every smaller one, and finitely many initial costs are
+absorbed in the constant. This proves \eqref{eq:jet-lift} for $K_X$ and hence the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:order-of-choices}
+The separation of the supports by $\psi$ precedes the choice of a
+common compact for the primitives. The upper value $M$ of the weight
+on that compact is uncontrolled. The divergent reciprocal integral
+in \eqref{eq:lev} is used precisely to allow an arbitrarily long
+parameter interval after $M$ is known. The passage from
+\eqref{eq:jet-lift} to Steinness requires estimates on just one
+compact at a time by Theorem~\ref{thm:count}.
+\end{remark}

@@ -1,0 +1,421 @@
+\chapter{Cohomology, supports and level spaces}\label{ch:vanishing}
+
+\section{The two cohomology criteria}\label{sec:coh-criteria}
+
+Throughout the book a complex space is Hausdorff and countable at
+infinity. Manifolds are connected unless components are explicitly
+under consideration. We write $\OO(X)$ for $H^0(X,\OO_X)$ and use
+analytic cohomology throughout, except where algebraic cohomology is
+specified. For a complex space $Y$ the notation $\Om_Y^p$ means the
+$p$-th exterior power of the sheaf of K\"ahler differentials, with
+$\Om_Y^0=\OO_Y$. An acyclic sheaf has zero cohomology in every
+positive degree. On a manifold $K_X=\Om_X^n$ denotes the canonical
+bundle, where $n=\dim X$. We use $A^{p,q}(X)$ for the space of smooth
+forms and $Z^{p,q}_{\bd}(X)$ for its closed subspace of $\bd$-closed
+forms, in the topology of smooth convergence on compact subsets.
+
+We recall the forms of two results that will be used repeatedly.
+
+\begin{theorem}[Siu {\cite{siu}}]\label{thm:siu}
+On a complex space of dimension $d$, coherent cohomology vanishes
+above degree $d$. If $d>0$ and there is no compact irreducible component
+of dimension $d$, it vanishes also in degree $d$.
+\end{theorem}
+
+\begin{definition}\label{def:spread}
+A complex space is \emph{holomorphically spreadable} if for every point
+there are finitely many global holomorphic functions in whose common
+level set that point is isolated.
+\end{definition}
+
+\begin{theorem}[V\^aj\^aitu {\cite[Theorem~1 and Proposition~1]{vaj}}]\label{thm:vaj}
+Let $Z$ be a complex space of dimension $d$ with
+$\dim H^j(Z,\OO_Z)<\infty$ for $1\le j<d$. Then $Z$ is Stein if
+it is holomorphically spreadable, or if it admits a holomorphic map
+with Stein fibers into a holomorphically spreadable complex space.
+\end{theorem}
+
+The target will usually be $\C^m$. It suffices to know that the
+reductions of the fibers are Stein. We also use the fact that
+Steinness is equivalent on the source and target of a finite
+surjective holomorphic map \cite{gr,remmertFinite}. In particular a
+one-dimensional complex space without compact curve components is
+Stein, by normalization and the open Riemann surface theorem
+\cite{bs}. These facts hold without any bound on the number of
+components.
+
+\begin{lemma}\label{lem:tuple}
+On an $n$-dimensional manifold $X$ one can choose
+$F:X\to\C^{2n+1}$ holomorphic such that
+\begin{align}
+ F(x)=F(y)&\ \Longleftrightarrow\ 
+              g(x)=g(y)\quad\text{for all }g\in\OO(X),\label{eq:test-pairs}\\
+ \ker\dd F_x&=\bigcap_{g\in\OO(X)}\ker\dd g_x .\label{eq:test-jets}
+\end{align}
+\end{lemma}
+\begin{proof}
+On $X\times X$ intersect successively with equations $g(x)=g(y)$.
+Among the countably many irreducible components of the current
+intersection, mark those containing a pair separated by some global
+function. Choose one such pair on each marked component. By Baire's
+theorem in the Fr\'echet space $\OO(X)$ a single function separates
+all chosen pairs, since each forbidden equality defines a proper closed
+linear subspace. Every marked component at the next stage lies in a
+marked component of strictly larger dimension at the preceding stage.
+After $2n+1$ steps no marked component remains. Apply the same procedure
+simultaneously on $TX$ to the equations $\dd g_x(v)=0$. The dimension
+is again $2n$ and we impose only countably many conditions at each step.
+\end{proof}
+
+The argument is the usual dimension reduction by generic functions.
+In particular point separation suffices for Theorem~\ref{thm:vaj} on a
+manifold satisfying its cohomology hypothesis. One also has the
+following useful obstruction.
+
+\begin{proposition}\label{prop:topology}
+If $X$ satisfies \eqref{eq:vanishing} and $n>0$, then $X$ is
+noncompact and
+\[
+ H^j(X,\C)\simeq H^j\bigl(\Gamma(X,\Om_X^\bullet),\dd\bigr),
+ \qquad H_c^i(X,\R)=0\quad (i<n).
+\]
+If $X$ carries a K\"ahler form, it contains no compact analytic
+subset of positive dimension.
+\end{proposition}
+\begin{proof}
+On a compact manifold integration is nonzero on $H^n(X,K_X)$.
+The holomorphic Poincar\'e lemma and acyclicity compute ordinary
+cohomology by global forms. It vanishes above $n$. The universal
+coefficient theorem over a field and Poincar\'e duality then give the
+asserted compact support vanishing, without a finite type assumption.
+If a compact irreducible variety of dimension $k>0$ exists, the
+$k$-th power of a K\"ahler form has strictly positive integral on a
+resolution of that variety. But this form is $\bd$-exact by
+\eqref{eq:vanishing}, contradicting Stokes' theorem.
+\end{proof}
+
+\section{Approximation and periods}\label{sec:periods}
+
+\begin{lemma}\label{lem:approx}
+If $H^1(X,\OO_X)=0$, for each compact $B\subset X$ there is a compact
+$L\supset B$ such that every function holomorphic near $L$ is uniformly
+approximable on $B$ by global holomorphic functions. The conclusion
+holds for holomorphic sections of a vector bundle $E$ if $H^1(X,E)=0$.
+\end{lemma}
+\begin{proof}
+Use a smooth Hermitian metric on $E$. By the Dolbeault isomorphism,
+$\bd:A^{0,0}(X,E)\to Z^{0,1}_{\bd}(X,E)$ is a continuous
+surjection of Fr\'echet spaces. The image of $\{u:\sup_B|u|<1\}$
+contains a neighborhood of zero specified by finitely many seminorms
+on some compact $L\supset B$. For a holomorphic section near $L$
+choose a smooth extension $G$ agreeing with it on a neighborhood of
+$L$, using a cutoff. Every scalar multiple of $\bd G$ belongs to this
+neighborhood of zero. Solving for a large multiple and dividing back
+gives $\bd u=\bd G$ with $\sup_B|u|$ arbitrarily small. Use $G-u$.
+\end{proof}
+
+\begin{proposition}\label{prop:periods}
+If $H^1(X,\OO_X)=0$ and $\OO(X)=\C$, every compact subset of $X$
+lies in a connected relatively compact smooth domain $U$ of finite
+topological type with $\OO(U)=\C$. Moreover $H^1(X,\C)=0$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:approx} to a closed coordinate ball with nonempty
+interior. Enclose the resulting compact and the prescribed set in a
+connected regular sublevel component of a smooth proper exhaustion.
+For this one may first join finitely many covering balls by paths.
+Its closure is a compact manifold with boundary. Each function on the
+domain is constant on the ball, hence constant on the domain.
+
+If $H_1(X,\C)\ne0$, choose a loop $\gamma$ of nonzero class and take
+$U$ containing it. The image of $H_1(U,\Z)$ in $H_1(X,\Z)$ is finitely
+generated, and the class of $\gamma$ has infinite order. Choose an
+integer-valued homomorphism on the image nonzero on $\gamma$.
+By divisibility of $\C$ extend it to a complex-valued homomorphism on
+$H_1(X,\Z)$. It is the period homomorphism of a closed holomorphic
+one-form $\alpha$ by the exact sequence
+\[
+ 0\longrightarrow\C_X\longrightarrow\OO_X
+ \xrightarrow{\dd}\Om^1_{X,\mathrm{cl}}\longrightarrow0
+\]
+and $H^1(X,\OO_X)=0$. Here the last sheaf consists of closed
+holomorphic one-forms. The function
+$\exp(2\pi i\int_{z_0}^z\alpha)$ is single valued on $U$.
+Its logarithmic derivative is nonzero somewhere, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:flat-divisor}
+Under the assumptions of Proposition~\ref{prop:periods}, an effective
+divisor whose real first Chern class vanishes is zero. In particular
+if $b_2(X)=0$ then every meromorphic function is constant, and for any
+holomorphic vector bundle $E$ one has $h^0(X,E)\le\rk E$.
+\end{corollary}
+\begin{proof}
+The exponential sequence gives an injection
+$\Pic(X)\to H^2(X,\Z)$. The corresponding sequence of constant
+sheaves realizes a class with zero real image by a character
+$H_1(X,\Z)\to\C^*$. Thus the line bundle of the divisor comes from
+that character. For $U$ as above the image of $H_1(U,\Z)$ in
+$H_1(X,\Z)$ is finite, since it is finitely generated and torsion.
+Some positive power of the line bundle is therefore trivial on $U$.
+If $U$ meets the divisor, the same power of its defining section
+gives a nonzero function with a zero on $U$. This is impossible.
+When $b_2=0$, a meromorphic function has no polar divisor, hence is
+holomorphic. Express any section of $E$ in a maximal generically
+independent family of sections. Its coefficients are meromorphic by
+Cramer's rule and uniqueness, hence constant.
+\end{proof}
+
+\section{Compact supports and confinement}\label{sec:confinement}
+
+A current of bidegree $(p,q)$ acts on forms of bidegree $(n-p,n-q)$.
+Throughout we use
+\[
+       \dd=\partial+\bd,\qquad
+       \dd^c=\tfrac i2(\bd-\partial),\qquad
+       \ddc=i\partial\bd .
+\]
+Positivity of a
+real $(1,1)$-current means nonnegativity on strongly positive test
+forms of complementary degree.
+
+\begin{lemma}\label{lem:compact-primitive}
+Suppose $n\ge2$ and \eqref{eq:vanishing} holds. For $1\le q<n$ every
+compactly supported $\bd$-closed $(p,q)$-current has a compactly
+supported $\bd$-primitive. In particular $H_c^q(X,\Om_X^p)=0$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:vanishing} the map
+$\bd:A^{n-p,n-q}\to Z^{n-p,n-q+1}_{\bd}$ is onto and its kernel
+is the image of $\bd$ from the preceding degree. A current $T$ as
+in the statement annihilates this kernel. The open mapping theorem
+makes $\bd h\mapsto T(h)$ continuous on the target. Extend the
+functional by Hahn--Banach to all smooth forms of that degree.
+With the sign of current duality this is the required primitive.
+The Dolbeault resolutions by currents and by smooth forms compute
+the same compactly supported cohomology.
+\end{proof}
+
+\begin{proposition}\label{prop:compact-ddbar}
+Under the assumptions of Lemma~\ref{lem:compact-primitive}, every
+compactly supported real $\dd$-closed $(1,1)$-current $T$ is
+$i\partial\bd h$ for a compactly supported real distribution $h$.
+If $T$ is positive then $T=0$. In particular $X$ has no compact
+hypersurface.
+\end{proposition}
+\begin{proof}
+Write $T=\bd u$ with $u$ compactly supported. Since $\partial T=0$,
+the compactly supported $(2,0)$-current $\partial u$ is holomorphic,
+hence zero by noncompactness. Thus $\dd u=T=\dd\bar u$.
+The real one-current $i(u-\bar u)$ is closed. By
+Proposition~\ref{prop:topology} and de Rham theory for currents,
+$\dd h=i(u-\bar u)$ for a real compactly supported distribution $h$.
+Then $\partial h=iu$ gives $i\partial\bd h=T$. If $T\ge0$,
+$h$ has a plurisubharmonic representative. It vanishes off a compact
+set and attains its maximum, hence is constant. Apply this also to
+integration over a compact hypersurface.
+\end{proof}
+
+\begin{theorem}\label{thm:confinement}
+Under the assumptions of Lemma~\ref{lem:compact-primitive}, given a
+compact $B\subset X$ there is a compact $L\supset B$ containing every
+closed analytic hypersurface of $X\setminus B$ with compact closure
+in $X$.
+\end{theorem}
+\begin{proof}
+Choose a smooth cutoff $\chi$ zero near $B$ and one off a fixed larger
+compact $B'$. For such a hypersurface $A$ put $T=\chi[A]$, extended
+by zero, and $R=\bd T$. Then $R$ has order zero and support in $B'$.
+It annihilates all $\bd$-closed smooth $(n-1,n-2)$-forms. The map
+$\bd:A^{n-1,n-2}\to Z^{n-1,n-1}_{\bd}$ is onto. The image of
+$\{g:\|g\|_{C^0(B')}<1\}$ contains a neighborhood of zero controlled
+by a fixed $C^k$ seminorm on a fixed compact $L_0$. Consequently
+$\bd g\mapsto R(g)$ is bounded by a multiple of this seminorm. The
+multiple may depend on $A$. Hahn--Banach gives a current $P$
+supported on $L_0$ with $\bd P=R$. Lemma~\ref{lem:compact-primitive}
+gives
+\[
+ T-P=\bd u,\qquad u\text{ compactly supported of type }(1,0).
+\]
+
+Enclose $B'\cup L_0$ in a compact smooth domain and fill its relatively
+compact complementary components to form $L$. There are only finitely
+many such components since the boundary is a compact smooth manifold.
+In each component of $X\setminus L$ the complement of $A$ is connected.
+There $u$ is holomorphic and vanishes near infinity. At a smooth point
+of $A$ outside $L$, choose a transverse coordinate $z_1$ defining $A$.
+The residue formula expresses $u$ as a nonzero multiple of
+$\dd z_1/z_1$ plus a holomorphic form, contradicting its vanishing
+off $A$.
+\end{proof}
+
+\begin{corollary}\label{cor:disc-bound}
+On a surface satisfying \eqref{eq:vanishing}, continuous maps
+$\overline\Delta\to X$ holomorphic in the unit disc $\Delta$ and
+mapping $\partial\Delta$ into a given compact $B$ have images in
+one compact subset of $X$.
+\end{corollary}
+\begin{proof}
+A nonconstant such map is proper over $X\setminus B$. If nonempty,
+the image there is a closed analytic curve by the proper mapping
+theorem. Its closure in $X$ is compact. Apply
+Theorem~\ref{thm:confinement}.
+\end{proof}
+
+This dimension restriction is important. For a curve on a threefold
+the corresponding primitive has type $(2,1)$. Its $\bd$-closedness
+off the curve supplies no identity theorem for its coefficients.
+
+\section{Koszul complexes and compact components}\label{sec:koszul}
+
+Let $Y$ be the analytic subspace defined by finitely many global
+functions $f_1,\ldots,f_m$ on $X$. We retain the possibly nonreduced
+structure. For a vector bundle $E$ on $X$, denote the Koszul complex of
+the tuple tensored with $E$ by $\KK^\bullet(E)$, in degrees $-m$ to
+zero. The assertion below applies to a union of connected components
+even when the other components have higher dimension.
+
+\begin{lemma}\label{lem:koszul}
+Let $E$ be acyclic, let $B$ be an open and closed subspace of $Y$, and
+put $d=\dim B\ge0$. Then $H^q(B,E|_B)=0$ for $q>0$ with $q\ge d-1$.
+If there is no compact $d$-dimensional irreducible component, this also
+holds for $q=d-2>0$. Restriction to $B$ is surjective on global
+sections if $d\le1$, and also if $d=2$ under the last hypothesis.
+The extending section can be chosen to restrict to zero on $Y\setminus B$.
+If the defining functions form a regular sequence along $Y$, all the
+positive degrees vanish and restriction is surjective in every
+dimension.
+\end{lemma}
+\begin{proof}
+The terms of $\KK^\bullet(E)$ are acyclic. Thus its hypercohomology
+vanishes in positive degrees and its degree-zero group is a quotient
+of $\Gamma(X,E)$. Use the spectral sequence
+\begin{equation}\label{eq:koszul}
+ E_2^{a,b}=H^a(X,\HH^b(\KK^\bullet(E)))
+ \ \Longrightarrow\ \mathbb H^{a+b}(X,\KK^\bullet(E)),
+ \qquad d_j:(a,b)\longmapsto(a+j,b-j+1).
+\end{equation}
+The cohomology sheaves are coherent on $Y$ because multiplication
+by each $f_i$ is null-homotopic. The complex is exact outside $Y$.
+Mayer--Vietoris for $X\setminus(Y\setminus B)$ and $X\setminus B$
+splits hypercohomology into two summands since the complex is exact
+on the intersection. Restriction to this cover also splits the spectral
+sequence from the second page onward.
+
+Work in the summand over $B$. In row zero we have $E|_B$. Nothing
+enters this row. All targets leaving $(q,0)$ vanish in the indicated
+degrees by Theorem~\ref{thm:siu}, since $j\ge2$. The same is true at
+$(0,0)$ in the asserted cases. The edge map in degree zero is ordinary
+restriction modulo the ideal generated by the $f_i$. A lift in the
+first summand, together with zero in the second, gives the simultaneous
+extension assertion. For a regular sequence the complex is already a
+resolution of $E|_Y$ and there are no negative cohomology sheaves.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{proposition}\label{prop:no-compact}
+If \eqref{eq:vanishing} holds, $Y$ has no compact irreducible
+component of positive dimension.
+\end{proposition}
+\begin{proof}
+Suppose $A$ is such a component of dimension $k>0$, with its reduced
+structure. Choose a small coordinate polydisc $U$ at a smooth point of
+$A$ away from the other components, with $A\cap U$ a coordinate plane.
+Use $\KK^\bullet=\KK^\bullet(\Om_X^k)$ and compact supports on $U$.
+The compact support version of \eqref{eq:koszul} gives a surjection
+\[
+ \mathbb H_c^k(U,\KK^\bullet)
+   \longrightarrow H_c^k(U,(\Om_X^k|_Y)|_U)
+   \longrightarrow H_c^k(A\cap U,\Om_A^k).
+\]
+Indeed all targets of differentials leaving $(k,0)$ vanish.
+After shrinking $U$, the finitely many coherent sheaves involved,
+including the kernel for the second arrow, are killed by a power of
+the ideal of $A$ by the local Nullstellensatz. Filter them by that
+ideal. Each quotient is coherent on the smooth $k$-fold $A\cap U$,
+where compactly supported cohomology vanishes above $k$ by a locally
+free resolution on a smaller polydisc and the Dolbeault resolution.
+
+Lift the class of a smooth top form of integral one supported in a
+smaller ball of $A\cap U$. Extension of compact supports followed by
+forgetting supports gives the commutative diagram
+\[
+\begin{array}{ccc}
+ \mathbb H_c^k(U,\KK^\bullet)&\longrightarrow&H_c^k(A\cap U,\Om_A^k)\\
+ \downarrow &&\downarrow\\
+ \mathbb H^k(X,\KK^\bullet)&\longrightarrow&H^k(A,\Om_A^k).
+\end{array}
+\]
+The maps come from the augmentation to the restriction followed by
+passage to intrinsic differentials, so commute with extension by zero.
+The lower left group vanishes. Yet the chosen class has nonzero image
+at lower right. Indeed take a proper resolution $\pi:\widetilde A\to A$
+isomorphic over the smooth locus \cite{resolution}. The map induced by
+$\Om_A^k\to R\pi_*\Om_{\widetilde A}^k$ sends the image to the extension
+of the same top form, of integral one on the compact manifold
+$\widetilde A$. This proves the contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:three-fiber}
+Under \eqref{eq:vanishing} every union $B$ of connected components
+of a common level space of dimension at most three, meaning
+$\dim B\le3$, satisfies $H^q(B,\Om_B^p)=0$ for all $p\ge0$, $q>0$.
+\end{corollary}
+\begin{proof}
+The bundles $E_p=\Om_X^p|_B$ are acyclic by Lemma~\ref{lem:koszul}
+and Proposition~\ref{prop:no-compact}. All coherent cohomology on
+$B$ vanishes in degrees at least three by Theorem~\ref{thm:siu}.
+For $p>0$ the kernel $N_p$ of $E_p\to\Om_B^p$ is the image of
+$E_{p-1}^{\oplus m}$ by wedging with the differentials of the equations.
+Hence $H^2(B,N_p)=0$ by the sequence of this surjection. The sequence
+of $E_p\to\Om_B^p$ gives the assertion.
+\end{proof}
+
+\Needspace{21\baselineskip}
+\section{Regular fibers and maximal rank}\label{sec:rank}
+\begin{proposition}\label{prop:regular}
+If \eqref{eq:vanishing} holds and $Y$ is a nonempty regular fiber
+of a holomorphic map $f:X\to\C^r$, the same vanishing holds on every
+connected component of $Y$. Every intrinsic holomorphic $p$-form on
+such a component is the restriction of a global holomorphic $p$-form
+on $X$.
+\end{proposition}
+\begin{proof}
+The equations form a regular sequence. By Lemma~\ref{lem:koszul}
+the restrictions of $\Om_X^p$ to $Y$ are acyclic and their global
+sections extend. The conormal sequence is
+\[
+ 0\longrightarrow\OO_Y^r\xrightarrow{(\dd f_i)}
+ \Om_X^1|_Y\longrightarrow\Om_Y^1\longrightarrow0 .
+\]
+Induct on $p$, starting with $\OO_Y$. The kernel of
+$\Om_X^p|_Y\to\Om_Y^p$ has a finite filtration with quotients
+$\bigwedge^i\OO_Y^r\otimes\Om_Y^{p-i}$, $1\le i\le\min(p,r)$.
+These are acyclic by induction. This gives both assertions for $Y$.
+One extends forms by zero on the remaining components.
+\end{proof}
+
+\begin{definition}\label{def:rank}
+Write $r(X)$ for the largest rank attained at a point by a finite
+tuple of global holomorphic functions on $X$.
+\end{definition}
+
+\begin{corollary}\label{cor:rank}
+If $X$ satisfies \eqref{eq:vanishing} and $r=r(X)<n$, there is a
+connected manifold $Y$ of dimension $n-r$ satisfying
+\eqref{eq:vanishing} and $\OO(Y)=\C$. In particular $r\ne n-1$.
+\end{corollary}
+\begin{proof}
+For $r=0$ use $X$ itself. Otherwise choose $r$ functions independent
+at a point. The image of their tuple contains an open set. By Sard's
+theorem it contains a regular value. Take a connected component of the
+corresponding fiber. Each global function on $X$ has zero differential
+along the component by maximality of $r$, so apply
+Proposition~\ref{prop:regular}. A connected curve satisfying
+\eqref{eq:vanishing} is noncompact and Stein.
+\end{proof}
+
+The distinction between maximal rank and control at every point is
+essential. A tuple generically of full rank can have exceptional
+positive-dimensional fibers. We return to these fibers in
+Chapter~\ref{ch:fibers}.

@@ -1,0 +1,185 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem,etoolbox}
+\usepackage{booktabs,tabularx,placeins,needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black,pagebackref=true]{hyperref}
+% Bibliography back-references: ↑ 3, 7, 12
+\renewcommand*{\backref}[1]{}
+
+\renewcommand*{\backrefalt}[4]{%
+  \ifnum#1>0\relax
+    \ensuremath{\uparrow}\,#2%
+  \fi
+}
+
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+
+% Chapter titles and contents use the amsart type area and section style.
+\newcounter{chapter}
+\numberwithin{section}{chapter}
+\makeatletter
+\def\toclevel@chapter{0}
+\def\l@chapter{\Needspace{7.3\baselineskip}\@tocline{0}{7pt plus 2pt}{0pt}{}{\bfseries}}
+\def\tocchapter#1#2#3{Chapter #2.\quad #3}
+\newcommand{\chapter}[1]{%
+  \clearpage
+  \refstepcounter{chapter}%
+  \def\@currentlabelname{#1}%
+  \addcontentsline{toc}{chapter}{\protect\tocchapter{}{\thechapter}{#1}}%
+  \thispagestyle{plain}%
+  \begingroup
+  \centering
+  \scshape Chapter \thechapter\par
+  \vskip .7em
+  \large #1\par
+  \endgroup
+  \nobreak\vskip 1.4em\@afterheading}
+\renewcommand{\@bibtitlestyle}{%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\refname}%
+  \thispagestyle{plain}%
+  {\centering\scshape\large\refname\par}%
+  \nobreak\vskip1.3em}
+\AtBeginEnvironment{thebibliography}{\setlength{\parskip}{0pt}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\ddc}{\mathrm d\mathrm d^c}
+\newcommand{\psh}{\mathrm{psh}}
+\newcommand{\Levi}{\mathcal L}
+\newcommand{\barp}{\bar\partial}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\enspace\ignorespaces}
+\newcommand{\coverref}[1]{\textup{Chapter~\ref{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\setlist[enumerate,1]{label=\textup{(\roman*)},ref=\roman*,leftmargin=*,itemsep=.25em}
+\setlist[itemize]{leftmargin=*,itemsep=.25em}
+\title[Dolbeault vanishing and Steinness]{Dolbeault vanishing and Steinness}
+\author[Zhijian Chen]{Zhijian Chen}
+\address{Institute of Mathematics, Academy of Mathematics and Systems Science,
+Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\date{}
+\subjclass[2020]{Primary 32E10, 32L10; Secondary 32C35, 32J15, 32U10}
+\keywords{Stein manifolds, Dolbeault cohomology, complex surfaces, positive
+currents, plurisubharmonic exhaustions, holomorphic sections}
+\hypersetup{pdftitle={Dolbeault vanishing and Steinness},pdfauthor={Zhijian Chen},
+  pdfsubject={Geometric criteria for Steinness under vanishing of analytic Hodge cohomology},
+  bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Om}{\Omega}
+\newcommand{\bd}{\bar\partial}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Hyp}{\mathrm{V}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\fg}{\mathfrak g}
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\fs}{\mathfrak s}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\frad}{\mathfrak r}
+\newcommand{\fv}{\mathfrak v}
+\newcommand{\sel}{\mathfrak{sl}_2}
+\newcommand{\group}{\mathrm{SL}_2(\C)}
+\newcommand{\psl}{\mathrm{PSL}_2(\C)}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Cstar}{\C^*}
+\newcommand{\ga}{\mathfrak a}
+\newcommand{\gs}{\mathfrak s}
+\newcommand{\gn}{\mathfrak n}
+\newcommand{\slc}{\mathfrak{sl}_2(\C)}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\Hom}{\operatorname{Hom}}
+\setcounter{tocdepth}{1}
+% Retain normal section spacing after the contents, without amsart's extra skip.
+\makeatletter
+\patchcmd{\@starttoc}{\addvspace{32\p@\@plus14\p@}}{}{}%
+  {\PackageError{dolbeault-steinness}{Cannot adjust contents spacing}{}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+We consider the converse to Cartan's theorem B with the sheaves
+of holomorphic differential forms as test sheaves. We prove that
+vanishing of their higher analytic cohomology implies Steinness
+for complex surfaces and for manifolds admitting a holomorphic
+map to a Euclidean space with fibers of dimension at most two.
+For smooth quasi-projective threefolds we obtain a separate proof
+by intersection theory at infinity and a criterion using a Stein
+divisor with Stein complement. In arbitrary dimension a smooth strictly
+plurisubharmonic function suffices in the presence of a complete
+K\"ahler metric or a suitable tangential Levi bound at infinity.
+A plurisubharmonic exhaustion also suffices if every compact set
+has a K\"ahler neighborhood. Further results concern global vector
+fields, Riemann domains over algebraic homogeneous spaces,
+homogeneous manifolds and bundles over compact complex bases.
+The general question remains open in this treatment.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{chapters/introduction}
+\input{chapters/vanishing}
+\input{chapters/discs}
+\input{chapters/intersection}
+\input{chapters/surfaces}
+\input{chapters/fibers}
+\input{chapters/boundary}
+\input{chapters/sections}
+\input{chapters/levi}
+\input{chapters/exhaustions}
+\input{chapters/divisors}
+\input{chapters/threefolds}
+\input{chapters/transformations}
+\input{chapters/homogeneous}
+\input{chapters/quotients}
+\input{chapters/additive}
+\clearpage
+\input{bibliography}
+\end{document}

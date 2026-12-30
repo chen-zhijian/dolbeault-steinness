@@ -1,0 +1,288 @@
+\chapter{Boundary geometry and confinement in higher codimension}\label{ch:boundary}
+
+\section{A nondegenerate boundary point}\label{sec:boundary}
+The proof of Theorem~\ref{thm:confinement} used a pole along a
+hypersurface. There are two other ways of testing cohomological
+vanishing when Levi information is available. At a boundary point
+one can localize smooth forms near a shrinking transverse slice.
+For an exhaustion with sufficiently many positive directions one can
+instead work on a sublevel just beyond the maximum of an analytic set.
+We give both arguments. The first is related to the classical
+localization methods for the Lewy problem \cite{ah}. For the
+corresponding alternative for tangential cohomology on an abstract
+CR manifold see Brinkschulte, Hill and Nacinovich \cite[Theorem~1]{bhn}.
+Here the test forms and the cohomology are on the domain side.
+
+Let $X$ be a domain in any complex $n$-manifold $M$. Use the convention
+$X=\{\rho<0\}$ for a local defining function. The boundary need not be
+smooth everywhere, and $X$ need not be relatively compact.
+
+\begin{theorem}\label{thm:boundary}
+Suppose $b\in\partial X$ is a $C^2$ boundary point where the Levi
+form on the complex tangent space is nondegenerate with $q$ negative
+eigenvalues, $1\le q\le n-1$. For any holomorphic vector bundle $E$
+of positive rank on $X$ admitting a holomorphic frame on the domain
+side of a neighborhood of $b$, at least one of the following holds.
+\begin{itemize}
+\item $H^q(X,E)$ is infinite dimensional.
+\item $H^{q+1}(X,E)$ is non-Hausdorff in the Dolbeault topology.
+\end{itemize}
+In particular, if $H^j(X,\OO)=0$ for $j>0$, the Levi form is
+positive definite at every nondegenerate boundary point.
+\end{theorem}
+
+\begin{proof}
+Choose coordinates $(z,w,t)\in\C^q\times\C^{n-q-1}\times\C$
+centered at $b$. After a holomorphic linear and quadratic change,
+the defining function is
+\[
+ \rho=\Re t-|z|^2+|w|^2+|t|^2+o(|z|^2+|w|^2+|t|^2).
+\]
+Here one first normalizes the linear and tangential Hermitian terms.
+Remove pure quadratic terms using the normal coordinate. The mixed
+Hermitian terms with $t$ can be removed by linear shears in $z,w$
+since the tangential Levi form is invertible. To prescribe the last
+Hermitian coefficient one can first multiply the defining function
+by $1+c\Re t$ and again remove a pure quadratic term.
+Only the following consequences in a small box are needed.
+\begin{enumerate}
+\item\label{itm:domain-side} On the domain side, $\Re t\le C|z|^2-c_0(|w|^2+|t|^2)$
+for some $C,c_0>0$.
+\item\label{itm:test-balls} For fixed small $a,d_0>0$, the balls
+$D_d=\{|z|\le a,\ w=0,\ t=-d\}$ lie in $X$ for $0<d\le d_0$,
+and the union $K$ of their boundary spheres including $d=0$ is
+compact in $X$.
+\end{enumerate}
+Use a local frame and a fixed first component throughout this box.
+
+Suppose both alternatives fail. Let $A^j$ be the Fr\'echet space of
+smooth $(0,j)$-forms with values in $E$ and $Z^j$ its closed subspace
+of $\bd$-closed forms. Choose a finite-dimensional space
+$F\subset Z^q$ representing the cohomology. The surjection
+\[
+ A^{q-1}\oplus F\longrightarrow Z^q,\qquad
+                         (v,h)\longmapsto\bd v+h
+\]
+is open. In particular for some compact $L\Subset X$, integer $k$
+and $C_1>0$, each $f\in Z^q$ can be written $f=\bd v+h$ with
+\begin{equation}\label{eq:boundary-open}
+ \|v\|_{C^0(K)}+\|h\|_F
+       \le C_1\|f\|_{C^k(L)}+\epsilon
+\end{equation}
+for any $\epsilon>0$. Fix $K,L,k$ now, before choosing $d$.
+
+Take a smooth cutoff $\chi(w,t)$ supported inside the box and
+identically one near the origin in these variables. Let
+$\eta\in C^\infty_c(\C^q)$ be supported in the unit ball,
+normalized so that
+\[
+ \int_{\C^q}\eta(z)\,\dd\bar z_1\wedge\cdots\wedge\dd\bar z_q
+                   \wedge\dd z_1\wedge\cdots\wedge\dd z_q=1.
+\]
+For integers $\lambda\gg1$ define the first component of a smooth
+form on $X$, extending by zero off the box, by
+\[
+ u_\lambda=\chi(w,t)e^{\lambda t}\lambda^{2q}\eta(\lambda z)
+                       \,\dd\bar z_1\wedge\cdots\wedge\dd\bar z_q .
+\]
+There are constants $c_1,c_2>0$ such that
+\[
+ \|u_\lambda\|_{C^k(L)}=O(e^{-c_1\lambda}),\qquad
+ \|\bd u_\lambda\|_{C^j(B)}=O_{B,j}(e^{-c_2\lambda})
+                       \quad(B\Subset X,\ j\ge0).
+\]
+For the first bound use compactness of $L$ away from $b$ and
+$|z|\le1/\lambda$. For the second, the only surviving derivatives
+come from $\bd\chi$, so $(w,t)$ stays away from zero independently
+of $B$. The bound on $\Re t$ above gives a negative upper bound
+for $\Re t$ in each case. Decrease the exponents to absorb every
+fixed polynomial loss in derivatives.
+
+Set $\delta=\tfrac12\min(c_1,c_2)$ and now choose a fixed
+$0<d<\min(d_0,\delta)$ so small that $\chi(0,-d)=1$.
+Since $H^{q+1}(X,E)$ is Hausdorff, the map $\bd:A^q\to A^{q+1}$
+has closed image. Open mapping onto this image and the second
+exponential bound for $\bd u_\lambda$ give forms $a_\lambda$ with
+\[
+ \bd a_\lambda=\bd u_\lambda,\qquad
+ \|a_\lambda\|_{C^k(L)}+\|a_\lambda\|_{C^0(D_d)}
+                      = O_d(e^{-\delta\lambda}).
+\]
+This application can require estimates for the data on a new,
+much larger compact depending on $d$. The exponent $c_2$ above
+works there too. This is why $d$ could be fixed before this step.
+
+Apply \eqref{eq:boundary-open} to $u_\lambda-a_\lambda$ with
+$\epsilon=e^{-\delta\lambda}$, obtaining
+\[
+ u_\lambda=a_\lambda+\bd v_\lambda+h_\lambda,\qquad
+ \|v_\lambda\|_{C^0(K)}+\|h_\lambda\|_F=O_d(e^{-\delta\lambda}).
+\]
+Take first components on $D_d$ and integrate against
+$\dd z_1\wedge\cdots\wedge\dd z_q$. The left side integrates to
+$e^{-d\lambda}$ for large $\lambda$. On the right the $a_\lambda$
+term is $O_d(e^{-\delta\lambda})$, and so is the $h_\lambda$ term
+by finite dimensionality. The remaining integral is, by Stokes,
+\[
+ \int_{\partial D_d}(v_\lambda)_1\wedge
+                  \dd z_1\wedge\cdots\wedge\dd z_q,
+\]
+again $O_d(e^{-\delta\lambda})$ since $\partial D_d\subset K$.
+This is impossible because $d<\delta$.
+\end{proof}
+
+\begin{remark}\label{rem:degenerate-levi}
+If the Levi form has a null direction in addition to negative
+directions, the cutoff derivative along that direction need not have
+the uniform exponential bound used above. The two applications of
+open mapping then give no contradiction. In dimension two every
+negative tangential Levi eigenvalue already has full Levi rank.
+\end{remark}
+
+\begin{corollary}\label{cor:real-analytic}
+Let $X\Subset M$ be a domain with smooth real analytic boundary
+containing no germ of a nonconstant holomorphic disc. The ambient complex manifold
+$M$ is arbitrary. Under \eqref{eq:vanishing}, $X$ is Stein.
+\end{corollary}
+
+\begin{proof}
+We may assume $n\ge2$, since dimension one follows from the open
+Riemann surface theorem. Suppose a negative tangential Levi
+eigenvalue exists. On an open patch where it persists, take a smaller
+open patch of constant maximal Levi rank. By Theorem~\ref{thm:boundary} the Levi
+kernel there has positive dimension.
+
+For completeness, on that patch take the real form
+$\vartheta=\dd^c\rho|_{\partial X}$ for a defining function $\rho$.
+The real Levi kernel is the kernel of $\dd\vartheta$ restricted to
+$H=\ker\vartheta$, and is invariant under the complex structure.
+For any local section $v$ of the kernel, $\iota_v\dd\vartheta$ is
+a multiple of $\vartheta$, so $\mathcal L_v\vartheta$ is as well.
+Two such sections have bracket tangent to $H$, by the kernel
+condition. The commutator of their Lie derivatives shows that the
+bracket is again in the kernel. Frobenius gives local leaves with
+complex invariant tangent spaces, hence complex submanifolds, a
+contradiction. Thus the boundary is pseudoconvex.
+
+By Sibony \cite[Theorems~2.5 and~1.3]{sib}, the boundary has no Levi
+current and $X$ is a modification of a Stein space. Hence $X$ is holomorphically convex, and
+Corollary~\ref{cor:convex} gives Steinness.
+\end{proof}
+
+More generally the first part proves pseudoconvexity for smooth
+boundary whenever no nonempty open patch is foliated by positive
+dimensional complex submanifolds. The real-analytic hypothesis and
+absence of all curve germs are used for the cited theorem.
+\section{Higher-dimensional analytic sets}\label{sec:q-confinement}
+Assume $X$ admits a smooth exhaustion $\rho$ with at least $n-q$
+positive Levi eigenvalues outside a compact set, where
+$1\le q\le n-1$. Thus $X$ is strongly $(q+1)$-convex in the
+Andreotti--Grauert convention \cite{ag}.
+
+\begin{theorem}\label{thm:q-confinement}
+Suppose $H^q(X,\Om_X^q)=0$. Given any compact $B\subset X$, there
+exists a compact $L\supset B$ such that each closed pure
+$q$-dimensional analytic subset of $X\setminus B$ with compact
+closure in $X$ lies in $L$. In particular for $q=1$ the conclusion
+holds for images of analytic discs with boundary in $B$.
+\end{theorem}
+
+\begin{proof}
+Fix $\chi$ identically zero near $B$ and equal to one outside a
+larger compact $B'$. Enlarge $B'$ to include the region where the
+Levi hypothesis may fail. For a subset $A$ in the statement, set
+\[
+              T=\chi[A],\qquad R=\bd T.
+\]
+They are extended by zero near $B$. The order-zero current $R$
+is supported in $B'$ and kills every closed test form of type
+$(q,q-1)$, where closed means $\bd$-closed.
+
+There is a compact $L_0$ independent of $A$ and a current $P$ supported
+there with $\bd P=R$. Indeed $\bd$ from smooth $(q,q-1)$-forms
+onto closed $(q,q)$-forms is open by the hypothesis. It maps
+$\{\|v\|_{C^0(B')}<1\}$ onto a set containing a neighborhood given by
+a fixed finite-order seminorm on a compact $L_0$. Thus the functional
+$\bd v\mapsto R(v)$ is bounded by a multiple of that seminorm.
+Extend by Hahn--Banach with the sign prescribed by duality.
+
+Fix $L=\{\rho\le c\}$ with $B'\cup L_0$ in its interior. Suppose
+$A$ escapes $L$ and let $m=\max_{\overline A}\rho>c$. For every
+$d>m$ put $U=\{\rho<d\}$. Then $T-P$ is supported compactly in $U$
+and kills every closed smooth $(q,q)$-form on $U$. Indeed it kills
+those from $X$ by the cohomology hypothesis. The
+Andreotti--Grauert approximation theorem
+\cite{ag}, \cite[Chapter~IX, Theorem~4.10]{dem} gives density on $U$ in degree $q$
+modulo exact forms, which it also kills. Indeed $U$ is a $(q+1)$-Runge sublevel
+for the given exhaustion, containing the exceptional compact in its
+interior. The same theorem gives $H^{q+1}(U,\Om_U^q)$ Hausdorff.
+Here $U$ itself is strongly $(q+1)$-convex by composition of $\rho$
+with an increasing convex function blowing up at $d$. We use the
+usual identification of the \v Cech and Dolbeault topologies, which
+also follows from the open mapping theorem on the cocycle spaces
+of their common double complex.
+
+In particular there is a compactly supported current $V$ in $U$
+with $\bd V=T-P$. Use open mapping for $\bd$ from smooth $(q,q)$-forms
+to its closed image on $U$ and factor $T-P$ through this map.
+Continuity on the image and Hahn--Banach give $V$.
+There is no required estimate uniform in $d$.
+
+Choose $x\in A$ at the maximum $m$. Take coordinates
+$(z,w)\in\C^q\times\C^{n-q}$ centered there, disjoint from $L$,
+with the $w$-plane strictly Levi positive for $\rho$ and meeting
+the tangent cone of $A$ only at zero. Indeed positivity is open and
+the second condition holds on a dense open set of planes by the
+dimension of the projectivized tangent cone. In a product box the
+projection of $A$ to $z$ is finite proper of some degree $l>0$.
+Moreover $|w|\le C|z|$ there on $A$, after shrinking, by the
+tangent cone condition. This works at singular points too.
+
+Taylor expansion on the $w$-plane gives a holomorphic polynomial
+$h(w)$ with $h(0)=0$ and constants $c',C'>0$ such that
+\[
+       \rho(z,w)\ \ge\ m+\Re h(w)+c'|w|^2-C'|z|
+\]
+on a smaller box. Choose a cutoff $\kappa(w)$ equal to one near
+zero with support inside the box and derivative supported where
+$|w|\ge a>0$. Now fix $d$ with $0<d-m<c'a^2/4$, and take the
+primitive $V$ on this $U$. Let $\nu_\lambda$ be a smooth nonnegative
+top-degree form of mass one in the $z$ variables supported in
+$|z|<\lambda^{-2}$, obtained by rescaling a fixed bump. On $U$ use
+\[
+                    u_\lambda=e^{\lambda h(w)}\kappa(w)\nu_\lambda(z)
+\]
+extended by zero outside the box. These smooth forms need not have
+compact support in $U$. Where $\bd u_\lambda\ne0$ we have
+$\Re h(w)<-c'a^2/2$ for large $\lambda$. Thus $\bd u_\lambda$
+tends to zero in all smooth seminorms on compact subsets of $U$.
+Consequently $(T-P)(u_\lambda)=\pm V(\bd u_\lambda)\to0$.
+
+But $P$ misses the box and $T=[A]$ there. On $A$ over
+$\supp\nu_\lambda$, $\lambda h(w)=O(\lambda^{-1})$ and $\kappa=1$.
+Integration by the finite projection therefore gives limit $l>0$.
+This contradiction proves the confinement. For a disc use proper
+mapping over $X\setminus B$ as in Corollary~\ref{cor:disc-bound}.
+\end{proof}
+
+\begin{corollary}\label{cor:q-strict}
+Assume \eqref{eq:vanishing} and let the exhaustion have at least
+$n-1$ positive Levi eigenvalues outside a compact set. If each compact
+subset of $X$ has a neighborhood carrying a smooth strictly
+plurisubharmonic function, then $X$ is Stein.
+\end{corollary}
+\begin{proof}
+We may assume $n\ge2$. For $G\Subset X$ connected take the Riemann
+domain $p:Y\to X$ of Theorem~\ref{thm:disc}. Its projection has compact
+closure by Theorem~\ref{thm:q-confinement} with $q=1$. A smooth
+strictly plurisubharmonic function $\varphi$ near this closure gives
+a K\"ahler form $i\partial\bd\varphi$ there. Apply
+Lemma~\ref{lem:complete-domain}. On $Y$ take the trivial line bundle
+with metric $\exp(-\varphi\circ p)$ and the further factor $K_Y^{-1}$
+with a metric pulled back from the base. As in the proof of
+Theorem~\ref{thm:surface}, Lemma~\ref{lem:point-interpolation} gives
+functions separating the two prescribed points on $j(G)$. Restrict
+by $j$ and use Lemma~\ref{lem:approx} with $G$ large enough for the
+two-point compact. Thus global functions separate points, so
+Lemma~\ref{lem:tuple} and Theorem~\ref{thm:vaj} apply.
+\end{proof}

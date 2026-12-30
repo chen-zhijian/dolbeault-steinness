@@ -1,0 +1,406 @@
+\chapter{Global vector fields and algebraic targets}\label{ch:transformations}
+
+\section{Two consequences of spanning}\label{sec:spanning}
+Call a global vector field \emph{vertical for the functions} if it
+annihilates every member of $\OO(X)$. We will also speak of fields
+vertical for a specified submersion. These two uses will be distinguished.
+Write $r=r(X)$ as in Definition~\ref{def:rank}.
+
+\begin{lemma}\label{lem:spanning}
+Suppose that global holomorphic vector fields span $TX$ everywhere.
+Then the following spaces form holomorphic subbundles of $T^*X$.
+\[
+ A_x=\operatorname{span}\{\dd f_x:f\in\OO(X)\},\qquad
+ W_x=\operatorname{span}\{\alpha_x:\alpha\in H^0(X,\Om_X^1)\}.
+\]
+The rank of $A$ is $r$, and its annihilator $A^\perp$ is spanned
+by the fields vertical for the functions.
+\end{lemma}
+\begin{proof}
+Both families of subspaces are invariant under local
+flows of global holomorphic vector fields. For a small complex time
+the pullback at $x$ of any generator has Taylor coefficients in the
+same subspace, since iterated Lie derivatives are global, and preserve
+exactness for $\dd f$. The series converges in a common time disc of
+definition of the local flow near $x$. Use the inverse flow as well.
+Such flows reach a neighborhood of each point by the spanning
+hypothesis. Connectedness proves constant rank.
+
+At a given point choose $r$ global fields
+pairing invertibly with $r$ exact forms there. For any other global
+field subtract its projection along the chosen fields using those
+pairings, and clear the determinant. This gives global vertical
+fields, by the identity theorem, spanning the kernel at the given point.
+\end{proof}
+
+Suppose in addition that $H^q(X,\OO_X)=0$ for $q>0$. If $r=n$,
+Theorem~\ref{thm:vaj} applies by local isolation at every point.
+If $r<n$, take as in Corollary~\ref{cor:rank} a connected component
+$Y$ of a regular fiber of an $r$-tuple of maximal rank, or $Y=X$
+if $r=0$. Then
+\begin{equation}\label{eq:vertical}
+             TY=A^\perp|_Y,\qquad \OO(Y)=\C .
+\end{equation}
+Indeed Lemma~\ref{lem:koszul} with $E=\OO_X$ suffices for extension
+of functions. A global vector field $D$ tangent to $Y$ at one point
+is tangent along $Y$, since for each $f\in\OO(X)$ the function
+$Df$ is constant on $Y$. Under the full hypothesis \eqref{eq:vanishing},
+Proposition~\ref{prop:regular} gives extension for all holomorphic forms.
+
+\begin{lemma}\label{lem:split}
+On a manifold with \eqref{eq:vanishing} let $v_1,\ldots,v_r$ be holomorphic
+vector fields independent at every point. There are holomorphic
+one-forms $\alpha_i$ with $\alpha_i(v_j)=\delta_{ij}$. Every
+exterior power of the subbundle of $\Om_X^1$ annihilating all the
+$v_i$ has vanishing higher cohomology.
+\end{lemma}
+\begin{proof}
+Start with $E_0=\Om_X^1$. Inductively let $E_i$ be the annihilator
+of $v_1,\ldots,v_i$. Suppose all exterior powers of $E_{i-1}$ are
+acyclic. The functional defined by $v_i$ on $E_{i-1}$ is pointwise
+nonzero. The complex
+\[
+ \cdots\to\bigwedge^2 E_{i-1}\to E_{i-1}\to\OO_X\to0
+\]
+given by contraction is exact and has acyclic terms. Hence $1$ has
+a global lift in $E_{i-1}$. This splits off a trivial line, and
+$\bigwedge^p E_i$ is a direct summand of $\bigwedge^p E_{i-1}$.
+The chosen lifts have triangular evaluation matrix with diagonal
+one. Invert it holomorphically to get the required forms.
+\end{proof}
+
+In particular if a holomorphic submersion has trivial vertical tangent
+bundle, then under \eqref{eq:vanishing} the tangent sequence splits
+holomorphically. Use a global frame of the kernel and the dual forms
+to construct a retraction.
+
+\section{Submersions over linear algebraic orbits}\label{sec:algebraic-target}
+\begin{theorem}\label{thm:algebraic-target}
+Let $M=G/B$ for a connected complex linear algebraic group $G$ and
+a closed algebraic subgroup $B$. Let $X$ be a connected complex
+manifold admitting a locally biholomorphic map $p:X\to M$. If \eqref{eq:weak} holds then $X$ is Stein. No properness or surjectivity of $p$ is required.
+
+More generally, the conclusion holds for a holomorphic submersion
+$p:X\to M$ with Stein fibers if $\dd p$ admits a holomorphic
+right inverse and global vertical fields span $\ker\dd p$ everywhere.
+\end{theorem}
+
+\begin{example}\label{ex:euler}
+When $M=\PP^N$ and $p$ is locally biholomorphic, the pulled-back
+Euler sequence gives
+\[
+ 0\to\Om^1_X\to (L^{-1})^{\oplus(N+1)}
+              \xrightarrow{(z_i)}\OO_X\to0,\qquad L=p^*\OO(1).
+\]
+Hence $\sum z_i u_i=1$ for global sections $u_i$ of $L^{-1}$. The
+functions $z_j u_i$ recover the point of $\PP^N$, taking a
+column with $u_i\ne0$. Their map has discrete fibers, so
+Theorem~\ref{thm:vaj} applies. In the submersion case a splitting makes
+$p^*\Om_M^1$ a direct summand of $\Om_X^1$ and the same proof works
+with Stein fibers. In this example vertical fields are unnecessary.
+\end{example}
+
+\subsection{A character on a stabilizer}\label{subsec:a-character-on-a-stabilizer}
+By Chevalley's theorem \cite[Theorem~4.27]{milne} realize $M$ as a locally closed orbit in a
+projective representation of $G$. The pullback of the tautological
+line has a holomorphic connection. Comparing its horizontal lifts
+with the infinitesimal $G$-action gives a holomorphic map
+$X\to\fg^*$. On a fiber where global functions are constant this
+forces a power of the tautological line to become trivial. We first
+prove the algebraic observation behind this implication. We use
+standard structure theory over $\C$, as in \cite{milne,borel}.
+
+\begin{lemma}\label{lem:orbit}
+Let a connected complex linear algebraic group $H$ act algebraically and linearly on a
+finite-dimensional space $V$. Write $x=[v]\in\PP(V)$, $J=H_x$,
+and $\chi:J\to\Cstar$ for the character on $\C v$. Suppose there
+is a linear functional $\mu$ on $\Lie H$ such that
+\begin{equation}\label{eq:orbit}
+     \mu(\Ad(h)\xi)=\dd\chi(\xi)\qquad(h\in H,\ \xi\in\Lie J).
+\end{equation}
+Then some positive tensor power of the tautological line is trivial
+on $H\cdot x$.
+\end{lemma}
+\begin{proof}
+Let $H'=[H,H]$ be the connected algebraic derived subgroup. The
+character $\chi$ is trivial on every subtorus $T\subset J\cap H'$.
+Indeed, in a Levi decomposition $H=R_u(H)\rtimes L$, $H'$ is
+contained in $R_u(H)\rtimes[L,L]$ since the quotient by the latter
+is abelian. Each torus in that latter group is conjugate into
+$[L,L]$, by conjugacy of maximal tori (a maximal torus of $[L,L]$
+is also maximal there since $R_u(H)$ is unipotent).
+
+For $\xi\in\Lie T$ conjugate it into $\Lie[L,L]$ and average its
+conjugates over a compact real form of $[L,L]$. The average is zero,
+being invariant in the semisimple Lie algebra. By \eqref{eq:orbit}, its
+value under $\mu$ is $\dd\chi(\xi)$. Thus $\dd\chi$ is zero on
+$\Lie T$, which gives the assertion for $T$.
+
+Every character kills unipotents. By Jordan decomposition and
+containment of semisimple elements in tori of a connected group,
+$\chi$ is trivial on $(J\cap H')^\circ$. Some power $\chi^l$ is
+therefore trivial on all of $J\cap H'$ and descends to a character
+of the image of $J$ in $H/H'$. Such a character extends to $H/H'$.
+Indeed this commutative connected linear algebraic group is a
+product of a torus and a vector group. The character kills the
+kernel of projection to the torus on the given subgroup, and
+characters of a closed subgroup of a torus extend by the character
+lattice description of diagonalizable groups.
+
+Let $\lambda:H\to\Cstar$ be the extended character pulled back to $H$.
+The vector $\lambda(h)^{-1}(hv)^{\otimes l}$ is independent of the
+representative of $hJ$ and never zero. This proves the lemma.
+\end{proof}
+
+\subsection{A functional from a connection}\label{subsec:a-functional-from-a-connection}
+\begin{proof}[Proof of Theorem~\ref{thm:algebraic-target}]
+Work with the submersion version, which includes the locally
+biholomorphic case. Fix a splitting of $\dd p$. Each infinitesimal
+field on $M$ from $\xi\in\fg$ has a global lift $D_\xi$ using this
+splitting, which vanishes wherever the field below vanishes. These
+lifts and the vertical fields span $TX$. By Lemma~\ref{lem:spanning}
+and Theorem~\ref{thm:vaj} we need only exclude $r<n$. Choose $Y$
+as in \eqref{eq:vertical}.
+
+Choose an equivariant embedding $M\hookrightarrow\PP(V)$
+by Chevalley's theorem and let $L$ on $X$ be the pulled-back tautological
+line. It has a holomorphic connection \cite{atiyah}, since the logarithmic
+differentials of the transition functions split by $H^1(X,\Om_X^1)=0$.
+On $L$ lift $D_\xi$ in two ways. First take the horizontal lift
+for that connection. Second, in $X\times V$ take the vector
+$(D_\xi,\xi v)$ at $(y,v)\in L$, using the infinitesimal linear
+action. This is tangent to $L$ by equivariance. Their difference,
+second minus first, is a vertical linear vector field on the line,
+thus scalar multiplication by a holomorphic function of $y$,
+linear in $\xi$. On $Y$ we get a fixed functional $\mu\in\fg^*$.
+
+In particular, whenever $y\in Y$ and $\xi$ stabilizes $p(y)$
+infinitesimally, $D_\xi(y)=0$. The horizontal lift then vanishes
+and $\mu(\xi)$ is the scalar of $\xi$ on the corresponding line.
+This identity uses the chosen splitting, even if the lifts need
+not respect Lie brackets.
+
+Fix $y_0\in Y$, $x=p(y_0)$. Define $\fh\subset\fg$ by requiring
+that the field of $\xi$ have \emph{some} global lift on $X$ tangent
+along $Y$. This is a Lie subalgebra by taking brackets of projectable
+fields, allowing the usual opposite sign for fundamental fields.
+For each $y\in Y$, the image of $\fh$ in $T_{p(y)}M$ is precisely
+$\dd p(T_yY)$. Indeed given a tangent vector in $T_yY$ choose a field
+of $\fg$ with the prescribed projection. Adjust its lift at $y$
+by a global vertical field to give exactly the required vector.
+Tangency at this one point suffices by \eqref{eq:vertical} and the observation following it.
+
+Let $F\subset G$ be the connected analytic subgroup generated by
+$\fh$ and $H$ its Zariski closure. This is a connected algebraic
+subgroup. Local flows of the tangent lifts and tangent vertical
+fields reach neighborhoods in $Y$ by the spanning assertion, so
+all of $Y$ is reachable by finite compositions, by connectedness.
+Thus $p(Y)\subset F\cdot x\subset H\cdot x$.
+
+For every $\xi\in\Lie H_x$ and every product $h$ of sufficiently
+small exponentials of a fixed finite list of elements of $\fh$,
+$hx\in p(Y)$ by lifting these flows from $y_0$. The stabilizer
+identity just proved, applied at that point to $\Ad(h)\xi$, gives
+\eqref{eq:orbit} for this product. The scalar on the conjugated line is
+unchanged by conjugating the operator. For each fixed list the
+identity continues in all its complex time parameters, hence holds
+on $F$ and by algebraicity on $H$.
+
+Lemma~\ref{lem:orbit} shows $L^l|_Y$ is trivial. In such a trivialization the
+degree-$l$ projective coordinates of $p$ on $Y$ are holomorphic
+functions and therefore constant. The Veronese map is injective,
+so $p(Y)$ is one point. Now $Y$ is a closed analytic subset of
+a Stein fiber, hence Stein. This contradicts $\dim Y>0$ and
+$\OO(Y)=\C$.
+\end{proof}
+
+\section{A perfect Lie algebra on the fiber}\label{sec:perfect}
+The action of fields on global forms gives an obstruction in terms
+of the fundamental group. Completeness of the fields is unnecessary.
+
+\begin{theorem}\label{thm:monodromy}
+Suppose $X$ satisfies \eqref{eq:vanishing} and the global holomorphic vector fields span $T_xX$ for every
+$x\in X$. If $X$ is not Stein, a subgroup of finite index in $\pi_1X$
+admits a Zariski-dense representation into a nontrivial connected
+simple complex algebraic group of adjoint type. In particular,
+a virtually solvable fundamental group implies that $X$ is Stein.
+\end{theorem}
+
+Assume the hypotheses of the theorem and suppose $X$ is non-Stein.
+Take $Y$ as in \eqref{eq:vertical}. It is positive dimensional,
+satisfies \eqref{eq:vanishing}, and has only constant holomorphic functions.
+The vertical fields of Lemma~\ref{lem:spanning} restrict to global
+fields spanning $TY$. For the moment, work on any such $Y$.
+
+For any global form on $Y$, evaluation on global vector fields is
+constant. A form vanishing at one point is therefore zero. Write
+$\fv=H^0(Y,TY)$ and
+\[
+ \fp=\fv/\{v:\alpha(v)=0\text{ for all global one-forms }\alpha\}.
+\]
+The denominator is an ideal, since $\cL_u\alpha$ is global for
+$u\in\fv$ and $\alpha(v)$ is constant. Evaluation at any point gives
+a surjection $T_yY\to\fp$, by sending a value $v(y)$ to the class
+of $v$. Equivalently $\fp^*=H^0(Y,\Om_Y^1)$, since the one-forms
+inject by evaluation and the quotient is their full dual. The
+surjections define a holomorphic $\fp$-valued one-form $\theta$.
+
+\begin{lemma}\label{lem:perfect}
+The finite-dimensional space $\fp$ is a nonzero perfect Lie algebra. The global
+holomorphic de Rham complex is the Lie algebra cochain complex
+of $\fp$ with trivial coefficients, and
+\[
+             \dd\theta+\tfrac12[\theta,\theta]=0.
+\]
+\end{lemma}
+\begin{proof}
+Any global $p$-form for $p>0$ kills the kernel in each slot, since
+contracting against $p-1$ global fields gives a global one-form.
+The remaining coefficients are constant by evaluation, so the
+forms are precisely $\bigwedge^p\fp^*$ via $\theta$. Differentiating
+on global fields gives the indicated equation and the Chevalley--Eilenberg
+differential \cite{chevalley-eilenberg}. By \eqref{eq:vanishing} this complex computes $H^*(Y,\C)$.
+Proposition~\ref{prop:periods} gives $\fp=[\fp,\fp]$.
+
+If $\fp=0$, we would have $H^2(Y,\C)=0$. Choose $\dim Y$ global
+fields forming a basis at one point. Their determinant has no zeros
+by Corollary~\ref{cor:flat-divisor}, giving a global frame and hence nonzero one-forms.
+\end{proof}
+
+\subsection{Dimension consequences}\label{subsec:dimension-consequences}
+By Levi decomposition \cite{knapp} $\fp$ has a simple quotient. Thus
+$\dim\fp\ge3$. If $H^2(\fp,\C)=0$, the determinant argument in
+the proof shows $\dim\fp=\dim Y$, and $\theta$ is a coframe.
+
+\subsection{Developing maps}\label{subsec:developing-maps}
+Let $\fp\to\fs$ be any simple quotient and $S$ its connected adjoint
+group. Project $\theta$ to $\theta_{\fs}$. Integration of the
+Maurer--Cartan equation on the universal cover gives a holomorphic
+submersion and a representation
+\[
+ F:\widetilde Y\to S,\qquad \rho:\pi_1Y\to S,\qquad
+ F^{-1}\dd F=\theta_{\fs},\qquad F(\gamma y)=\rho(\gamma)F(y),
+\]
+suppressing pullbacks. Indeed the equation is the compatibility
+condition for $\dd F=F\theta_{\fs}$. Solve the matrix equation by
+parallel transport, with initial value the identity.
+
+\begin{lemma}\label{lem:dense}
+The image of $\rho$ is Zariski dense in $S$.
+\end{lemma}
+\begin{proof}
+Let $J$ be its Zariski closure. If $J$ has dimension zero, the
+image is finite. Each coordinate function of the matrix $F$ then
+has finitely many translates, and the elementary symmetric functions
+of these translates descend to $Y$. They are constant, so the
+coordinate takes only finitely many values. This contradicts
+submersivity.
+
+Otherwise set $e=\dim J>0$ and take a nonzero vector $w$ spanning
+$\bigwedge^e\Lie(J)$ inside $\bigwedge^e\fs$. The group $J$
+preserves the line and acts on it by a character. For a domain $U$ supplied by Proposition~\ref{prop:periods},
+the restriction of that character along $\rho$ to $\pi_1 U$ has finite image, by
+Proposition~\ref{prop:periods} since the image of $H_1(U,\Z)$ in
+$H_1(Y,\Z)$ is finitely generated and torsion. For a suitable $k\ge1$ the vector-valued holomorphic map
+\[
+            \big((\textstyle\bigwedge^e\Ad)(F^{-1})\,w\big)^{\otimes k}
+\]
+therefore descends to $U$, using a lift of its universal cover.
+It is constant. The image of that lifted open set under $F$ contains
+an open subset of $S$. It follows that $S$ preserves the line of
+$w$, and hence preserves $\Lie(J)$, recovered as the subspace of
+vectors whose wedge with $w$ is zero. By simplicity $\Lie(J)=\fs$.
+\end{proof}
+
+This argument uses the finite topological type of $U$. It requires
+neither finite generation of $\pi_1Y$ nor finiteness of its abelianization.
+The next step obtains a representation of a finite-index subgroup
+of $\pi_1 X$, which may be very different from $\pi_1Y$.
+
+\section{A flat bundle on the ambient manifold}\label{sec:flat}
+Use the subbundles of Lemma~\ref{lem:spanning} on $X$. Form
+\[
+                  P=A^\perp/W^\perp,\qquad W^\perp\subset A^\perp.
+\]
+Write $[v]_P$ for the class of a global vertical field $v$. Such
+sections span $P$. All global fields $D$ preserve verticality under
+brackets since $[D,v](f)=0$ for every global function $f$.
+
+\begin{lemma}\label{lem:flat}
+The prescriptions
+\[
+ [\,[u]_P,[v]_P\,]_P=[\,[u,v]\,]_P,\qquad
+ \nabla_D[v]_P=[\,[D,v]\,]_P
+\]
+give a fiberwise Lie bracket and a flat holomorphic connection
+preserving it. On the right, double brackets mean taking the class
+of the ordinary bracket of fields.
+\end{lemma}
+\begin{proof}
+For vertical $u,v$ and a global one-form $\alpha$ we have
+\[
+ \alpha([u,v])=u(\alpha(v))-(\cL_u\alpha)(v)=-(\cL_u\alpha)(v).
+\]
+This vanishes at $x$ whenever $[v]_P(x)=0$, since $\cL_u\alpha$
+is global. Use skew symmetry for the other entry. Thus the bracket
+is well defined on fibers and Jacobi follows on the spanning sections.
+
+For the connection extend the displayed rule by Leibniz in the section.
+If $\sum f_i[v_i]_P=0$ on a chart, with holomorphic $f_i$, then
+\[
+ \sum_i\big(D(f_i)\alpha(v_i)+f_i\alpha([D,v_i])\big)
+   =D\!\left(\sum_i f_i\alpha(v_i)\right)-\sum_i f_i(\cL_D\alpha)(v_i)=0.
+\]
+Thus the rule respects all local relations. It depends at $x$ only on
+$D(x)$. Indeed, for $D(x)=0$ use
+\[
+ \alpha([D,v])=D(\alpha(v))-v(\alpha(D))-\dd\alpha(D,v).
+\]
+The middle term vanishes by verticality and the other two vanish at
+$x$. Local frames chosen from global fields now define the connection
+in every direction. Its curvature vanishes by Jacobi on global fields
+and the spanning sections. The same identity gives compatibility
+with the bracket.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monodromy}]
+Surjectivity in Proposition~\ref{prop:regular} identifies $P|_Y$
+with $Y\times\fp$ by the map induced by $\theta$. Indeed the kernel
+of the one-forms on $TY$ is the restriction of $W^\perp$.
+Global vertical fields restrict to global fields of $Y$ and their
+classes span $\fp$. The connection in this trivialization is
+\[
+                         \dd+\ad\theta.
+\]
+It suffices to evaluate on those vertical fields, for which the
+claim is the bracket prescription of Lemma~\ref{lem:flat}.
+
+Parallel transport gives a homomorphism to $\Aut(\fp)$ from
+$\pi_1 X$, based at a point of $Y$. It acts on the quotient by the
+solvable radical and permutes the finitely many simple factors.
+The subgroup preserving a chosen factor and acting on it by inner
+automorphisms has finite index, since the outer automorphism group
+of a simple complex Lie algebra is finite. It contains the image
+of $\pi_1Y$. On the chosen simple factor the connection on $Y$
+is $\dd+\ad\theta_{\fs}$. By $F^{-1}\dd F=\theta_{\fs}$ its monodromy
+has image conjugate to the group in Lemma~\ref{lem:dense}, allowing the usual
+inverse convention between deck transformations and parallel
+transport. Hence the representation of this finite-index subgroup
+is Zariski dense in $S$. A virtually solvable group cannot have such
+an image, since the Zariski closure of a solvable subgroup is
+solvable.
+\end{proof}
+
+\subsection{Two rank consequences}\label{subsec:two-rank-consequences}
+In the situation of Theorem~\ref{thm:monodromy}, $r<n$ implies $n-r\ge3$ by Lemma~\ref{lem:perfect}.
+In fact $n-r=4$ is impossible. A perfect complex Lie algebra of
+dimension at most four and positive dimension is $\sel$. Its
+semisimple part must have dimension three, and an extra one-dimensional
+radical would be central and contradict perfectness.
+But $H^2(\sel,\C)=0$, so the observation after Lemma~\ref{lem:perfect} would imply $\dim Y=3$.
+
+Thus when $n=3$ a counterexample with fields spanning at every point
+has only constant functions, a holomorphic coframe with the structure
+equations of $\sel$, and Zariski-dense monodromy in $\psl$.
+In the next chapter a transitive group action will give completeness
+of the vector fields dual to the coframe.

@@ -1,0 +1,410 @@
+\chapter{Plurisubharmonic exhaustions}\label{ch:exhaustions}
+
+\section{The theorem and the curvature classes}\label{sec:psh}
+We use the abbreviation psh for plurisubharmonic. A psh exhaustion
+$\rho:X\to[-\infty,\infty)$ has relatively compact strict sublevel
+sets $\{\rho<c\}$ for all $c\in\R$. No continuity is required. We
+can always replace $\rho$ by $\max(\rho,0)$.
+
+\begin{theorem}\label{thm:psh}
+Let $X$ be a complex manifold with
+\begin{equation}\label{eq:weak}
+ H^q(X,\OO_X)=0\quad(q>0),\qquad H^1(X,\Om_X^1)=0 .
+\end{equation}
+If $X$ admits a psh exhaustion and every compact subset of $X$ has
+a K\"ahler neighborhood, then $X$ is Stein.
+\end{theorem}
+
+The proof uses the upper bound of Theorem~\ref{thm:count}. We
+construct a competing lower bound of order $m^d$ on a component of
+dimension $d$ using one fixed bundle. The comparison which provides
+the lower bound takes place on that component. A multiple structure
+in the transverse directions will be handled by principalizing the
+level ideal. This permits the argument to work with a discontinuous
+exhaustion on the ambient manifold.
+
+\begin{lemma}\label{lem:period-near}
+Suppose $H^2(X,\OO_X)=0$ and every compact has a K\"ahler
+neighborhood. Then for every compact $K$ there is a global smooth
+closed real $(1,1)$-form positive near $K$, with periods in
+$2\pi\Q$ on some relatively compact neighborhood of $K$ of finite
+topological type. In particular a positive holomorphic line bundle
+exists near $K$. If also $H^1(X,\Om_X^1)=0$, no nonzero positive
+closed current of positive bidimension $(p,p)$ has compact support.
+\end{lemma}
+\begin{proof}
+The map $\bd:A^{0,1}\to Z^{0,2}_{\bd}$ is open. To correct a real
+closed two-form $\eta$ by subtracting $\dd(b+\bar b)$ where
+$\bd b=\eta^{0,2}$ and $b$ is small in $C^1(K)$, it suffices to have
+$\eta^{0,2}$ small in a fixed finite order on a fixed larger compact.
+Indeed use the seminorm estimate furnished by open mapping with
+arbitrary positive slack. Thus the size of the allowed error on $K$
+can be fixed after that larger compact has been chosen.
+
+Enclose the larger compact in a smooth relatively compact domain
+$G$ of finite topological type. The kernel of
+$H_2(G,\R)\to H_2(X,\R)$ is killed in a larger relatively compact
+open set, by taking bounding chains for a finite basis. Choose a
+K\"ahler form near the closure of this latter open set. Its class on
+$G$ is the restriction of a class on $X$ by the universal coefficient
+theorem. Represent the class by a global smooth closed form agreeing
+with the K\"ahler form near the larger compact, using a cutoff of a
+de Rham primitive of their difference on $G$. The image in
+$H^2(G,\R)$ is a rational subspace, the annihilator of the above
+kernel. Small real linear combinations of fixed global closed forms
+therefore make the periods on $G$ rational multiples of $2\pi$ while
+keeping all errors as small as desired. Correct the type as above,
+keeping positivity on $K$ and all periods unchanged.
+
+Multiplication by a common denominator works on $G$ since the integral
+homology is finitely generated. The resulting form $\omega$ is the
+curvature $i\Theta$ of a Hermitian holomorphic line bundle there.
+Indeed take a smooth line bundle with the prescribed integral Chern
+class, adjust a unitary connection by an imaginary one-form to have
+curvature $-i\omega$, and use its integrable $(0,1)$ part.
+
+For the last assertion take the global form $\omega'$ positive near
+the support of the current. It is $\bd\gamma$ by $H^1(X,\Om_X^1)=0$.
+The strictly positive pairing with
+$(\omega')^p=\bd(\gamma\wedge(\omega')^{p-1})$ would be zero.
+\end{proof}
+
+\section{A comparison on the regular locus}\label{sec:comparison}
+We isolate the potential-theoretic argument since it will also apply
+when the exhaustion exists only on a resolution.
+
+\begin{lemma}\label{lem:mass}
+Let $N$ be a connected $d$-dimensional manifold, $d>0$, and $Z$
+the complement of a proper analytic subset. Suppose there is no
+nonzero compactly supported positive closed current of positive
+bidimension whose support meets $Z$. Let $u$ be a locally bounded
+psh exhaustion on $N$, bounded below. Set $v=\chi(u)$ where
+$\chi$ is smooth, $\chi'>0$, $\chi''>0$ and $\chi$ tends to infinity
+at infinity. Then $(\ddc v)^d$ has positive mass in $Z$.
+\end{lemma}
+\begin{proof}
+Use the Bedford--Taylor products \cite{btcap,dem}, which give no trace
+mass to proper analytic subsets. Let $j$ be the greatest index with
+$(\ddc v)^j\ne0$, allowing $j=0$. If $j<d$, then for every smooth
+compactly supported function $a$ of a real variable,
+\[
+                          a(v)(\ddc v)^j
+\]
+is closed. To verify this, approximate $u$ locally by decreasing
+smooth psh functions $u_l$ and write $v_l=\chi(u_l)$. On smaller
+charts $i\partial v_l\wedge\bd v_l\le C \ddc v_l$, since the values
+stay in a bounded interval and $(\chi')^2/\chi''$ is bounded there.
+Cauchy--Schwarz for positive forms bounds the derivative of
+$a(v_l)(\ddc v_l)^j$ against any fixed test form by a constant times the
+square root of the product of the local masses of $(\ddc v_l)^j$ and
+$(\ddc v_l)^{j+1}$, using a fixed larger compact. The latter mass tends
+to zero. The weighted products converge by the decreasing convergence
+theorem of Bedford and Taylor, first for powers after translating $v_l$
+to be positive, then by polynomial approximation of $a$ on the relevant
+interval. Choose $a\ge0$ equal to one on a sufficiently large interval.
+The resulting nonzero current has compact support by exhaustion and
+meets $Z$. Its bidimension is $d-j>0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:comparison}
+Let $v$ be locally bounded psh. Inside any coordinate region where
+$(\ddc v)^d$ has positive mass one can choose a relatively compact
+coordinate ball $P$, a bounded psh function $w$ there, $x\in P$
+and $\delta>0$ such that
+\begin{equation}\label{eq:bump}
+ w(x)>v(x)+4\delta,\qquad
+ w\le v-4\delta\quad\text{off a compact subset of } P.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose concentric balls $P_0\Subset P$ with positive mass on $P_0$
+and take smooth psh functions $v_l$ decreasing to $v$ near
+$\overline P$. On $P_0$ solve the homogeneous complex Monge--Amp\`ere
+Dirichlet problem with boundary values $v_l$ by
+Bedford--Taylor \cite{btdir}. The continuous solutions majorize
+$v_l$ by comparison, and decrease with $l$. Paste them to $v_l$
+on $P\setminus P_0$. The pasted functions are psh by the maximum
+gluing lemma. Their bounded decreasing limit $\widetilde v$ majorizes
+$v$, equals $v$ on $P\setminus P_0$ and has zero Monge--Amp\`ere
+measure in $P_0$ by decreasing convergence. Hence $\widetilde v(x)>v(x)$
+somewhere. Subtract $4\delta$ for sufficiently small $\delta>0$.
+This argument uses no continuity of $v$ across the comparison boundary.
+\end{proof}
+
+\begin{lemma}\label{lem:jensen}
+Fix a ball $B$ centered at the origin of $\C^d$. For any polynomial
+$p$ of degree at most $k$ with maximum coefficient modulus one and
+any holomorphic function $f$ near $\overline B$ with $f(0)=1$,
+\[
+                 \|pf\|_{L^2(B)}\ge e^{-C_B(k+1)}.
+\]
+\end{lemma}
+\begin{proof}
+Cauchy's estimate gives a point of $B$ where
+$\log|p|\ge-C(k+1)$ from a coefficient of modulus one. Take the
+ball of twice the radius centered there, containing $B$. Apply
+submean on it and use the upper bound $C'(k+1)$ on the larger
+ball to control the integral of the negative part on $B$.
+The mean of $\log|f|$ on $B$ is nonnegative. Jensen's inequality
+for the exponential proves the assertion.
+\end{proof}
+
+\section{Uniform regularization and transverse concentration}\label{sec:transverse}
+The local regularization used below is Demailly's Bergman approximation
+\cite{demreg}. We record the size of the derivatives and the cost
+of gluing, since both enter the choice of scales.
+
+\begin{lemma}\label{lem:regularization}
+Suppose $\omega$ is a K\"ahler form and $v$ a locally bounded psh
+function on a neighborhood of the closure of a relatively compact
+open set $U$. There exist smooth functions $v_m$ on $U$ such that
+\begin{align}
+ \ddc v_m &\ge -(C/m)\omega,\qquad v-C/m\le v_m\le C,\label{eq:reg-size}\\
+ |\dd v_m|_\omega &\le e^{C m},\qquad
+ \limsup_{m\to\infty,\ y\to x}v_m(y)\le v(x)
+                     \quad(x\in U).\label{eq:reg-grad}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose nested coordinate balls $W_i\Subset U_i'\Subset V_i$ as in
+Lemma~\ref{lem:complete-domain}, with the $W_i$ covering $\overline U$.
+On each $V_i$ take
+\[
+ K_{i,m}(y)=\sup\{|h(y)|^2:\ h\in\OO(V_i),\
+                    \int_{V_i}|h|^2e^{-2mv}\le1\}.
+\]
+The volume in this formula is Euclidean. By point extension
+\cite{ot,blocki}, $K_{i,m}(y)\ge c_0e^{2m v(y)}$ on smaller balls. The
+submean estimate on small fixed balls gives the corresponding limsup
+bound for $(2m)^{-1}\log K_{i,m}$ by upper semicontinuity.
+These are the local Bergman approximants of Demailly.
+
+On overlaps of intermediate balls the kernels are comparable by
+constants independent of $m$. Indeed cut off an arbitrary unit
+function in the first ball by a bump around the evaluation point
+$y$ supported in the overlap, with fixed small radius. Solve for
+the error on the second ball with weight
+\[
+                    2mv+n\log|\zeta-y|^2+|\zeta|^2 .
+\]
+The H\"ormander estimate \cite{horm} gives a correction vanishing at $y$
+with bounded $L^2(e^{-2mv})$ norm, since the error lives on a fixed
+annulus. Coordinate changes are uniformly controlled. Interchange the
+two balls. Thus the logs differ by $O(1)$. Use the maximum construction in Lemma~\ref{lem:complete-domain}
+on the \emph{unscaled} logs, with a regularized maximum of fixed
+width before dividing by $2m$. This proves \eqref{eq:reg-size} and the
+limsup assertion. The kernels are smooth sums of squares in an
+orthonormal basis. On the smaller balls evaluation and its first
+derivatives have operator norms at most $e^{C m}$ by Cauchy's
+inequality and boundedness of $v$. The lower bound for the kernels
+and convexity of the regularized maximum give the gradient estimate.
+\end{proof}
+
+\begin{lemma}\label{lem:transverse}
+Let $F$ be a finite tuple of holomorphic functions and $A$ a
+$d$-dimensional irreducible component of its zero set in an
+$n$-dimensional manifold.
+If $d<n$, at a general smooth point of $A$ take product coordinates
+$(z,t)$ with $A=\{t=0\}$ the underlying zero set of $F$. For some
+$\lambda>0$ and any fixed $M>\lambda$, use
+\begin{equation}\label{eq:concentrate}
+         k_r=\frac{r^{2(M-\lambda)}}{(|F|^2+r^2)^M},
+         \qquad 0<r<1/2 .
+\end{equation}
+On suitable products $P\times T$ about such points one has
+\begin{equation}\label{eq:concentrate-upper}
+ \int_{P\times T} b(z) k_r\,\dd V
+       \le C(1+|\log r|)^n\int_P b(z)\,\dd V_z
+\end{equation}
+for every nonnegative measurable $b$. On a smaller product about
+a point of this open set, holomorphic $g$ satisfies
+\begin{equation}\label{eq:concentrate-lower}
+  \int_{B}|g(z,0)|^2\,\dd V_z
+         \ \le\ C\int_{B\times T'} |g|^2 k_r\,\dd V
+\end{equation}
+for all sufficiently small $r$, with $B$ a small ball and $T'$ any
+fixed sufficiently small normal ball. These estimates hold locally outside a proper analytic subset of
+$A$, with constants uniform on the chosen products.
+\end{lemma}
+\begin{proof}
+
+Principalize the ideal of $F$ by a log resolution $\mu$ \cite{resolution}, an isomorphism
+off the zero set. Use a relatively compact local representative.
+Discard from the base $A$ the proper images of nondominating
+divisors and their intersections, and the critical values of the maps
+to $A$ from all dominating intersections, including the individual
+divisors. The images to be discarded are locally finite and analytic
+by properness, and proper subsets by generic smoothness. Thus near
+each point of the inverse image of a remaining base point, coordinates
+can be chosen to include the pullbacks of $z$ and the local equations
+$y_i$ of the divisors passing through that point. This uses
+submersivity along their intersection. In these coordinates
+\[
+      |F\circ\mu|\asymp\prod_i |y_i|^{a_i},\qquad
+      |\operatorname{Jac}\mu|^2\asymp\prod_i |y_i|^{2b_i},
+      \qquad a_i>0,\quad b_i\ge0 .
+\]
+Use finitely many smaller charts and shrink the base product by
+properness. Take $\lambda=\min_i(b_i+1)/a_i$ over the divisors there.
+For $\epsilon=1/|\log r|<\lambda$ one has, by distinguishing $|F|\le r$ and $|F|>r$,
+\[
+          k_r\le r^{-2\epsilon}|F|^{-2(\lambda-\epsilon)}.
+\]
+After the change of variables each integral in a divisor coordinate
+is $O(1/\epsilon)$, since the exponent on $|y_i|$ is at least
+$-2+2a_i\epsilon$. The remaining integrations give \eqref{eq:concentrate-upper}.
+Enlarge the constant for $r$ away from zero.
+
+For \eqref{eq:concentrate-lower} use a chart meeting just one divisor attaining the
+minimum, over the point in question. Such a chart exists after the
+discard above, since the intersections in that divisor are proper
+in the fibers wherever they meet them. In a product over $B$ use a
+fixed small polydisc of the remaining parameters, and in the
+divisor coordinate integrate over
+\[
+                 r^{1/a_i}<|y_i|<2r^{1/a_i}.
+\]
+The image lies in $B\times T'$ for small $r$. The kernel has size
+comparable to $r^{-2\lambda}$. The Jacobian factor and area give
+$r^{2(b_i+1)/a_i}$, exactly canceling this power. The angular
+average of $|g\circ\mu|^2$ is at least $|g(z,0)|^2$ by submean.
+This proves \eqref{eq:concentrate-lower}. When $d=n$ we use $k_r=1$ throughout
+and omit the normal variables.
+\end{proof}
+\section{Sections of a fixed line bundle}\label{sec:psh-sections}
+\begin{proof}[Proof of Theorem~\ref{thm:psh}]
+Suppose $X$ is not Stein. Take $F,Y,A,d$ as in
+Lemma~\ref{lem:bad-ci} with $A\subset F^{-1}(0)$. Let
+$\pi:\widetilde A\to A$ be a proper resolution, isomorphic over
+$A_{\reg}$. On $X$ put $u=\max(\rho,0)$ for the given exhaustion
+and $v=e^u$. Use the same letters on $\widetilde A$. The pullback is
+an exhaustion by properness. A nonzero compactly supported positive
+closed current of positive bidimension upstairs whose support meets
+$\pi^{-1}(A_{\reg})$ would push forward to such a current on $X$,
+contrary to Lemma~\ref{lem:period-near}. Thus Lemma~\ref{lem:mass}
+applies. In particular the resolution cannot be compact. The
+resulting measure ignores the other components of the
+level set and the exceptional analytic subsets in
+Lemma~\ref{lem:transverse}. Indeed the smooth locus has a countable
+cover by the relevant local charts and Bedford--Taylor products put
+no mass on the excluded analytic sets.
+
+\step{Order of the choices}
+Apply Lemma~\ref{lem:comparison} on a good product of
+Lemma~\ref{lem:transverse} and center $z$ at the resulting $x$.
+Write $P$ for the tangential comparison ball and $T$ for the normal
+ball, shrinking the product inside the original coordinate chart.
+Take a product cutoff $\eta$ supported in $P\times T$, equal to one
+near $(0,0)$, with its tangential derivative supported where
+$w(z)\le v(z,0)-4\delta$. Choose a small closed ball $B$ centered
+at zero and a small normal ball $T'$ as in
+\eqref{eq:concentrate-lower}, with $B\times\overline{T'}$ in the
+region $\eta=1$ and
+\[
+              \sup_{B\times\overline{T'}}v<w(0)-3\delta .
+\]
+This uses upper semicontinuity. When $d=n$ omit the normal variables
+and use $k_r=1$.
+
+Fix the finite chart list of Theorem~\ref{thm:count} for $Y,A,B$.
+A relatively compact sublevel $U=\{v<c\}$ may be taken to contain
+their closures and the compact coordinate region. Choose a positive
+line bundle $L$ with curvature $\omega$ near $\overline U$ by
+Lemma~\ref{lem:period-near}. The open set $U$ admits a complete
+K\"ahler metric. Indeed in any coordinate ball every analytic disc
+with boundary in $U$ and image in the ball lies in $U$ by the maximum
+principle. The boundary distance argument of Lemma~\ref{lem:lift-test}
+and Oka's theorem give local Steinness. Apply
+Lemma~\ref{lem:complete-domain} to the inclusion on each component.
+In particular this step does not require the sublevel to have smooth
+boundary.
+
+Take the approximants of Lemma~\ref{lem:regularization} on $U$.
+For all large $m$, by \eqref{eq:reg-grad} and compactness,
+\begin{equation}\label{eq:upper-comparison}
+                  \sup_{B\times T'}v_m\le w(0)-2\delta .
+\end{equation}
+When $d<n$, fix $M>\lambda$ in \eqref{eq:concentrate}. Increase a fixed integer
+$l$ so that the metrics on $L^l$ obtained by multiplying the original
+squared norm by
+\begin{equation}\label{eq:psh-metric}
+                     e^{-2m v_m}k_r,\qquad r=e^{-D_0m},
+\end{equation}
+have curvature at least $\omega$ for every large $m$. This is possible
+independently of $D_0>0$ by \eqref{eq:reg-size}, since $-\log k_r$
+is psh on $U$ using the global tuple $F$.
+
+Put $E=K_X\otimes L^l$ on $U$. A further increase of $l$ gives a section
+$\sigma$ of $E$ nonzero at $x$ and at a point of every local branch of
+$Y$ in finitely many representatives covering the required chart
+closures. Indeed choose finitely many small neighborhoods in $U$ in
+which the local decompositions have finitely many irreducible
+components, with one smooth point of the reduction on each branch.
+Apply the proof of Lemma~\ref{lem:point-interpolation} with disjoint
+balls at the resulting finite set of points and the original metric.
+The only change is a finite sum of the local weights. By the
+Cohen--Macaulay property, $\sigma$ is a nonzerodivisor on $Y$ near
+the specified compact. This gives $\FF=E|_Y$ and $\sigma$ as required
+in Theorem~\ref{thm:count} after restricting to an appropriate $W$.
+Trivialize $E$ on the coordinate product, which lies inside a slightly
+larger contractible Stein product.
+
+\step{The test sections}
+By point extension \cite{ot,blocki} take $f_m$ holomorphic on $P$ with
+$f_m(0)=1$ and
+\[
+           \int_P |f_m|^2e^{-2mw}\le C e^{-2mw(0)} .
+\]
+Let $p(z)$ run over polynomials of degree at most $k=\lfloor a m\rfloor$
+with maximum coefficient modulus one. On the bounded coordinate region
+$|p|\le C e^{C_1 k}$. In the frame put $h=\eta p f_m$. We claim that
+for $D_0$ large and $a>0$ small,
+\begin{equation}\label{eq:psh-error}
+             \|\bd h\|_m\le C e^{-m(w(0)+\delta)}
+\end{equation}
+in the norm of \eqref{eq:psh-metric} on top forms with one
+antiholomorphic index measured using $\omega$.
+
+Choose $H$ so large that for $|t|\le e^{-Hm}$ on the coordinate
+region the gradient bound and \eqref{eq:reg-size} give
+$v_m(z,t)\ge v(z,0)-\delta$. There the normal cutoff has zero
+derivative, so on $\supp\bd h$ we have $v_m(z,t)\ge w(z)+3\delta$.
+By \eqref{eq:concentrate-upper} and point extension this part of the
+norm is bounded by
+\[
+             C(1+D_0m)^{n/2}e^{C_1 k}e^{-m(w(0)+3\delta)} .
+\]
+For the remainder, present only if $d<n$, the local
+\L ojasiewicz inequality $|F|\ge c'|t|^N$ on the support of the
+cutoff gives
+\[
+ k_r\le C\exp\bigl([2MNH-2(M-\lambda)D_0]m\bigr).
+\]
+Since $v_m,w$ are uniformly bounded on the relevant sets, taking
+first $H$, then $D_0$ large, and finally $a$ small proves
+\eqref{eq:psh-error}.
+
+\step{The two bounds}
+Solve $\bd b=\bd h$ with
+$\|b\|_m\le C e^{-m(w(0)+\delta)}$ by the complete K\"ahler estimate.
+As in Lemma~\ref{lem:point-interpolation}, the inverse curvature
+estimate on $(n,1)$ data uses the lower curvature bound $\omega$
+independently of the complete metric. Choose the linear minimal
+solution. On $B\times T'$ it is holomorphic, so
+\eqref{eq:upper-comparison} and \eqref{eq:concentrate-lower} give
+\[
+                       \|b(\cdot,0)\|_{L^2(B)}\le C e^{-3m\delta}.
+\]
+The holomorphic section $s=h-b$ has unweighted $L^2$ norm on compact
+subsets at most $e^{C' m}$. Indeed \eqref{eq:psh-metric} is bounded
+below there by $e^{-C''m}$, and $h$ has the same unweighted estimate
+by boundedness of $w$ and point extension. The mean value estimate
+and continuity of restriction give \eqref{eq:count-upper} for $s|_Y$.
+
+By Lemma~\ref{lem:jensen},
+$\|p f_m\|_{L^2(B)}\ge e^{-C_2(k+1)}$. Decrease $a$ further so
+$C_2a<\delta$. The correction is negligible and we obtain
+\eqref{eq:count-lower}. The maps from the coefficients to $s|_Y$
+are linear with $N_m=\binom{k+d}{d}$. This contradicts
+Theorem~\ref{thm:count}.
+\end{proof}

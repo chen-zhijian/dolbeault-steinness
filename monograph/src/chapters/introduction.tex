@@ -1,0 +1,416 @@
+\chapter{The converse problem}\label{ch:introduction}
+
+\section{Which sheaves detect Steinness?}\label{sec:question}
+Let $X$ be a connected complex manifold of dimension $n$. A Stein
+manifold has enough global holomorphic functions to separate its points
+and is holomorphically convex. The second condition says that for every
+compact set $K\subset X$ the set
+\[
+ \widehat K_X=\{x\in X:\ |f(x)|\le\sup_K|f|\text{ for every }f\in\OO(X)\}
+\]
+is compact. Together these two properties characterize Stein manifolds
+\cite{gr}. The question of this book asks how much of this global
+function theory can be recovered by solving linear equations for
+differential forms.
+
+\begin{question}\label{q:main}
+Suppose that the analytic sheaves of holomorphic differential forms
+on $X$ satisfy
+\begin{equation}\label{eq:vanishing}
+       H^q(X,\Om_X^p)=0\qquad (0\le p\le n,\ q>0).
+\end{equation}
+Must $X$ be Stein?
+\end{question}
+
+By Dolbeault's theorem \cite{dol53,dol} the assertion in
+\eqref{eq:vanishing} is that every smooth $\bd$-closed $(p,q)$-form,
+$q>0$, has a smooth global $\bd$-primitive. No bound, integrability
+condition or condition at the ends is imposed. The forward implication
+from Steinness is Cartan's theorem B \cite{cartan,serre52}.
+
+There is an instructive proof of the converse with more test sheaves.
+Suppose $H^1(X,\II)=0$ for every coherent ideal sheaf $\II$. Taking
+the ideal of a closed discrete set gives interpolation of arbitrary
+values there, by the exact sequence of the ideal. Two points can
+therefore be separated. If a compact set had a noncompact hull,
+that closed hull would contain a sequence leaving every compact
+subset of $X$. Prescribing unbounded values along the sequence gives
+a contradiction. One can prescribe first jets by the same reasoning,
+using the square of the ideal of a point. This proof explains the
+strength of the coherent-sheaf converse. The ideal of a discrete
+sequence need not be among the exterior powers of the cotangent
+bundle. Even using a Koszul resolution requires global equations for
+the set one wants to study.
+
+We prove an affirmative answer for surfaces and for threefolds
+with a nonconstant holomorphic function or with a smooth
+quasi-projective algebraic structure. In arbitrary dimension the
+answer is affirmative under several geometric hypotheses described
+below. The unrestricted implication remains unresolved here. In
+particular, after the dimension reductions the first case left by
+the arguments is a threefold with only constant holomorphic functions.
+
+\section{The development of the problem}\label{sec:history}
+
+\subsection{Cousin problems, sheaves and the Levi problem}\label{subsec:cousin-problems-sheaves-and-the-levi-problem}
+An early form of the question concerned the first Cousin problem.
+One prescribes a compatible collection of holomorphic differences on
+overlaps and asks for local functions having those differences. The
+obstruction, for arbitrary such data up to refinement, belongs to
+$H^1(X,\OO_X)$. In his retrospective account \cite{cartan-retro},
+Cartan recalls the special role of two variables and the example
+$\C^3\setminus\{0\}$, where the additive Cousin problem is solvable
+although functions extend across the missing point. See also
+\cite{cartan34,behnke37,coen}. Oka's solution for domains of
+holomorphy \cite{oka2} provided a central example of vanishing in
+the forward direction. Already these examples show why one must
+keep track of the cohomological degree.
+
+The work of Behnke and Stein on open Riemann surfaces \cite{bs}
+and Stein's intrinsic function theory \cite{stein} put this
+question in the setting of complex manifolds. In dimension one the
+answer to Question~\ref{q:main} follows at once. Integration rules
+out $H^1(X,K_X)=0$ on a compact curve, and every connected noncompact
+Riemann surface is Stein. The structure sheaf alone would allow
+$\PP^1$. More generally all positive-degree groups of the structure
+sheaf of $\PP^n$ vanish, but $H^n(\PP^n,K_{\PP^n})$ is one dimensional.
+
+In the Cartan seminar of 1951--52, theorems A and B gave the global
+generation and acyclicity of coherent sheaves on a Stein manifold
+\cite{cartan}. Serre's exposition \cite{serre52} records both
+theorems and the calculation of cohomology by global holomorphic
+forms. Dolbeault's identification \cite{dol53,dol} made the individual
+vanishings into global solvability questions. In a complementary
+direction, Oka \cite{oka}, Grauert \cite{grauert-levi}, and Docquier
+and Grauert \cite{dg} established fundamental forms of the Levi
+problem. In particular a smooth strictly plurisubharmonic exhaustion
+characterizes Steinness on manifolds. A smooth strictly
+plurisubharmonic function without the exhaustion condition, and an
+exhaustion without strictness, supply different information.
+Chapters~\ref{ch:sections}--\ref{ch:exhaustions} will treat them
+separately.
+
+\subsection{The attribution to Serre}\label{subsec:the-attribution-to-serre}
+The literature connects two distinct questions with Serre's
+Brussels paper \cite{serreprob}. For open sets of $\C^n$, the
+criterion using acyclicity of the structure sheaf is attributed to
+that paper by Coen \cite[p.~63]{coen} and V\^aj\^aitu
+\cite[p.~655]{vaj}. On such an open set all the $\Om^p$ are free.
+The same paper is the source cited by Zhang
+\cite[Introduction]{zhang} for the question on arbitrary manifolds
+with all the sheaves $\Om^p$. We follow Zhang for this attribution,
+without ascribing a precise wording or a claim of priority to the
+1953 text. The question about bundles with Stein base and Stein
+fiber, also associated with Serre, has different hypotheses.
+
+The analytic question is stated explicitly in Zhang's paper
+\cite{zhang} and in the abstract \cite{zhang-talk}, which singles
+out the case of surfaces. It appears as well in Zhou's survey
+\cite[\S4, p.~1351]{zhou}, immediately before the contrasting case
+of domains of $\C^n$. For the distinction between arbitrary manifolds
+and domains in a Stein ambient manifold see also the discussion
+\cite{mo}, which points to \cite[p.~81]{gr} and includes a
+clarification by Chakrabarti. The word \emph{domain} in a cohomological
+criterion must be read together with the specified ambient space.
+
+\subsection{From domains to maps with Stein fibers}\label{subsec:from-domains-to-maps-with-stein-fibers}
+Several increasingly flexible hypotheses replace ambient coordinates.
+Laufer's theorem \cite{laufer66}, as stated also in
+\cite[p.~17]{siu67}, treats holomorphically separable Riemann
+domains over Stein manifolds. In dimension $n$ finite dimensionality
+of $H^j(X,\OO_X)$ for $1\le j<n$ suffices. Siu
+\cite[Theorems A and B]{siu67} removed the separability hypothesis
+for unramified Riemann domains and allowed at most countable
+dimension in that range. His result on top coherent cohomology
+\cite{siu} accounts for the upper endpoint of many such criteria.
+Degree by degree, Laufer's later result \cite{laufer} gives a
+zero-or-infinite-dimensional alternative for Dolbeault groups of
+domains in Stein manifolds.
+
+Coen \cite[Theorem~1.1]{coen} treated locally analytic subspaces of
+finite-dimensional Stein spaces, meaning closed analytic subspaces
+of open subsets. For a subspace of dimension $d$, vanishing of
+structure sheaf cohomology in degrees $1,\ldots,d-1$ suffices.
+In the study of the Levi problem on singular spaces by Forn\ae ss
+and Narasimhan \cite{fn}, a related criterion applies to relatively
+compact locally Stein open sets in a Stein space. Berg
+\cite[pp.~193--195]{berg} gave a direct argument for relatively
+compact open subsets under vanishing of all positive-degree
+structure sheaf cohomology. He obtained a domain of holomorphy in
+a Stein space and Steinness in a Stein manifold. His argument
+first resolves sheaves from the ambient space by finite free modules
+for a sufficient number of steps near a compact hull. In the
+finite-dimensional setting Coen's earlier theorem already yields
+Steinness, and does not require relative compactness.
+
+The form most useful here is due to V\^aj\^aitu
+\cite[Theorem~1 and Proposition~1]{vaj}. A point is isolated by
+functions if it is isolated in the common level set through it
+of a finite tuple of global functions. If this is possible at each
+point, the same finite-dimensionality condition in degrees $1$
+through $n-1$ implies Steinness. More generally one may map to a
+space with this isolation property, provided that all fibers are
+Stein. We give the precise version in Theorem~\ref{thm:vaj}.
+The global functions used to isolate a point need not constitute
+local coordinates. A complementary theorem of the same author
+\cite{vff} uses the dimension of the target. For a holomorphic
+map to $\C^k$ with Stein fibers, $k>0$, it suffices that
+$H^j(X,\OO_X)$ be finite dimensional for $1\le j\le k$.
+In the applications to level sets below it is the Steinness of
+the fibers themselves that requires proof.
+
+One consequence is worth emphasizing. Under \eqref{eq:vanishing}
+the conclusion follows from holomorphic separability alone, by
+Lemma~\ref{lem:tuple}. On an abstract manifold there may be no
+given supply of functions. Much of the work below concerns level
+sets on which every available function is constant.
+
+\section{The algebraic question and a comparison example}\label{sec:algebraic-history}
+If $Y$ is a smooth complex algebraic variety, one can impose
+\begin{equation}\label{eq:algebraic}
+                H^q_{\mathrm{Zar}}(Y,\Om_{Y/\C}^p)=0
+                       \qquad(p\ge0,\ q>0)
+\end{equation}
+and ask for affineness. Serre's affineness criterion uses all
+coherent algebraic sheaves \cite{hart-ample}. GAGA \cite{gaga}
+identifies the relevant coherent cohomology on projective varieties.
+On open varieties it supplies no such unrestricted identification.
+For the comparison problem see Peternell \cite{pet90} and Kosarew
+and Peternell \cite{kp}.
+
+Peternell's discussion of Hodge cohomology and Stein manifolds
+\cite{pet} led to the algebraic classification problem, as recalled
+in the introduction to Mohan Kumar's paper \cite{kumar}. Theorem~1.1
+of that paper gives three possibilities for a smooth algebraic
+surface satisfying \eqref{eq:algebraic}. In addition to the affine
+case there is a ruled surface over an elliptic curve with a section
+removed, and there is a rational surface with an anticanonical
+divisor removed. In the latter case the divisor $D$ has square zero,
+$\OO_D(D)$ is nontorsion and the diagram is of type
+$\widetilde D_8$ or $\widetilde E_8$. The hypothesis of the analytic
+surface theorem in this book must be checked on the analytification.
+The algebraic classification alone does not check it.
+
+\begin{example}\label{ex:serre}
+Let $E$ be an elliptic curve, and take the complement $Y$ of the
+distinguished section in the projectivization of a nonsplit extension
+of $\OO_E$ by itself. This is the classical example usually attributed
+to Serre \cite[Chapter~VI, Example~3.2]{hart-ample}. See also
+\cite[\S5.2]{kp}, \cite{greb}, and the historical qualification in
+\cite[\S1.2, footnote~1]{maculan}.
+The complement is a torsor for the additive group, with translations
+$w_j=w_i+c_{ij}$ in local affine coordinates, where the cocycle
+represents a nonzero class in $H^1(E,\OO_E)$.
+
+Algebraically every regular function is a polynomial along the
+fibers with degrees bounded on a finite trivializing cover. For a
+nonconstant function of maximal fiber degree $d>0$ the leading
+coefficient would be a nonzero constant $a$, since it glues over
+$E$. Comparing the coefficients of degree $d-1$ makes $da\,c_{ij}$
+a coboundary. This is impossible. A function of fiber degree zero
+comes from $E$ and is constant. Hence $Y$ is not affine.
+
+Write $E=\C/(\Z+\tau\Z)$ with $\Im\tau>0$. The analytic torsor
+is isomorphic to $\C^2$ modulo translations by $(1,0)$ and $(\tau,1)$.
+In fact a splitting of this model would give an entire function $g$
+with
+\[
+                g(z+1)=g(z),\qquad g(z+\tau)=g(z)+1 .
+\]
+Its derivative would be entire and doubly periodic, hence constant,
+which is impossible. The model therefore represents a nonzero class.
+GAGA on $E$ preserves the nonsplit class of the original extension.
+Since $h^1(E,\OO_E)=1$, a rescaling of the fibers identifies the
+two torsors. A complex linear change of coordinates taking the two
+translation vectors to the standard basis now gives
+$Y^{\mathrm{an}}\simeq(\C^*)^2$, which is Stein.
+\end{example}
+
+For threefolds, Zhang \cite[Theorem~A]{zhang} studies
+\eqref{eq:algebraic} in the presence of a nonconstant regular
+function, obtaining a fibration over a curve with a vanishing
+statement on the fibers. The boundary divisor and its Iitaka
+dimension also enter criteria for affineness \cite{zhang-affine}.
+In Chapter~\ref{ch:threefolds} the starting assumptions are
+analytic and topological. A principal step is a finite-pole
+extension argument for sections in a hypothetical negative
+intersection configuration. That step is precisely where direct
+comparison on the open variety would be unwarranted.
+
+\section{Main results and their dependencies}\label{sec:results}
+
+\subsection{Surfaces and low-dimensional fibers}\label{subsec:surfaces-and-low-dimensional-fibers}
+Chapters~\ref{ch:vanishing}--\ref{ch:fibers} develop a proof for
+surfaces which does not assume a metric or an exhaustion at the
+outset. On a noncompact normal surface only the three degree-one
+groups of the sheaves of K\"ahler differentials are required
+(Theorem~\ref{thm:surface}). Under \eqref{eq:vanishing} this gives
+the following consequences.
+\begin{enumerate}
+\item\label{itm:small-fibers} A holomorphic map to a Euclidean space with all fibers of
+dimension at most two suffices for Steinness
+(Theorem~\ref{thm:small-fibers}). No smoothness of the fibers is
+required.
+\item\label{itm:rank-gap} In dimension three a single nonconstant holomorphic function
+suffices. In every dimension the maximal rank $r(X)$ attained by a
+tuple of functions cannot be $n-1$ or $n-2$
+(Corollary~\ref{cor:dim-three}).
+\item\label{itm:convexity} Holomorphic convexity suffices in every dimension
+(Corollary~\ref{cor:convex}). In dimension four the conditions
+$b_2(X)=0$ and $r(X)\ge2$ suffice
+(Corollary~\ref{cor:fourfold}).
+\end{enumerate}
+For a threefold with only constant functions, $b_2=0$ and no
+compact curves, Proposition~\ref{prop:three-forms} gives five
+possibilities for the dimensions of the spaces of global forms.
+Proposition~\ref{prop:positive-second} gives a complementary
+restriction when $b_2>0$ under hypotheses on the canonical bundle
+and the zero schemes of one-forms and vector fields.
+
+The passage from a regular fiber to an arbitrary fiber requires
+more than the conormal sequence. The Koszul complex, with its
+negative cohomology sheaves retained, first excludes compact
+components. One can then pass to the reduction and the normalization
+in the surface case. The use of V\^aj\^aitu's theorem is at the
+end of this passage. A generic rank statement would not by itself
+control an exceptional fiber.
+
+There are two analytic inputs to the surface theorem. The construction
+in Theorem~\ref{thm:disc} follows J\"oricke's equivalence of analytic
+discs \cite{jor}. Her setting is the envelope of a domain in a
+Stein surface. Here the ambient manifold is arbitrary, and we
+construct a Riemann domain which is Stein over coordinate balls.
+The second input concerns positive pluriharmonic currents. Energy
+methods for such currents on compact manifolds were developed in
+\cite{fs,dns}. For analytic subvarieties detected by Lelong numbers
+see \cite{dl,dnn}. We prove a compact-support intersection estimate
+and a closedness assertion on a complete K\"ahler surface of infinite
+volume (Theorem~\ref{thm:intersection}). In the proof of
+Theorem~\ref{thm:surface} a separation argument first produces
+K\"ahler neighborhoods of compact sets on a resolution. The Riemann
+domain and the closedness assertion then allow one to construct
+weights for interpolation there.
+
+The middle column in dimension two has a distinct role.
+Example~\ref{ex:kummer} is a noncompact surface with only constant
+holomorphic functions and trivial canonical bundle for which the
+only nonzero group in positive sheaf degree is $H^1(X,\Om_X^1)$,
+of dimension ten. In particular one cannot omit that test even
+when all the other required groups vanish.
+
+\subsection{Boundary behavior and metrics}\label{subsec:boundary-behavior-and-metrics}
+The nondegenerate boundary obstruction in
+Theorem~\ref{thm:boundary} relates the number of negative Levi
+eigenvalues to infinite dimensionality or failure of Hausdorffness
+in two consecutive degrees. The localization is related to work
+on the tangential Cauchy--Riemann complex \cite{ah,bhn}. The groups
+estimated here are the ordinary groups of the open domain. Combined
+with Sibony's Levi current theorem \cite{sib} it yields Steinness
+under \eqref{eq:vanishing} for relatively compact domains with smooth
+real analytic boundary devoid of germs of complex curves. Under a
+different hypothesis, that of strong $(q+1)$-convexity, an
+Andreotti--Grauert approximation argument confines relatively
+compact analytic sets of dimension $q$ with boundary in a fixed
+compact set (Theorem~\ref{thm:q-confinement}).
+
+The next three chapters have a common point of departure. On a
+positive-dimensional component of a level space on which all
+functions are constant, a family of sections of one fixed sheaf
+cannot exhibit unrestricted growth of the number of independent
+jets. Theorem~\ref{thm:count} gives the precise bound
+$O(m^{d-1})$ in dimension $d$, with explicit requirements on the
+seminorms. The use of Taylor conditions recalls the method of
+algebraic dependence on pseudoconcave spaces \cite{andreotti}.
+Here division by a fixed section and estimates on a coherent
+quotient reduce the dimension by one. The lower bounds use
+$\bd$ estimates and extension \cite{horm,deml2,ot}. In particular
+the following hypotheses each suffice in addition to
+\eqref{eq:vanishing}.
+\begin{enumerate}
+\item\label{itm:complete-metric} There exist a complete K\"ahler metric and a smooth strictly
+plurisubharmonic function (Theorem~\ref{thm:complete-strict}).
+\item\label{itm:levi-growth} There is a smooth strictly plurisubharmonic function and a
+smooth proper $\rho\ge1$ obeying the tangential Levi bound
+\eqref{eq:lev} with divergent reciprocal integral
+(Theorem~\ref{thm:levi}).
+\item\label{itm:psh-exhaustion} There is a plurisubharmonic exhaustion and each compact set
+has a K\"ahler neighborhood (Theorem~\ref{thm:psh}).
+\end{enumerate}
+In the third assertion no continuity of the exhaustion is required
+and only \eqref{eq:weak} is used. Work on weakly complete manifolds
+has related the failure of strictness to minimal kernels and Levi
+currents \cite{bm,sib}. For surfaces, compare V\^aj\^aitu's
+holomorphic convexity results \cite{vaj-surface} and the regularity
+theorem of Chen and Xiao \cite[Theorem~1.3]{cx}. The proof in
+Chapter~\ref{ch:exhaustions} uses local regularization and comparison
+on a component. It does not require a global smooth replacement of
+the given exhaustion.
+
+\subsection{Divisors and quasi-projective threefolds}\label{subsec:divisors-and-quasi-projective-threefolds}
+Theorem~\ref{thm:stein-divisor} uses just
+$H^1(X,\OO_X)=H^1(X,\Om_X^1)=0$. A Stein effective Cartier divisor
+with Stein complement then forces $X$ to be Stein. The essential
+question is how to get functions out of sections of a line bundle
+on a space on which the functions under consideration are constant.
+We combine the count with a projective construction and a
+holomorphic connection. Theorem~\ref{thm:finite-divisor} states the
+version with finite-dimensional higher coherent cohomology.
+
+In Chapter~\ref{ch:threefolds}, for a smooth quasi-projective
+threefold satisfying \eqref{eq:vanishing}, we produce a hyperplane
+section with affine open part and affine complement. The polarization
+may depend on the chosen compactification. If the boundary
+intersection matrix has a positive direction this is a surface
+ampleness argument. Otherwise contraction on slices, Riemann--Roch
+for logarithmic forms, the surface cone theorem, and duality on a
+possibly nonreduced divisor exclude the remaining configurations.
+The result is analytic Steinness (Theorem~\ref{thm:threefold}).
+It uses neither the existence of a nonconstant regular function
+nor the existence of a nonconstant holomorphic function on the
+open threefold.
+
+\subsection{Vector fields, homogeneous manifolds and bundles}\label{subsec:vector-fields-homogeneous-manifolds-and-bundles}
+For a locally biholomorphic map to a homogeneous space of a linear
+algebraic group with algebraic stabilizer, \eqref{eq:weak} suffices
+(Theorem~\ref{thm:algebraic-target}). The proof compares a connection
+on the tautological line with the infinitesimal linear action.
+More generally, if global vector fields span the tangent bundle,
+a non-Stein manifold satisfying \eqref{eq:vanishing} must admit a
+Zariski dense representation of a finite-index subgroup of its
+fundamental group into a nontrivial simple adjoint group
+(Theorem~\ref{thm:monodromy}). In particular a virtually solvable
+fundamental group suffices for Steinness.
+
+For complex homogeneous manifolds the holomorphic reduction is a
+classical tool. Under a continuous plurisubharmonic exhaustion,
+Gilligan \cite[Theorem~1.1]{gilligan} proves Steinness of its base
+and constancy of holomorphic functions on its fiber. For the
+geometry of complex parallelizable manifolds see \cite{winkelmann}.
+Our hypothesis for Theorem~\ref{thm:homogeneous} is
+\eqref{eq:vanishing} with $\dim X-r(X)\le5$. The proof reduces to
+a discrete quotient with semisimple part $\mathrm{SL}_2(\C)$.
+It uses restriction with local coefficients uniformly over
+connections on trivial bundles and a cocycle detected on a cyclic
+subgroup. No finite generation of the original discrete group
+is assumed.
+
+Finally, Theorems~\ref{thm:torus} and~\ref{thm:cousin} concern smooth
+quotients, allowing ramification. The first treats a finite group
+normalizing the action on a principal multiplicative torus bundle
+over a compact base. The second excludes smooth quotients by properly discontinuous actions on positive-dimensional Cousin groups. For translation
+bundles, geometric Stein criteria for affine bundles over K\"ahler
+bases are discussed in \cite{greb,takakura}. Chapter~\ref{ch:additive}
+instead studies a total space with only constant functions under
+\eqref{eq:vanishing}. The compact base would have a prescribed
+cohomology algebra, which rules out a K\"ahler base. A separate
+Lie algebra argument excludes bases of dimension at most five with
+torsion canonical bundle.
+
+The general question remains whether one can
+dispense with all geometric hypotheses. An obstruction is already
+visible in the surface proof. The part of the image of a nonconstant disc that
+lies outside the compact set containing its boundary is an analytic
+hypersurface there. A suitable primitive off the hypersurface must
+be holomorphic. In dimension three the
+corresponding primitive for a curve has positive antiholomorphic
+degree. The resulting equation gives no such uniqueness.
